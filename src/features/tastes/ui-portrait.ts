@@ -10,6 +10,7 @@ import {t as T, tn, nb, countryName} from "../../i18n/i18n";
 import {portrait, ofYear, posterPick, questionById, type Answer} from "./tastes";
 import {answerPic, answerText} from "./ui-tastes";
 import {hear, hush} from "./sound";
+import {lamp} from "../../app/aura";
 
 const FR = new Map((COUNTRIES as unknown as {c: string; name: string}[]).map(c => [c.c, c.name]));
 const label = (a: Answer) => T(questionById(a.q)!.s);
@@ -47,11 +48,12 @@ export function openPortrait(year: number) {
     void tastesPNG(posterPick(R), year).then(x => { blob = x; if (!x) return; url = URL.createObjectURL(x); im.src = url; im.onload = () => URL.revokeObjectURL(url); go.disabled = false; });
   }});
 
+  const glow = lamp(w, "recap"), lit = [...R.songs, ...R.artists].map(a => a.cover).filter(c => !!c);
   let i = 0; const top = el("header", "rc-top"), segs = el("div", "qz-bar"), body = el("div", "rc-body"); P.forEach(() => segs.appendChild(el("i")));
   const end = () => { hush(); w.remove(); layer = null; under.forEach(n => { n.inert = false; }); document.removeEventListener("keydown", key, true); };
   top.append(segs, svgBtn("ib", ICON.x, T("Fermer"), end)); w.append(top, body);
   const show = () => {
-    [...segs.children].forEach((x, k) => { x.className = k < i ? "ok" : k === i ? "on" : ""; }); const p = P[i]; body.textContent = ""; const pg = el("div", "rc-page tq-page"); pg.append(el("div", "kick", p.kick), el("h1", p.h.length > 26 ? "long" : "", p.h)); p.draw(pg); body.appendChild(pg); body.scrollTop = 0;
+    [...segs.children].forEach((x, k) => { x.className = k < i ? "ok" : k === i ? "on" : ""; }); const p = P[i]; body.textContent = ""; glow(p.snd?.cover || lit[i % Math.max(1, lit.length)]); const pg = el("div", "rc-page tq-page"); pg.append(el("div", "kick", p.kick), el("h1", p.h.length > 26 ? "long" : "", p.h)); p.draw(pg); body.appendChild(pg); body.scrollTop = 0;
     if (p.snd) void hear(p.snd); else hush();        // toujours dans l'appui « Suite » : l'iPhone accepte le son
     const nav = el("div", "rc-nav"); if (i) nav.appendChild(btn("big ghost", T("Retour"), () => { i--; show(); })); nav.appendChild(btn("big " + (i === P.length - 1 ? "ghost" : "cop"), i === P.length - 1 ? T("Fermer") : T("Suite"), () => next())); w.querySelector(".rc-nav")?.remove(); w.appendChild(nav);
   };

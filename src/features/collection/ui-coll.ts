@@ -10,6 +10,7 @@
    ===================================================================== */
 import {drawLegal} from "../legal/legal";
 import "./coll.css";
+import {light} from "../../app/aura";
 import {el, btn, svgBtn, ICON, cover, openSheet, closeSheet, toast, sec, infoNote, emptyState, link} from "../../core/dom";
 import {supportUrl} from "../money/money";
 import {side, crates, newCrate, saveCrates, crateLink, toggleInCrate, weekStats, log, SET, saveSet, seenCount, clearSeen, onChange, akey,
@@ -75,6 +76,7 @@ export function showColl(t?: string) {
   TABS.forEach(([id, lb]) => { const b = btn(tab === id ? "on" : "", null, () => { tab = id; openId = null; SET.collTab = id; saveSet(); showColl(); }); b.append(el("span", "", T(lb))); if (n[id]) b.append(el("i", "", String(n[id]))); seg.appendChild(b); });
   view.appendChild(seg);
   const body = el("div", "cbody"); view.appendChild(body);
+  light("coll", log()[0]);
   if (tab === "bib") drawBib(body); else drawCrates(body);
   view.scrollTop = st0;
 }
@@ -314,14 +316,22 @@ function drawCrates(b: HTMLElement) {
   const ok = btn("pill cop", T("Créer")); ok.type = "submit"; f.append(inp, ok);
   f.addEventListener("submit", e => { e.preventDefault(); const n = inp.value.trim(); if (!n) return; newCrate(n); showColl(); }); b.appendChild(f);
   if (!C.length) b.appendChild(emptyState({icon: ICON.crate, title: T("Une playlist d'albums, rien qu'à toi"), text: T("Une humeur, un voyage, une soirée… Tu peux l'envoyer à un ami : il reçoit un lien.")}));
+  const grid = el("div", "crts"); if (C.length) b.appendChild(grid);
   C.forEach(c => {
-    const r = btn("crt", null, () => { openId = c.id; showColl(); }), stk = el("div", "stk");
-    c.items.slice(0, 4).forEach((al, i) => { const x = cover(al as unknown as Album); x.style.setProperty("--i", String(i)); stk.appendChild(x); }); if (!c.items.length) stk.appendChild(el("div", "cov empty0"));
-    const d = el("div"); d.append(el("b", "", c.name), el("span", "", tn(c.items.length, "{n} disque", "{n} disques") + (c.by ? T(" · de {0}", {0: c.by}) : ""))); r.append(stk, d); b.appendChild(r);
+    const r = btn("crt", null, () => { openId = c.id; showColl(); }), stk = pile(c);
+    const d = el("div"); d.append(el("b", "", c.name), el("span", "", tn(c.items.length, "{n} disque", "{n} disques") + (c.by ? T(" · de {0}", {0: c.by}) : ""))); r.append(stk, d); grid.appendChild(r);
   });
+}
+/** les premiers disques d'une playlist, empilés */
+function pile(c: Crate, cls = "") {
+  const stk = el("div", "stk" + cls); if (!c.items.length) stk.appendChild(el("div", "cov empty0"));
+  c.items.slice(0, 4).forEach((al, i) => { const x = cover(al as unknown as Album, !!cls); x.style.setProperty("--i", String(i)); stk.appendChild(x); });
+  return stk;
 }
 function drawCrate(b: HTMLElement, c: Crate) {
   b.appendChild(btn("lnk", T("← Mes playlists"), () => { openId = null; showColl(); }));
+  light("coll", c.items[0]);
+  if (c.items.length) b.appendChild(pile(c, " crhero"));
   b.append(el("h2", "ch2", c.name), el("p", "sh-sub", tn(c.items.length, "{n} disque", "{n} disques") + (c.by ? T(" · sélection de {0}", {0: c.by}) : "")));
   const acts = el("div", "togs");
   const play = btn("pill cop", T("Écouter la playlist"), async () => {

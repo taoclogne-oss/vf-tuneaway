@@ -7,6 +7,8 @@ import {appleAff} from "../features/money/money";
 import * as CUR from "../features/discovery/curation";
 import {NAV, type PlayOpts} from "../app/nav";
 import {hear} from "./hear";
+import {lamp} from "../app/aura";
+import "./album.css";
 import type {Album} from "../core/types";
 import type {Scene} from "../features/discovery/types";
 import {reviewsBlock} from "../features/community/ui-community";
@@ -85,5 +87,5 @@ export function albumSheet(al: Album, ctx?: PlayOpts) {
   }).catch(() => { p.textContent = ""; });
   root.appendChild(reviewsBlock(al));   // avis (les miens et ceux reçus de proches)
   root.appendChild(link("srcbtn", T("Écouter sur Apple Music") + " ↗", appleAff(appleUrl(al))));
-  openSheet(root, {closeButton: true});
+  const glow = lamp(root, "alb"); openSheet(root, {closeButton: true}); glow(al.cover);   // la pochette éclaire sa fiche
 }

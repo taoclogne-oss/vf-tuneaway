@@ -118,7 +118,8 @@ export function openSheet(node: Node, opts: {tall?: boolean; half?: boolean; fin
     grab.appendChild(x);
   }
   s.classList.toggle("tall", !!opts.tall && !opts.half); s.classList.toggle("half", !!opts.half); s.classList.toggle("find", !!opts.find); if (opts.find) followKeyboard(); s.scrollTop = 0; s.classList.add("on"); s.setAttribute("aria-hidden", "false");
-  s.onscroll = opts.half ? () => { if (s.scrollTop > 30 && s.classList.contains("half")) { s.classList.remove("half"); s.classList.add("tall"); } } : null;
+  s.classList.remove("moved");
+  s.onscroll = () => { s.classList.toggle("moved", s.scrollTop > 3); if (opts.half && s.scrollTop > 30 && s.classList.contains("half")) { s.classList.remove("half"); s.classList.add("tall"); } };   // moved : le contenu s'efface sous la poignée
   /* clear : pas de voile sombre (réglage à voir en direct derrière la fiche, ex. le pressage du disque) */
   const scrim = $("scrim"); scrim.classList.toggle("clear", !!opts.clear); scrim.classList.add("on"); sheetClose = opts.onClose || null; document.body.classList.add("sheeted");
   /* glisser vers le bas pour fermer : la fiche suit le doigt 1:1, le voile s'éclaircit au même rythme ;

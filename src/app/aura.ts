@@ -39,7 +39,8 @@ export function bound(c: RGB, max = LIGHT_MAX): RGB {
   return top > .34 ? o.map(v => v * .34 / top) as RGB : o;      // un bleu ou un rouge pur ne devient pas fluo
 }
 /** d'où vient la lumière, écran par écran : hauteur du foyer (0 = haut), portée vers le bas, force */
-const SPOT: Record<string, [y: number, reach: number, k: number]> = {bac: [.40, .92, 1], deck: [.26, .86, 1], shop: [.02, .62, .92], comm: [.30, .84, .85], coll: [.02, .60, .85], prof: [.10, .60, .95]};
+const SPOT: Record<string, [y: number, reach: number, k: number]> = {bac: [.40, .92, 1], deck: [.26, .86, 1], shop: [.02, .62, .92], comm: [.30, .84, .85], coll: [.02, .60, .85], prof: [.10, .60, .95],
+  recap: [.20, .88, 1], tq: [.24, .84, 1], quiz: [.30, .90, 1], alb: [.30, 1.1, 1]};
 
 /** peint le champ dans un tableau RGBA de w × h */
 export function field(g: Grid, out: Uint8ClampedArray, w: number, h: number, view = "deck") {
@@ -83,6 +84,17 @@ export function light(view: string, by: Pick<Album, "cover"> | string | null | u
 }
 /** écran ouvert */
 export function showLight(view: string) { if (view === now) return; now = view; ask(true); }
+/** l'écran est éclairé par la pochette la plus proche du regard pendant qu'on fait défiler ; renvoie de quoi regarder tout de suite */
+export function followLight(view: string, box: HTMLElement, sel: string): () => void {
+  let t: ReturnType<typeof setTimeout> | undefined;
+  const look = () => {
+    t = undefined; if (now !== view) return; const eye = innerHeight * .4; let best: HTMLImageElement | null = null, far = Infinity;
+    box.querySelectorAll<HTMLImageElement>(sel).forEach(im => { const r = im.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - eye); if (r.height && d < far) { far = d; best = im; } });
+    light(view, best && far < innerHeight ? (best as HTMLImageElement).src : null);
+  };
+  box.addEventListener("scroll", () => { if (!t) t = setTimeout(look, 90); }, {passive: true});
+  return () => { clearTimeout(t); t = setTimeout(look, 0); };
+}
 /** ce qui éclaire un écran qui n'a pas dit son disque : celui de la platine */
 const sourceOf = (v: string) => (v in src ? src[v] : null) || src.deck || null;
 function ask(quick = false) {
@@ -93,8 +105,18 @@ async function paint() {
   const box = document.getElementById("aura"); if (!box || now === "atlas") return;
   const view = now, u = sourceOf(view), key = view + "|" + (u || ""); if (key === shown) return;
   const g = (u && await readGrid(u)) || NEUTRAL; if (view !== now || u !== sourceOf(view)) return;
-  const all = [...box.querySelectorAll("canvas")], next = all.find(c => !c.classList.contains("on")) || all[0], x = next?.getContext?.("2d"); if (!next || !x) return;
+  if (lay(box, g, view)) { shown = key; last = Date.now(); }
+}
+/** peint la toile cachée, puis fond l'une dans l'autre */
+function lay(box: HTMLElement, g: Grid, view: string) {
+  const all = [...box.querySelectorAll("canvas")], next = all.find(c => !c.classList.contains("on")) || all[0], x = next?.getContext?.("2d"); if (!next || !x) return false;
   if (next.width !== W) { next.width = W; next.height = H; }
   const im = x.createImageData(W, H); field(g, im.data, W, H, view); x.putImageData(im, 0, 0);
-  all.forEach(c => c.classList.toggle("on", c === next)); shown = key; last = Date.now();
+  all.forEach(c => c.classList.toggle("on", c === next)); return true;
+}
+/** une lampe à part, pour ce qui recouvre l'écran (bilan, Mes goûts, Défi, fiche d'un disque) : posée sous le contenu de `box`, elle prend la couleur de l'image donnée */
+export function lamp(box: HTMLElement, view: string): (by?: string | null) => void {
+  const d = document.createElement("div"); d.className = "lamp"; d.setAttribute("aria-hidden", "true"); d.append(document.createElement("canvas"), document.createElement("canvas")); box.prepend(d);
+  let want: string | null = null;
+  return by => { const u = by || ""; if (want === u) return; want = u; void (u ? readGrid(u) : Promise.resolve(null)).then(g => { if (want === u && d.isConnected) lay(d, g || NEUTRAL, view); }); };
 }

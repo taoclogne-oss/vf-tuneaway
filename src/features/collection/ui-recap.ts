@@ -10,6 +10,7 @@ import {drawMap, loadLand, poster, text, png, shareFile, INK, MUT} from "../../s
 import {recap, recapYears, RECAP_MIN, type Recap, type Count} from "./recap";
 import {entryAlbum} from "./history";
 import {cname} from "./ui-coll";
+import {lamp} from "../../app/aura";
 import type {LogEntry} from "../../core/store";
 
 const gname = (id: string) => (SC as unknown as Map<string, {nom: string}>).get(id)?.nom || worldById.get(id)?.nom || id;
@@ -62,10 +63,11 @@ export function openRecap(year: number) {
     void yearPNG(R).then(x => { blob = x; if (!x) return; url = URL.createObjectURL(x); im.src = url; im.onload = () => URL.revokeObjectURL(url); go.disabled = false; });
   }});
 
+  const glow = lamp(w, "recap"), lit = recent(9, inYear).map(e => e.cover).filter(c => !!c);       // chaque page est éclairée par un disque de l'année
   let i = 0; const top = el("header", "rc-top"), segs = el("div", "qz-bar"), body = el("div", "rc-body"); P.forEach(() => segs.appendChild(el("i")));
   const end = () => { w.remove(); layer = null; under.forEach(n => { n.inert = false; }); document.removeEventListener("keydown", key); };
   top.append(segs, svgBtn("ib", ICON.x, T("Fermer"), end)); w.append(top, body);
-  const show = () => { [...segs.children].forEach((x, k) => { x.className = k < i ? "ok" : k === i ? "on" : ""; }); const p = P[i]; body.textContent = ""; const pg = el("div", "rc-page"); pg.append(el("div", "kick", p.kick), el("h1", "", p.h)); p.draw(pg); body.appendChild(pg); body.scrollTop = 0;
+  const show = () => { [...segs.children].forEach((x, k) => { x.className = k < i ? "ok" : k === i ? "on" : ""; }); const p = P[i]; body.textContent = ""; glow(lit[i % Math.max(1, lit.length)]); const pg = el("div", "rc-page"); pg.append(el("div", "kick", p.kick), el("h1", "", p.h)); p.draw(pg); body.appendChild(pg); body.scrollTop = 0;
     const nav = el("div", "rc-nav"); if (i) nav.appendChild(btn("big ghost", T("Retour"), () => { i--; show(); })); nav.appendChild(btn("big " + (i === P.length - 1 ? "ghost" : "cop"), i === P.length - 1 ? T("Fermer") : T("Suite"), () => next())); w.querySelector(".rc-nav")?.remove(); w.appendChild(nav); };
   const next = () => { if (i === P.length - 1) end(); else { i++; show(); } };
   /* toucher la page : à droite on avance, à gauche on revient (les boutons du bas font la même chose) */

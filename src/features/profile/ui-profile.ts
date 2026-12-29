@@ -6,7 +6,8 @@
    ===================================================================== */
 import "./profile.css";
 import {el, btn, ICON, emptyState} from "../../core/dom";
-import {SET, saveSet, onChange, owned, myReviews} from "../../core/store";
+import {SET, saveSet, onChange, owned, myReviews, profile} from "../../core/store";
+import {light} from "../../app/aura";
 import {NAV} from "../../app/nav";
 import {accountReady, accountUser, onAccount} from "../account/account";
 import {openAuth} from "../account/ui-account";
@@ -32,24 +33,24 @@ export function mountProf(view: HTMLElement) {
 export function showProf(t?: string) {
   if (!V) return;
   if (known(t)) { tab = t; SET.profTab = t; saveSet(); }
-  const view = V, top = view.scrollTop, u = accountUser(); was = u?.id || ""; view.textContent = "";
+  const view = V, top = view.scrollTop, u = accountUser(); was = u?.id || ""; view.textContent = ""; light("prof", profile().photo);
   const h = el("header", "vhead"), tt = el("div"); tt.append(el("h1", "", T("Profil"))); h.appendChild(tt); view.appendChild(h);
   if (accountReady() && !u) {
     const j = el("section", "pr-join"), two = el("div", "pr-two");
     two.append(btn("big cop", T("Créer un compte"), () => openAuth("signup")), btn("big ghost", T("Se connecter"), () => openAuth("login")));
     j.append(el("p", "", T("Tout est gardé dans ton compte, le même sur tous tes appareils.")), two); view.appendChild(j);
   }
-  view.appendChild(profileCard());
+  const card = profileCard(), rank = card.querySelector(".pgrade"); view.appendChild(card);
   const R = myReviews().slice().sort((a, b) => b.at - a.at), n = el("div", "pr-nums");
   const num = (v: string, l: string, go: () => void) => { const b = btn("pr-num", null, go), x = el("b", "", v); b.append(x, el("span", "", l)); n.appendChild(b); return x; };
   num(String(owned().length), T("Vinyles"), () => { NAV.go("coll"); showColl("vinyls"); });
   num(String(R.length), T("Avis"), () => showProf("rev"));
   if (accountReady()) { const f = num(u ? "…" : "0", T("Amis"), () => friendsSheet()); if (u) void following().then(s => { f.textContent = String(s.size); }).catch(() => { f.textContent = "0"; }); }
-  view.appendChild(n);
+  card.insertBefore(n, rank);
   if (accountReady()) {
     const two = el("div", "pr-two pr-acts"), inv = btn("big ghost", T("Inviter un ami"), () => friendsSheet());
     two.append(inv, btn("big ghost", T("Profil public"), () => { if (!u) { profileSetup(); return; } void myProfile().then(p => { if (p) openProfile(p.id); else profileSetup(x => openProfile(x.id)); }).catch(() => profileSetup()); }));
-    view.appendChild(two);
+    card.insertBefore(two, rank);
   }
   const seg = el("div", "seg coll");
   TABS.forEach(([id, lb]) => { const b = btn(tab === id ? "on" : "", null, () => showProf(id)); b.append(el("span", "", T(lb))); if (id === "rev" && R.length) b.append(el("i", "", String(R.length))); seg.appendChild(b); });

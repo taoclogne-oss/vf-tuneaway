@@ -32,11 +32,13 @@
   --gold:#FF6B1F;
   --a:#FF6B1F;
   --heart:#FF6B1F;
+  --bad:#FF8379;                        /* supprimer, bloquer, une erreur : jamais l'accent */
 
   /* ---------- verre : une matière, trois épaisseurs (petit bouton, barre, fiche) ---------- */
   --glass:linear-gradient(180deg,rgb(var(--lum) / .13),rgb(var(--lum) / .055)),rgb(18 18 20 / .40);
   --glass-2:linear-gradient(180deg,rgb(var(--lum) / .10),rgb(var(--lum) / .035) 60%),rgb(18 18 20 / .52);
   --glass-3:linear-gradient(180deg,rgb(var(--lum) / .07),rgb(var(--lum) / .02) 180px),rgb(17 17 19 / .80);
+  --glass-pic:linear-gradient(180deg,rgb(255 255 255 / .12),rgb(255 255 255 / .03)),rgb(10 10 12 / .60);   /* posé sur une pochette, même blanche */
   --blur-1:blur(14px) saturate(180%) brightness(1.1);
   --blur-2:blur(26px) saturate(190%) brightness(1.08);
   --blur-3:blur(44px) saturate(180%);
