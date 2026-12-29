@@ -136,17 +136,19 @@ body.sheeted .reticle{opacity:0;transition-delay:0s}   /* une fiche est ouverte 
 .vol .big{width:100%;margin:12px 0 0}
 .ticket{position:relative;margin-top:20px;padding:18px 18px 8px;border-radius:var(--r-lg);background:var(--fill-1)}
 .route{padding-bottom:15px;margin-bottom:6px;font-size:15px;line-height:1.5;font-weight:580;border-bottom:1px dashed rgb(var(--lum) / .22)}
-.stop{position:relative;display:flex;align-items:center;gap:13px;padding:11px 0}
-.stop>i{position:relative;width:24px;height:24px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--ink);color:var(--bg);font-size:12.5px;font-weight:700}
-.stop+.stop>i::before{content:"";position:absolute;left:50%;bottom:calc(100% + 4px);width:2px;height:43px;margin-left:-1px;border-radius:2px;background:rgb(var(--lum) / .20)}
-.stop .cov{width:54px;flex:none}
-.stop>div:not(.cov){flex:1;min-width:0;display:flex;flex-direction:column}
+/* numéro et pochette calés en haut : le fil va d'un numéro à l'autre, même quand un titre prend deux lignes */
+.stop{--c:54px;position:relative;display:flex;align-items:flex-start;gap:12px;padding:11px 0}
+.stop>i{position:relative;margin-top:calc(var(--c) / 2 - 12px);width:24px;height:24px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--ink);color:var(--bg);font-size:12.5px;font-weight:700}
+.stop:has(+.stop)::before{content:"";position:absolute;left:11px;top:calc(var(--c) / 2 + 27px);bottom:calc(5px - var(--c) / 2);width:2px;border-radius:2px;background:rgb(var(--lum) / .20)}
+.stop .cov{width:var(--c);flex:none}
+.stop>div:not(.cov){flex:1;min-width:0;min-height:var(--c);display:flex;flex-direction:column;justify-content:center}
 .stop .kick{font-size:var(--fs-xs)}
-.stop b{font-weight:640;line-height:1.28;letter-spacing:-.014em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stop b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-weight:640;line-height:1.24;letter-spacing:-.014em;overflow:hidden;overflow-wrap:anywhere}
 .stop span{font-size:var(--fs-meta);color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.stop-x{width:44px;height:44px;flex:none;margin-right:-10px;display:grid;place-items:center;color:var(--ink-2)}
+.stop-x{width:44px;height:44px;flex:none;margin:calc(var(--c) / 2 - 22px) -10px 0 -4px;display:grid;place-items:center;color:var(--ink-2)}
 .stop-x svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 .stop-x:active{color:var(--ink)}
+@media (max-width:350px){.ticket{padding-left:15px;padding-right:15px}.stop{--c:46px;gap:10px}}
 
 /* ---------- recherche : genres, pays, artistes, disques ---------- */
 .gs-in{width:100%;height:50px;margin-top:16px;padding:0 20px;border:0;border-radius:var(--r-pill);background:#2a2a2d;outline:none;font-size:var(--fs-input);transition:box-shadow .2s}
