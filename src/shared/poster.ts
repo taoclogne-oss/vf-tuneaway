@@ -4,17 +4,19 @@ import {feature} from "topojson-client";
 import {paintLight} from "../app/aura";
 export const INK = "#FFFFFF", MUT = "rgba(255,255,255,.68)", FAINT = "rgba(255,255,255,.18)", FILL = "rgba(255,255,255,.13)", BG = "#000000";
 export const DISP = '"Mona Sans Variable",-apple-system,"Helvetica Neue",Arial,sans-serif';
-/** la couleur choisie pour l'appli */
-export const accent = () => (typeof document === "undefined" ? "" : getComputedStyle(document.documentElement).getPropertyValue("--cop").trim()) || "#FF6B1F";
+/** l'orange officiel : une image qui sort de l'appli garde les couleurs de Tuneaway, même si la personne en a choisi une autre */
+export const COP = "#FF6B1F";
+/** à l'écran, en revanche, le trajet prend la couleur choisie */
+export const screenCop = () => getComputedStyle(document.documentElement).getPropertyValue("--cop2").trim() || COP;
 export type LL = [number, number];
 let land: Promise<GeoJSON.FeatureCollection> | null = null;
 export const loadLand = () => (land = land || fetch("geo/countries-110m.json").then(r => r.json()).then(t => { const f = feature(t, t.objects.countries) as unknown as GeoJSON.FeatureCollection; f.features = f.features.filter(x => Number(x.id) !== 10); return f; }).catch(e => { land = null; throw e; }));
 
 /** carte du monde plate avec le trajet d'un disque à l'autre ; hauteur utile ≈ 0,57 × largeur */
-export function drawMap(c: CanvasRenderingContext2D, world: GeoJSON.FeatureCollection | null, x: number, y: number, w: number, route: LL[], k = 1) {
+export function drawMap(c: CanvasRenderingContext2D, world: GeoJSON.FeatureCollection | null, x: number, y: number, w: number, route: LL[], k = 1, cop = COP) {
   const p = geoMercator().scale(w / (2 * Math.PI)).rotate([-11, 0]).translate([x + w / 2, 0]), off = y - p([11, 80])![1]; p.translate([x + w / 2, off]); const path = geoPath(p, c);
   if (world) { c.beginPath(); world.features.forEach(f => path(f)); c.fillStyle = "rgba(255,255,255,.14)"; c.fill(); c.strokeStyle = "rgba(255,255,255,.24)"; c.lineWidth = .4 * k; c.stroke(); }
-  const cop = accent(); c.strokeStyle = cop; c.globalAlpha = .85; c.lineWidth = 1.1 * k; c.lineCap = c.lineJoin = "round"; c.beginPath();
+  c.strokeStyle = cop; c.globalAlpha = .85; c.lineWidth = 1.1 * k; c.lineCap = c.lineJoin = "round"; c.beginPath();
   for (let i = 1; i < route.length; i++) { const it = geoInterpolate(route[i - 1], route[i]); let last = NaN; for (let j = 0; j <= 24; j++) { const q = p(it(j / 24))!; if (j && Math.abs(q[0] - last) < w / 2) c.lineTo(q[0], q[1]); else c.moveTo(q[0], q[1]); last = q[0]; } }
   c.stroke(); c.globalAlpha = 1; c.fillStyle = cop;
   new Set(route.map(r => r.join())).forEach(s => { const q = p(s.split(",").map(Number) as LL)!; c.beginPath(); c.arc(q[0], q[1], 3.2 * k, 0, 7); c.fill(); });
@@ -27,9 +29,9 @@ export async function poster(w: number, h: number, kick: string, title: string, 
   text(c, title, 74, 186, 790, 118, INK, {max: w - 148, wide: true}); text(c, kick, 80, 246, 500, 36, MUT, {max: w - 160});
   return {cv, c};
 }
-/** en bas : le logo choisi, le nom, l'adresse */
+/** en bas : le logo officiel, le nom, l'adresse */
 export async function foot(c: CanvasRenderingContext2D, w: number, h: number) {
-  const y = h - 128, ic = document.querySelector<HTMLLinkElement>('link[rel="apple-touch-icon"]')?.href, im = await loadPic(ic || null, 4000); let x = 80;      // l'icône de l'appli, à la couleur choisie
+  const y = h - 128, im = await loadPic("apple-touch-icon.png", 4000); let x = 80;
   if (im) { c.save(); round(c, 80, y, 64, 64, 16); c.clip(); c.drawImage(im, 80, y, 64, 64); c.restore(); x = 164; }
   text(c, "Tuneaway", x, y + 45, 730, 38, INK, {wide: true}); text(c, "tuneaway.github.io", w - 80, y + 44, 500, 30, MUT, {right: true});
 }

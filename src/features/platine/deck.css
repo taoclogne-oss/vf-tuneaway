@@ -1,7 +1,7 @@
 /* =====================================================================
    ÉCRAN PLATINE : le disque posé éclaire la pièce (app/aura.ts). Sous la platine : le titre, les commandes, le reste à la demande.
    ===================================================================== */
-.dk-head{align-items:center;padding:calc(var(--st) + 14px) 16px 10px 20px}
+.dk-head{align-items:center;padding:max(14px,calc(var(--st) + 5px)) 16px 7px 20px}
 .dk-acts{display:flex;gap:8px}
 .dk-acts .ib{width:46px;height:46px;background:var(--glass);-webkit-backdrop-filter:var(--blur-1);backdrop-filter:var(--blur-1);box-shadow:inset 0 .5px 0 rgb(var(--lum) / .40),inset 0 0 0 .5px rgb(var(--lum) / .13)}
 .dk-stage{position:relative;margin:0 12px}
@@ -11,7 +11,7 @@
 #v-deck:has(.dk-now) .dk-head .kick{font-size:var(--fs-xs)}
 
 /* ---------- le disque : pochette, titre, artiste ---------- */
-.dk-now{display:flex;align-items:center;gap:16px;margin:26px var(--gut) 0}
+.dk-now{display:flex;align-items:center;gap:16px;margin:20px var(--gut) 0}
 .dk-sleeve{position:relative;flex:none;width:86px;touch-action:none;transition:transform var(--dur-press) var(--ease-out)}
 .dk-sleeve:active{transform:scale(.95)}
 .dk-sleeve .cov{width:100%}
@@ -24,7 +24,7 @@
 .dk-ctx:empty{display:none}
 
 /* ---------- la barre de temps : fine, elle grossit sous le doigt ---------- */
-.dk-prog{margin:14px var(--gut) 0}
+.dk-prog{margin:8px var(--gut) 0}
 .dk-prog .tr{position:relative;height:36px;cursor:pointer;touch-action:pan-y;-webkit-user-select:none;user-select:none;overflow:visible}
 .dk-prog .tr::before,.dk-prog .tr i{content:"";position:absolute;left:0;top:15px;height:6px;border-radius:6px;transform-origin:50% 50%;transition:transform .22s var(--ease-out),background-color .2s}
 .dk-prog .tr::before{right:0;background:rgb(var(--lum) / .20)}
@@ -37,7 +37,7 @@
 .dk-prog .tt{flex:1;min-width:0;text-align:center;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* ---------- commandes : des glyphes nus, une seule vraie touche ---------- */
-.dk-ctl{display:flex;align-items:center;justify-content:space-between;gap:4px;max-width:420px;margin:10px auto 0;padding:0 14px}
+.dk-ctl{display:flex;align-items:center;justify-content:space-between;gap:4px;max-width:420px;margin:6px auto 0;padding:0 14px}
 .dk-ctl .rb{background:none}
 .dk-ctl .rb svg{width:33px;height:33px}
 .dk-ctl .rb:active{background:var(--fill-2)}
@@ -46,13 +46,13 @@
 .dk-ctl .heart.on svg{fill:currentColor}
 .dk-ctl .keep.on{color:var(--ink)}
 .dk-ctl .heart.pop svg{animation:pop var(--dur-spring) var(--spring-2)}
-.pp{flex:none;width:76px;height:76px;display:grid;place-items:center;border-radius:50%;background:var(--ink);color:var(--bg);transition:transform var(--dur-fast) var(--spring-2),background-color .25s,color .25s}
+.pp{flex:none;width:72px;height:72px;display:grid;place-items:center;border-radius:50%;background:var(--ink);color:var(--bg);transition:transform var(--dur-fast) var(--spring-2),background-color .25s,color .25s}
 .pp:active{transform:scale(.92);transition-duration:var(--dur-press)}
 .pp svg{width:35px;height:35px;fill:currentColor}
 .pp.resume{background:var(--cop);color:var(--on-cop)}
 
 /* ---------- extrait ou morceau entier ---------- */
-.dk-listen{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin:22px var(--gut) 0;padding:4px;border-radius:24px;background:var(--fill-1)}
+.dk-listen{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin:16px var(--gut) 0;padding:4px;border-radius:24px;background:var(--fill-1)}
 .dk-way{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:56px;padding:8px 10px;border-radius:20px;text-align:center;color:var(--ink-2);transition:transform var(--dur-press) var(--ease-out),background-color .22s,color .22s}
 .dk-way b{font-size:15px;font-weight:620;letter-spacing:-.014em}
 .dk-way span{font-size:var(--fs-xs);line-height:1.3}
@@ -236,7 +236,9 @@ body:has(#v-deck.on.hasvideo) #edge{display:none}
   .dk-ctl .rb:hover{background:var(--fill-1)}.dk-more .tog:hover{background:var(--fill-1)}.dk-way:not(.sel):hover,.vyp-chip:hover,.ttth:hover{color:var(--ink)}
   .lpop .lrow:hover{background:var(--fill-2)}.trk:not(.off):hover b{text-decoration:underline;text-decoration-color:rgb(var(--lum) / .4);text-underline-offset:3px}
 }
-@media (max-height:700px) and (max-width:699px){.dk-stage{width:84%;margin:0 auto}.dk-now{margin-top:18px}.dk-prog{margin-top:8px}.dk-ctl{margin-top:4px}.pp{width:68px;height:68px}}
+/* téléphone : la platine prend la place qui reste une fois les commandes posées au-dessus de la barre (sans barres du navigateur, elle est en pleine largeur) */
+@media (max-width:699px){.dk-stage:not(.idle){width:min(100% - 24px,max(196px,(100dvh - var(--dock) - max(var(--st),9px) - 322px) * 1.27));margin:0 auto}}
+@media (max-height:700px) and (max-width:699px){.pp{width:68px;height:68px}}
 @media (max-width:350px){.pp{width:68px;height:68px}.dk-ctl{padding:0 6px}.dk-sleeve{width:72px}.dk-meta h2{font-size:22px}}
 @media (prefers-reduced-motion:reduce){.lpop{transform:none!important}.dk-ctl .heart.pop svg{animation:none}}
 @media (min-width:700px){.ttmods{grid-template-columns:repeat(5,1fr)}.vyset .ttthemes,.vyset .ttthemes:first-of-type{grid-template-columns:repeat(9,1fr)}.dk-stage{margin:0 var(--gut)}.dk-stage.idle{width:min(100%,58vh);margin-inline:auto}}

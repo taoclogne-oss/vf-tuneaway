@@ -209,6 +209,7 @@ button.ed-row:active{opacity:.55}
 /* ---------- mes vinyles : ce qu'il en coûterait de tout racheter ---------- */
 .valcard{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin:12px var(--gut) 0}
 .valcard>b{font:760 46px/1.08 var(--disp);font-stretch:var(--wide);letter-spacing:-.05em}
+.valcard.none>b{font-size:30px;color:var(--ink-2)}
 .valcard>span:not(.kick){font-size:var(--fs-sm);line-height:1.45}
 .valcard .fine{margin:10px 0 0;font-size:var(--fs-xs)}
 .valcard .pill{margin-top:14px;height:42px}
@@ -224,7 +225,7 @@ button.ed-row:active{opacity:.55}
 .imp-row.on .imp-tick{background:var(--cop);color:var(--on-cop);box-shadow:none}
 .imp-row:not(.on) b{color:var(--ink-2)}
 .imp-no{padding:9px 0;color:var(--ink-2);overflow-wrap:anywhere}
-.imp-go{position:sticky;bottom:calc(8px + var(--sb));z-index:2;margin-top:18px;box-shadow:inset 0 1px 0 rgb(255 255 255 / .30),0 10px 34px rgb(0 0 0 / .7)}
+.imp-go{--go-b:8px}
 .imp .imp-row:first-child{margin-top:10px}
 
 @media (max-width:350px){.scan-form .pill,.scan-in{height:48px}.wrow{grid-template-columns:54px minmax(0,1fr) 100px;gap:12px}.wstate{padding-left:66px}.sh-album .tog{font-size:var(--fs-meta)}}

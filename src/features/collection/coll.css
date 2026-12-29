@@ -144,6 +144,10 @@ i.hs-t{flex:none;font-size:var(--fs-meta);color:var(--ink-2)}
 .pbig.four span{font-size:var(--fs-md)}
 .passport .pline{margin-top:16px}
 .cbody>.pline{margin:6px var(--gut)}
+.pweek{display:flex;flex-direction:column;gap:2px;margin:0 var(--gut);padding:12px 0}
+.pweek+.pweek{border-top:.5px solid rgb(var(--lum) / .15)}
+.pweek b{font-weight:600;letter-spacing:-.012em}
+.pweek span{font-size:var(--fs-meta);color:var(--ink-2)}
 /* tampons : gagné = une pastille de verre pleine ; à gagner = un rond en pointillés, avec la façon de l'obtenir */
 .tampons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 12px;padding:0 var(--gut);align-items:start}
 .tampon{display:flex;flex-direction:column;align-items:center;gap:9px;min-width:0;text-align:center}

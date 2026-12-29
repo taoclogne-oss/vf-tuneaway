@@ -6,7 +6,7 @@ import {SC, decLabel} from "../discovery/curation";
 import {worldById} from "../../data/mondial";
 import {NAV} from "../../app/nav";
 import {t as T, tk, tn, lbl, nb, fmtNum, fmtDate} from "../../i18n/i18n";
-import {drawMap, loadLand, poster, foot, text, png, shareFile, INK, MUT, FAINT} from "../../shared/poster";
+import {drawMap, screenCop, loadLand, poster, foot, text, png, shareFile, INK, MUT, FAINT} from "../../shared/poster";
 import {recap, recapYears, RECAP_MIN, type Recap, type Count} from "./recap";
 import {entryAlbum} from "./history";
 import {cname} from "./ui-coll";
@@ -41,12 +41,13 @@ export function openRecap(year: number) {
   const disc = (e: LogEntry, label: string) => { const b = btn("rc-disc", null, async ev => { ev.stopPropagation(); const al = await entryAlbum(e); if (!al) { toast(T("Disque introuvable en écoute pour l'instant")); return; } end(); NAV.play(al, {autoplay: true, ctx: {kind: "log", ...lbl(tk("Ton année"))}}); }); const d = el("div"); d.append(el("span", "kick", label), el("b", "", e.al), el("span", "", e.a)); b.append(cover({cover: e.cover, a: e.a, t: e.al}), d); b.setAttribute("aria-label", T("Écouter {0} sur la platine", {0: e.al})); return b; };
   type Page = {kick: string; h: string; draw: (b: HTMLElement) => void};
   const P: Page[] = [{kick: T("Ton année"), h: String(year), draw: b => {
-    const g = el("div", "rc-mosaic"); recent(9, inYear).forEach(e => g.appendChild(cover({cover: e.cover, a: e.a, t: e.al}))); b.append(g, big(fmtNum(R.discs), R.discs > 1 ? T("disques différents") : T("disque")));
+    /* des rangées pleines, sans trou : 9, 8 (deux fois 4), 6, 4 (deux fois 2), ou ce qu'il y a */
+    const all = recent(9, inYear), k = [9, 8, 6, 4].find(x => all.length >= x) || all.length, g = el("div", "rc-mosaic"); g.style.setProperty("--n", String(k === 8 ? 4 : k === 4 ? 2 : Math.min(3, k))); all.slice(0, k).forEach(e => g.appendChild(cover({cover: e.cover, a: e.a, t: e.al}))); b.append(g, big(fmtNum(R.discs), R.discs > 1 ? T("disques différents") : T("disque")));
     b.appendChild(el("p", "rc-p", nb(tn(R.days, "sur {n} jour d'écoute", "sur {n} jours d'écoute") + (R.run > 1 ? " · " + T("jusqu'à {0} jours d'affilée", {0: R.run}) : ""))));
   }}];
   if (R.route.length > 1) P.push({kick: T("Ton voyage"), h: T("{0} km sans bouger", {0: fmtNum(R.km)}), draw: b => {
     const cv = el("canvas", "rc-map"); b.append(cv, el("p", "rc-p", nb(R.km >= EARTH ? T("D'un disque à l'autre, tu as fait {0} fois le tour de la Terre.", {0: fmtNum(Math.round(R.km / EARTH * 10) / 10)}) : T("La distance entre les lieux de naissance de tes disques, dans l'ordre où tu les as écoutés."))));
-    const paint = (land: GeoJSON.FeatureCollection | null) => { const W = cv.clientWidth || 353, k = Math.min(3, devicePixelRatio || 1); cv.width = W * k; cv.height = Math.round(W * .57) * k; drawMap(cv.getContext("2d")!, land, 0, 0, cv.width, R.route, k); };
+    const paint = (land: GeoJSON.FeatureCollection | null) => { const W = cv.clientWidth || 353, k = Math.min(3, devicePixelRatio || 1); cv.width = W * k; cv.height = Math.round(W * .57) * k; drawMap(cv.getContext("2d")!, land, 0, 0, cv.width, R.route, k, screenCop()); };
     requestAnimationFrame(() => loadLand().then(paint, () => paint(null)));
   }});
   if (R.countries.length) P.push({kick: T("Tes pays"), h: cname(R.countries[0].v), draw: b => { b.append(big(String(R.countries.length), R.countries.length > 1 ? T("pays écoutés") : T("pays écouté")), bars(R.countries, cname)); }});

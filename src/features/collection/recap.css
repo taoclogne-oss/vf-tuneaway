@@ -27,7 +27,7 @@
 .rc-big{display:flex;align-items:baseline;gap:10px;margin:22px 0 10px}
 .rc-big b{font:780 84px/.94 var(--disp);font-stretch:var(--wide);letter-spacing:-.066em}
 .rc-big span{font-size:var(--fs-lg);font-weight:600;letter-spacing:-.018em;color:var(--ink-soft)}
-.rc-mosaic{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-width:430px}
+.rc-mosaic{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:7px;max-width:430px}
 .rc-map{display:block;width:calc(100% + 2 * var(--gut));margin:0 calc(-1 * var(--gut));aspect-ratio:1/.57}
 /* classement : la barre EST la ligne */
 .rc-bars{display:flex;flex-direction:column;gap:6px;margin-top:8px}
@@ -60,4 +60,5 @@
 .rc-nav .big{flex:1;width:auto;margin:0}
 .rc-nav .big.ghost:first-child:not(:only-child){flex:.62}
 @media (max-width:350px){.rc-card b{font-size:62px}.rc-big b{font-size:70px}}
+@media (max-height:640px){.rc-page h1{margin-bottom:16px}.rc-mosaic{max-width:36vh;gap:5px}.rc-big{margin-top:14px}.rc-big b{font-size:62px}}
 @media (hover:hover) and (pointer:fine){.rc-card:not(:disabled):hover{background:var(--fill-2)}}

@@ -93,6 +93,7 @@ input:focus-visible,textarea:focus-visible{outline:none}
 .dchip.on{background:var(--ink);color:var(--bg);font-weight:640}
 .sc-decs{display:flex;gap:7px;overflow-x:auto;padding:14px var(--gut) 18px;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,transparent,#000 20px calc(100% - 20px),transparent);mask:linear-gradient(90deg,transparent,#000 20px calc(100% - 20px),transparent)}
 .sc-decs::-webkit-scrollbar{display:none}
+input:placeholder-shown{text-overflow:ellipsis}
 /* zones de toucher d'au moins 44 px, sans grossir ce qu'on voit */
 .pill::after,.tog::after,.dchip::after,.chip::after,.lnk::after,.ib::after,button.sw::after{content:"";position:absolute;inset:-5px -3px}
 /* appui : tout ce qui se touche s'enfonce un peu, tout de suite */
@@ -144,9 +145,12 @@ input:focus-visible,textarea:focus-visible{outline:none}
 .cov::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 .5px rgb(255 255 255 / .17);pointer-events:none}
 /* sans image : une pochette de texte, neutre (jamais de fausse couleur) */
 .cov.fb,.cov.typo{background:linear-gradient(160deg,#2b2b2e,#19191b)}
-.cov.fb em{position:absolute;inset:9% 9% 8%;display:flex;flex-direction:column;justify-content:space-between;gap:4px;overflow:hidden}
+.cov.fb em{position:absolute;inset:9% 9% 8%;container-type:size;display:flex;flex-direction:column;justify-content:space-between;gap:4px;overflow:hidden}
 .cov.fb em b,.cov.typo b{font:740 clamp(9px,var(--fs-md),20px)/1.02 var(--disp);font-stretch:var(--wide);letter-spacing:-.04em;color:#fff;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .cov.fb em span,.cov.typo span,.cov.typo i{font-size:var(--fs-xs);line-height:1.2;color:rgb(255 255 255 / .66);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cov.fb em b{padding:0;white-space:normal;font-stretch:98%;font-size:clamp(9px,14cqi,32px)}
+.cov.fb em span{flex:none;padding:0;font-size:clamp(8.5px,9.5cqi,16px)}
+@container (max-width:52px){.cov.fb em span{display:none}}
 .cov.typo{display:flex;flex-direction:column;padding:9%}
 .cov.typo i{order:3}
 .cov.typo span{margin-top:auto}

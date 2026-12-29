@@ -268,13 +268,16 @@ export function drawPass(b: HTMLElement) {
   /* passeport de la semaine (v18) */
   drawWeek(b);
 }
+/** les trois nombres d'une semaine, bien accordés */
+const weekNums = (w: Week): [n: number, label: string][] => { const p = w.countries.length, d = w.decades.length, g = w.fresh.length; return [[p, p === 1 ? T("pays écouté") : T("pays")], [d, d === 1 ? T("décennie") : T("décennies")], [g, g === 1 ? T("nouveau genre") : T("genres nouveaux")]]; };
+const weekLine = (w: Week, sep: string) => [tn(w.countries.length, "{n} pays écouté", "{n} pays écoutés"), tn(w.decades.length, "{n} décennie", "{n} décennies"), tn(w.fresh.length, "{n} nouveau genre", "{n} nouveaux genres")].join(sep);
 function drawWeek(b: HTMLElement) {
   const w = weekStats(), f = (d: Date) => d.toLocaleDateString(locale(), {day: "numeric", month: "short"});
   b.appendChild(sec("", T("Cette semaine")));
   const card = el("section", "passcard");
   card.append(el("div", "kick", T("Semaine du {0} au {1}", {0: f(w.from), 1: f(w.to)})));
   const big = el("div", "pbig");
-  ([[w.countries.length, T("pays")], [w.decades.length, T("décennies")], [w.fresh.length, T("genres nouveaux")]] as [number, string][]).forEach(([n, l]) => { const d = el("div"); d.append(el("b", "", String(n)), el("span", "", l)); big.appendChild(d); });
+  weekNums(w).forEach(([n, l]) => { const d = el("div"); d.append(el("b", "", String(n)), el("span", "", l)); big.appendChild(d); });
   card.appendChild(big);
   const stamps = el("div", "stamps"); w.countries.forEach(c => stamps.appendChild(el("span", "stamp", cname(c)))); if (!w.countries.length) stamps.appendChild(el("span", "muted", T("Aucun tampon cette semaine.")));
   card.appendChild(stamps);
@@ -288,13 +291,13 @@ function drawWeek(b: HTMLElement) {
   if (log().length > Math.min(8, w.items.length)) b.appendChild(btn("big ghost", T("Tout le journal"), () => historySheet()));
   if (!w.items.length) b.appendChild(el("p", "empty sm", T("Écoute un disque pour tamponner ton passeport.")));
   const prev = [1, 2, 3].map(k => weekStats(new Date(Date.now() - k * 7 * 864e5))).filter(x => x.n);
-  if (prev.length) { b.appendChild(sec("", T("Semaines précédentes"))); prev.forEach(x => b.appendChild(el("p", "pline", T("{0} → {1} · {2} pays · {3} décennies · {4} genres nouveaux", {0: f(x.from), 1: f(x.to), 2: x.countries.length, 3: x.decades.length, 4: x.fresh.length})))); }
+  if (prev.length) { b.appendChild(sec("", T("Semaines précédentes"))); prev.forEach(x => { const r = el("div", "pweek"); r.append(el("b", "", f(x.from) + " – " + f(x.to)), el("span", "", weekLine(x, " · "))); b.appendChild(r); }); }
 }
 type Week = ReturnType<typeof weekStats>;
 async function passPNG(w: Week): Promise<Blob | null> {
   const W = 1080, H = 1350, f = (d: Date) => fmtDate(d, {day: "numeric", month: "short"}), {cv, c} = await poster(W, H, T("Semaine du {0} au {1}", {0: f(w.from), 1: f(w.to)}), T("Passeport Tuneaway"), w.items[0]?.cover);
   if (SET.name) text(c, SET.name + " · " + T(myProgress().grade.name), 80, 330, 650, 36, INK, {max: W - 160});
-  ([[w.countries.length, T("pays")], [w.decades.length, T("décennies")], [w.fresh.length, T("genres nouveaux")]] as [number, string][]).forEach(([n, l], i) => { const x = 80 + i * 320; text(c, String(n), x - 8, 540, 790, 210, INK, {max: 300, wide: true}); text(c, l, x, 594, 500, 32, MUT, {max: 290}); });
+  weekNums(w).forEach(([n, l], i) => { const x = 80 + i * 320; text(c, String(n), x - 8, 540, 790, 210, INK, {max: 300, wide: true}); text(c, l, x, 594, 500, 32, MUT, {max: 290}); });
   let x = 80, y = 708;
   w.countries.slice(0, 14).forEach(cc => { const t = cname(cc); const tw = text(c, t, -2000, 0, 560, 32, INK) + 56; if (x + tw > W - 80) { x = 80; y += 82; } c.fillStyle = FILL; round(c, x, y - 45, tw, 68, 34); c.fill(); text(c, t, x + 28, y, 560, 32, INK); x += tw + 12; });
   y += 110;
@@ -307,7 +310,7 @@ async function passPNG(w: Week): Promise<Blob | null> {
 }
 async function sharePass(w: Week) {
   const blob = await passPNG(w); if (!blob) return;
-  await shareFile(blob, "passeport-tuneaway.png", "image/png", T("{0} pays, {1} décennies, {2} genres nouveaux cette semaine sur Tuneaway", {0: w.countries.length, 1: w.decades.length, 2: w.fresh.length}));
+  await shareFile(blob, "passeport-tuneaway.png", "image/png", T("Ma semaine sur Tuneaway : {0}", {0: weekLine(w, ", ")}));
 }
 
 /* ---------- bacs ---------- */

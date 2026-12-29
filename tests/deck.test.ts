@@ -191,7 +191,7 @@ describe("écran Platine", () => {
     const x = sheet.querySelector<HTMLButtonElement>(".grab .sheet-x")!;
     expect(x).not.toBeNull();
     expect(x.getAttribute("aria-label")).toBe("Fermer");
-    expect(x.innerHTML).toContain("m5 9 7 7 7-7");                       // chevron vers le bas
+    expect(x.innerHTML).toContain("m5.500 9.200 6.500 6.300 6.500-6.300");                      // chevron vers le bas
     x.dispatchEvent(new PointerEvent("pointerdown", {bubbles: true}));  // l'appui ne lance pas le glissement…
     expect(sheet.style.transform).toBe("");
     x.click();                                                          // …et le referme

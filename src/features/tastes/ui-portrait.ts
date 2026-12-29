@@ -5,7 +5,7 @@ import {SET} from "../../core/store";
 import {ukey} from "../../core/util";
 import {sceneById} from "../discovery/discover";
 import {COUNTRIES} from "../../data/countries";
-import {drawMap, loadLand, poster, foot, text, png, shareFile, INK, MUT, FAINT, type LL} from "../../shared/poster";
+import {drawMap, screenCop, loadLand, poster, foot, text, png, shareFile, INK, MUT, FAINT, type LL} from "../../shared/poster";
 import {t as T, tn, nb, countryName} from "../../i18n/i18n";
 import {portrait, ofYear, posterPick, questionById, type Answer} from "./tastes";
 import {answerPic, answerText} from "./ui-tastes";
@@ -38,7 +38,7 @@ export function openPortrait(year: number) {
   if (R.genres.length) P.push({kick: T("Mes genres"), h: answerText(R.genres[0]), draw: b => {
     const sc = R.genres.map(a => sceneById(a.g)), at = sc.filter(s => !!s).map(s => s!.ll as LL), lands = new Set(sc.filter(s => !!s).map(s => s!.pays));
     if (at.length > 1) { const cv = el("canvas", "rc-map"); b.append(cv, el("p", "rc-p", tn(lands.size, "Tes genres viennent de {n} pays.", "Tes genres viennent de {n} pays.")));
-      const paint = (l: GeoJSON.FeatureCollection | null) => { const W = cv.clientWidth || 353, k = Math.min(3, devicePixelRatio || 1); cv.width = W * k; cv.height = Math.round(W * .57) * k; drawMap(cv.getContext("2d")!, l, 0, 0, cv.width, at, k); }; requestAnimationFrame(() => loadLand().then(paint, () => paint(null))); }
+      const paint = (l: GeoJSON.FeatureCollection | null) => { const W = cv.clientWidth || 353, k = Math.min(3, devicePixelRatio || 1); cv.width = W * k; cv.height = Math.round(W * .57) * k; drawMap(cv.getContext("2d")!, l, 0, 0, cv.width, at, k, screenCop()); }; requestAnimationFrame(() => loadLand().then(paint, () => paint(null))); }
     R.genres.forEach((a, i) => b.appendChild(row(a, sc[i] ? sc[i]!.lieu.split(" · ")[0] + " · " + countryName(sc[i]!.pays, FR.get(sc[i]!.pays) || sc[i]!.pays) : "")));
   }});
   if (R.texts.length) P.push({kick: T("Avec mes mots"), h: label(R.texts[0]), draw: b => R.texts.forEach((a, i) => { if (i) b.appendChild(el("div", "kick tq-gap", label(a))); b.appendChild(el("p", "tq-quote xl", "« " + a.t + " »")); })});

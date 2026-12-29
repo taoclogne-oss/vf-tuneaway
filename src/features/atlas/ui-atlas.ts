@@ -55,7 +55,7 @@ export function searchGenres(q: string, fam: string | null = null, max = Infinit
   for (const g of WORLD) {
     if (fam && g.fam !== fam) continue;
     const s = score(g.nom, g.nom0, [g.ville, COUNTRY_NAME[g.pays] || "", cn(g.pays), ...g.adn, ...g.fondateurs]);
-    if (s) hits.push({kind: "world", id: g.id, nom: g.nom, sub: where(g) + " · " + g.annees, acc: g.acc, fam: g.fam, score: s});
+    if (s) hits.push({kind: "world", id: g.id, nom: g.nom, sub: place(g), acc: g.acc, fam: g.fam, score: s});
   }
   return hits.sort((a, b) => b.score - a.score || a.nom.localeCompare(b.nom, "fr")).slice(0, max).map(({score: _s, ...h}) => h);
 }
@@ -84,7 +84,7 @@ function artistIndex() {
 export function genresIn(c: string): SearchHit[] {
   const out: SearchHit[] = [];
   for (const sc of SCENES10) if (sc.pays === c) out.push(sceneHit(sc));
-  for (const g of WORLD) if (g.pays === c) out.push({kind: "world", id: g.id, nom: g.nom, sub: where(g) + " · " + g.annees, acc: g.acc, fam: g.fam});
+  for (const g of WORLD) if (g.pays === c) out.push({kind: "world", id: g.id, nom: g.nom, sub: place(g), acc: g.acc, fam: g.fam});
   return out.sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
 }
 export {nameRank};
@@ -305,6 +305,8 @@ export function worldNeighbours(g: WorldGenre, n = 6): WorldGenre[] {
    en-tête à la couleur du genre · famille + ADN · origine · présentation Wikipédia (citée) ·
    artistes VÉRIFIÉS + bac strict (s'il n'y en a aucun : rien, juste la fiche) · genres voisins */
 /** « Ville · Pays », ou le pays seul quand la ville est le pays (genres ajoutés le 06/12) */
+/** « Bridgetown · Barbade · 1956– » ; dates inconnues : on ne montre pas de tiret */
+const place = (g: WorldGenre) => where(g) + (/\d/.test(g.annees) ? " · " + g.annees : "");
 const where = (g: WorldGenre) => { const c = cn(g.pays); return g.ville && g.ville !== c ? g.ville + " · " + c : c; };
 export function openWorld(id: string, o: {artist?: string} = {}) {
   const g = worldById.get(id); if (!g) return; stopPreview();
@@ -315,7 +317,7 @@ export function openWorld(id: string, o: {artist?: string} = {}) {
   const hero = el("div", "sc-hero"); const u = worldPhoto(g, 900);
   if (u) { const im = new Image(); im.alt = ""; im.decoding = "async"; im.referrerPolicy = "no-referrer"; im.onload = () => hero.classList.add("ok"); im.onerror = () => im.remove(); im.src = u; hero.appendChild(im); }
   hero.appendChild(el("i", "tint"));
-  const ht = el("div", "sc-ht"); ht.append(el("h2", "", g.nom), el("div", "kick", where(g) + " · " + g.annees)); hero.appendChild(ht); root.appendChild(hero);
+  const ht = el("div", "sc-ht"); ht.append(el("h2", "", g.nom), el("div", "kick", place(g))); hero.appendChild(ht); root.appendChild(hero);
   const meta = el("div", "wg-meta");
   if (fam) { const f = el("span", "wg-fam", fam[1]); f.style.setProperty("--f", fam[2]); meta.appendChild(f); }
   g.adn.forEach(x => meta.appendChild(el("span", "wg-adn", x)));

@@ -101,9 +101,15 @@ html[data-pal=galerie] #sheet .grab{background:none!important}
 @media (hover:hover) and (pointer:fine){#sheet .sheet-x:hover::before{background:rgb(84 84 89 / .9)}}
 html[data-pal=galerie] #sheet .sheet-x::before{background:rgb(0 0 0 / .1)}
 
+/* bouton posé sur une liste qui défile : la liste s'éteint derrière lui (le fond du bouton passe sur ::after, le fondu est dessous) */
+:is(.bac-pick-go,.imp-go).big{position:sticky;bottom:calc(var(--go-b) + var(--sb));z-index:2;margin-top:18px;background:none;box-shadow:none}
+:is(.bac-pick-go,.imp-go)::before{content:"";position:absolute;z-index:-2;left:-22px;right:-22px;top:-34px;bottom:calc(-1 * var(--go-b) - var(--sb));background:linear-gradient(rgb(18 18 20 / 0),var(--solid) 40px);pointer-events:none}
+:is(.bac-pick-go,.imp-go)::after{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;background:var(--cop);box-shadow:inset 0 1px 0 rgb(255 255 255 / .30),inset 0 0 0 .5px rgb(255 255 255 / .16)}
+
 /* contenu d'une fiche */
 .sh-pad,.albsheet,.liner{padding:6px 22px 0}
 .sh-h{font:740 var(--fs-h2)/1.06 var(--disp);font-stretch:var(--semi);letter-spacing:-.04em;padding-right:44px;text-wrap:balance;overflow-wrap:break-word}
+@media (max-width:350px){.sh-h{font-size:24px;padding-right:38px}}
 :is(.sh-h,.ln-top h2)+.kick{margin-top:6px}
 .sh-h+:is(.stick,.search){margin-top:16px}
 .sh-sub{color:var(--ink-2);font-size:var(--fs-meta);line-height:1.5;margin-top:8px}
