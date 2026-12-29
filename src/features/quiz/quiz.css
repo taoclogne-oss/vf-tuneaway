@@ -62,6 +62,8 @@
 .asking .qz-disc{--d:min(50vw,25dvh,230px)}
 .asking .qz-q{flex:none;align-items:center;max-width:100%}
 .asking .qz-q b{font-size:34px;letter-spacing:-.05em;font-stretch:var(--wide)}
+/* la même hauteur pour les trois questions : le disque ne bouge pas de l'une à l'autre */
+.asking .qz-low{min-height:258px}
 .qz-opts{display:grid;gap:8px}
 .qz-opt,.qz-dec{background:var(--fill-2);touch-action:manipulation;transition:transform var(--dur-press) var(--ease-out),background-color .15s,color .15s}
 .qz-opt{min-height:56px;padding:9px 22px;border-radius:28px;font-weight:620;font-size:17px;line-height:1.2;letter-spacing:-.014em;text-align:center}

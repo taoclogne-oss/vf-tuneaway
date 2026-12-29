@@ -3,11 +3,14 @@
    Les écrans redessinent souvent leur barre de choix entière : on se souvient de l'endroit où la lentille était, elle repart de là.
    ===================================================================== */
 const seen = new Map<string, [x: number, w: number]>();
-const keyOf = (s: HTMLElement) => s.className.replace(/\b(lit|still)\b/g, "").trim() + "|" + (s.getAttribute("aria-label") || "") + "|" + s.children.length + "|" + (s.closest("[id]")?.id || "");
+const keyOf = (s: HTMLElement) => s.className.replace(/\b(lit|still|fit\d)\b/g, "").trim() + "|" + (s.getAttribute("aria-label") || "") + "|" + s.children.length + "|" + (s.closest("[id]")?.id || "");
 /** pose la lentille d'une barre sous son choix allumé */
 export function setLens(s: HTMLElement) {
   const on = s.querySelector<HTMLElement>(":scope>.on"); if (!on) { s.classList.remove("lit"); return; }
-  const w = on.offsetWidth, x = on.offsetLeft; if (!w) return;
+  if (!on.offsetWidth) return;
+  /* trop de choix pour la largeur (allemand, petit téléphone) : ils se serrent avant de devoir défiler */
+  s.classList.remove("fit1", "fit2"); for (const c of ["fit1", "fit2"]) { if (s.scrollWidth <= s.clientWidth) break; s.classList.add(c); }
+  const w = on.offsetWidth, x = on.offsetLeft;
   const k = keyOf(s), was = s.classList.contains("lit") ? null : seen.get(k), put = (a: number, b: number) => { s.style.setProperty("--lx", a + "px"); s.style.setProperty("--lw", b + "px"); };
   if (!s.classList.contains("lit")) { s.classList.add("still"); put(...(was || [x, w])); s.classList.add("lit"); void s.offsetWidth; s.classList.remove("still"); }
   put(x, w); seen.set(k, [x, w]);

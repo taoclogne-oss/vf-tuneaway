@@ -40,7 +40,7 @@ export function bound(c: RGB, max = LIGHT_MAX): RGB {
 }
 /** d'où vient la lumière, écran par écran : hauteur du foyer (0 = haut), portée vers le bas, force */
 const SPOT: Record<string, [y: number, reach: number, k: number]> = {bac: [.40, .92, 1], deck: [.26, .86, 1], shop: [.02, .62, .92], comm: [.30, .84, .85], coll: [.02, .60, .85], prof: [.10, .60, .95],
-  recap: [.20, .88, 1], tq: [.24, .84, 1], quiz: [.30, .90, 1], musee: [.26, .95, 1], alb: [.30, 1.1, 1]};
+  recap: [.20, .88, 1], tq: [.24, .84, 1], quiz: [.30, .90, 1], poster: [.16, 1.12, 1], musee: [.26, .95, 1], alb: [.30, 1.1, 1]};
 
 /** peint le champ dans un tableau RGBA de w × h */
 export function field(g: Grid, out: Uint8ClampedArray, w: number, h: number, view = "deck") {
@@ -114,6 +114,11 @@ function lay(box: HTMLElement, g: Grid, view: string) {
   if (next.width !== W) { next.width = W; next.height = H; }
   const im = x.createImageData(W, H); field(g, im.data, W, H, view); x.putImageData(im, 0, 0);
   all.forEach(c => c.classList.toggle("on", c === next)); return true;
+}
+/** la même lumière, peinte sur une image à partager (shared/poster.ts) */
+export async function paintLight(c: CanvasRenderingContext2D, w: number, h: number, by?: string | null) {
+  const g = (by && await readGrid(by)) || NEUTRAL, t = document.createElement("canvas"), x = t.getContext("2d"); if (!x) return; t.width = W; t.height = H;
+  const im = x.createImageData(W, H); field(g, im.data, W, H, "poster"); x.putImageData(im, 0, 0); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = "high"; c.drawImage(t, 0, 0, w, h);
 }
 /** une lampe à part, pour ce qui recouvre l'écran (bilan, Mes goûts, Défi, fiche d'un disque) : posée sous le contenu de `box`, elle prend la couleur de l'image donnée */
 export function lamp(box: HTMLElement, view: string): (by?: string | null) => void {

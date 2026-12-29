@@ -22,7 +22,7 @@ import {checkAlerts, unseenAlerts, markAlertsSeen} from "./alerts";
 import {shelfItems, shelfValue, missing, refreshShelf} from "./shelf";
 import {P} from "../platine/player";
 import {albumSheet, typoSleeve} from "../../shared/ui-common";
-import {poster, text, clip, jpg, shareFile, drawable, loadPic, INK, MUT, COP} from "../../shared/poster";
+import {poster, foot, round, accent, text, clip, jpg, shareFile, drawable, loadPic, INK, MUT, FILL} from "../../shared/poster";
 import {ALL_ITEMS, SC as SC_} from "../discovery/curation";
 import {hashStr, rng, ukey} from "../../core/util";
 import type {CurItem, Scene} from "../discovery/types";
@@ -437,23 +437,25 @@ async function wishPic(it: Wanted, z?: number) {
 export function wishGrid(n: number) {
   const cols = n <= 1 ? 1 : n === 2 || n === 4 ? 2 : n <= 9 ? 3 : Math.ceil(Math.sqrt(n)), W = cols <= 4 ? 1080 : cols <= 7 ? 1440 : 2000, M = 80, gap = cols <= 3 ? 36 : cols <= 7 ? 24 : 16;
   const rows = Math.max(1, Math.ceil(n / cols)), size = Math.floor((W - 2 * M - gap * (cols - 1)) / cols), k = Math.min(1, Math.max(.5, size / 283)), row = size + Math.round((cols <= 4 ? 142 : 104) * k);
-  return {W, M, gap, cols, size, row, k, H: 320 + rows * row + 70};
+  return {W, M, gap, cols, size, row, k, H: 320 + rows * row + 150};
 }
 /** affiche « Wishlist vinyle », aux couleurs de l'app : les pochettes, puis titre, artiste et édition cherchée ; miss = pochettes qui n'ont pas pu venir */
 export async function wishPNG(): Promise<{blob: Blob | null; miss: number}> {
   const L = wanted().slice(), G = wishGrid(L.length); let miss = 0;
-  const {cv, c} = await poster(G.W, G.H, "Tuneaway" + (SET.name ? " · " + SET.name : ""), T("Wishlist vinyle"));
+  const {cv, c} = await poster(G.W, G.H, SET.name || "Tuneaway", T("Wishlist vinyle"), L[0]?.cover), cop = accent();
   const one = async (i: number) => {
     /* petites cases : petites pochettes (mémoire du téléphone) */
     const it = L[i], im = await wishPic(it, L.length === 1 ? 920 : G.cols > 4 ? 300 : undefined), x = G.M + (i % G.cols) * (G.size + G.gap), y = 320 + Math.floor(i / G.cols) * G.row, z = G.size, k = G.k, ed = G.cols <= 4 ? editionOf(it) : null;
+    c.save(); round(c, x, y, z, z, Math.max(8, z * .035)); c.clip();
     if (im) { const q = Math.min(im.naturalWidth, im.naturalHeight); c.drawImage(im, (im.naturalWidth - q) / 2, (im.naturalHeight - q) / 2, q, q, x, y, z, z); }
-    else { miss++; c.fillStyle = "#2A2A2A"; c.fillRect(x, y, z, z); c.fillStyle = COP; c.beginPath(); c.arc(x + z / 2, y + z / 2, z * .3, 0, 7); c.fill(); c.fillStyle = "#2A2A2A"; c.beginPath(); c.arc(x + z / 2, y + z / 2, z * .05, 0, 7); c.fill(); }
-    clip(c, it.t, x, y + z + 42 * k, 700, Math.round(32 * k), INK, z); clip(c, it.a, x, y + z + 78 * k, 600, Math.round(26 * k), INK, z); if (ed) clip(c, editionLine(ed), x, y + z + 110 * k, 500, Math.round(21 * k), MUT, z);
+    else { miss++; const dot = (r: number, f: string) => { c.fillStyle = f; c.beginPath(); c.arc(x + z / 2, y + z / 2, z * r, 0, 7); c.fill(); }; c.fillStyle = FILL; c.fillRect(x, y, z, z); dot(.40, "#0B0B0D"); dot(.14, cop); dot(.018, "#0B0B0D"); }      // pas de pochette : un vinyle
+    c.restore();
+    clip(c, it.t, x, y + z + 42 * k, 700, Math.round(32 * k), INK, z); clip(c, it.a, x, y + z + 78 * k, 500, Math.round(26 * k), MUT, z); if (ed) clip(c, editionLine(ed), x, y + z + 110 * k, 500, Math.round(21 * k), MUT, z);
   };
   /* huit à la fois : une longue wishlist ne remplit pas la mémoire d'un coup */
   let next = 0; await Promise.all(Array.from({length: Math.min(8, L.length)}, async () => { while (next < L.length) await one(next++); }));
   if (!L.length) text(c, T("Wishlist vide pour l'instant"), 80, 400, 500, 34, MUT, {max: G.W - 160});
-  text(c, "tuneaway.github.io", 80, G.H - 46, 500, 30, MUT); return {blob: await jpg(cv), miss};
+  await foot(c, G.W, G.H); return {blob: await jpg(cv), miss};
 }
 
 let shelfBusy = false;

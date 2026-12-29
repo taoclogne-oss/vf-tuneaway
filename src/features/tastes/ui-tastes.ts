@@ -14,6 +14,9 @@ import {hear, hush, hearing, onEnded} from "./sound";
 import {openPortrait} from "./ui-portrait";
 import {lamp} from "../../app/aura";
 
+/** une question affichée : les espaces de la ponctuation et le trait d'union de « aimerais-tu » ne se coupent pas en fin de ligne */
+const glue = (s: string) => nb(s).replace(/-(?=(?:t-)?(?:tu|il|elle|on|ils|elles|vous|nous)\b)/g, "-\u2060");
+
 type Pick = Omit<Answer, "q" | "at" | "why"> & {sub: string};
 interface Found { artists: {n: string; am: number; pic: string | null}[]; tracks: {t: string; a: string; id: number; al: {t: string; cover?: string | null}}[] }
 /** une demande ; ratée (réseau), une seconde un instant après */
@@ -55,7 +58,7 @@ export function openTastes() {
   /* ---------- la question ---------- */
   const ask = (q: Question) => {
     clear(T("Question du jour") + " · " + fmtDate(new Date(), {day: "numeric", month: "long"}));
-    glow(null); body.dataset.k = q.k; body.append(el("h1", "", nb(T(q.q)).replace(/-(?=(?:t-)?(?:tu|il|elle|on|ils|elles|vous|nous)\b)/g, "-\u2060")), el("p", "tq-lead", T("Chaque jour, une nouvelle question.")));
+    glow(null); body.dataset.k = q.k; body.append(el("h1", "", glue(T(q.q))), el("p", "tq-lead", T("Chaque jour, une nouvelle question.")));
     const mineBtn = () => answers().length ? [btn("big ghost", T("Mes réponses"), () => list())] : [];
     if (q.k === "text") {
       const ta = el("textarea", "tq-text"); ta.maxLength = TEXT_MAX; ta.rows = 4; ta.placeholder = T(HINT.text); ta.setAttribute("aria-label", T(q.q));
@@ -116,7 +119,7 @@ export function openTastes() {
 let bar: HTMLElement | null = null;
 const drawBar = () => {
   if (!bar) return; const n = answers().length, ask = !answeredToday(), d = el("div"), now = new Date(), y = openYear(now), fresh = y && now.getTime() - openDay(y).getTime() < 32 * 864e5;   // bilan tout neuf : annoncé jusqu'à fin janvier
-  d.append(el("span", "kick", T("Mes goûts") + " · " + (ask ? T("Question du jour") : tn(n, "{n} réponse", "{n} réponses"))), el("b", "", ask ? nb(T(nextQuestion().q)) : fresh ? T("Ton bilan {0} est prêt", {0: y}) : T("Prochaine question demain")));
+  d.append(el("span", "kick", T("Mes goûts") + " · " + (ask ? T("Question du jour") : tn(n, "{n} réponse", "{n} réponses"))), el("b", "", ask ? glue(T(nextQuestion().q)) : fresh ? T("Ton bilan {0} est prêt", {0: y}) : T("Prochaine question demain")));
   bar.replaceChildren(d, el("i", "", "→"));
 };
 export function tastesBar() { bar = btn("tq-bar", null, () => openTastes()); drawBar(); return bar; }

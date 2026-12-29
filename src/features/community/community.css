@@ -150,6 +150,5 @@
 .cm-mitem .togs{margin-top:4px}
 
 @media (max-width:350px){.cm-top .cm-disc b{font-size:21px}.cm-acts .hb{width:41px}}
-@media (min-width:700px){.view .cm-feed{max-width:560px;margin-inline:auto}}
-@media (min-width:1080px){.view .cm-feed{max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 4px;align-items:start}}
+@media (min-width:700px){.cm-two .write{flex:none;padding:0 30px}.view .cm-feed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 0;align-items:start}.view .cm-feed>.cm-card:nth-child(odd){padding-right:10px}.view .cm-feed>.cm-card:nth-child(even){padding-left:10px}}
 @media (hover:hover) and (pointer:fine){.cm-name:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}.cm-mrow:hover{background:var(--fill-2)}}

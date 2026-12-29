@@ -33,6 +33,7 @@ import {releaseCamera} from "../features/shop/scanner";
 import {light, showLight} from "./aura";
 import {initDock, dockAt, dockView} from "./dock";
 import {initLens} from "./lens";
+import {initFit} from "../shared/fit";
 
 /* deux moteurs derrière un seul : extrait Apple Music, ou morceau entier YouTube si la personne l'a choisi */
 setEngine(createDualEngine(createPreviewEngine(), createYoutubeEngine(), wantsFull));
@@ -95,7 +96,7 @@ document.querySelectorAll("#tabs button").forEach(b => b.addEventListener("click
   go(v);
 }));
 $("scrim").addEventListener("click", () => closeSheet());
-initDock(go); initLens($("app"));
+initDock(go); initLens($("app")); initFit();
 
 /* ---------- langue : textes fixes de la page, et changement en direct (sans recharger) ---------- */
 const TAB_NAMES = {atlas: tk("Atlas"), bac: tk("Bac"), deck: tk("Platine"), shop: tk("Shop"), comm: tk("Communauté"), coll: tk("Collection"), prof: tk("Profil")};

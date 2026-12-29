@@ -31,7 +31,7 @@ import {drawHearts} from "../hearts/ui-hearts";
 import {myProgress, XP_RULES, GRADES, tierOf} from "./progress";
 import {NAV} from "../../app/nav";
 import type {Album} from "../../core/types";
-import {t as T, tk, tn, lbl, countryName, fmtDate, locale} from "../../i18n/i18n";
+import {t as T, tk, tn, nb, lbl, countryName, fmtDate, locale} from "../../i18n/i18n";
 import {langPicker} from "../../i18n/lang-picker";
 import {textPicker} from "../../app/text-size";
 import {isStandalone, openInstall, onComputer, platform} from "../onboarding/install";
@@ -42,7 +42,7 @@ import {drawDiscogs} from "./ui-discogs";
 import {recentRow, historySheet, logRow} from "./history";
 import {recapCard} from "./ui-recap";
 import {tastesBar} from "../tastes/ui-tastes";
-import {poster, text, png, shareFile, INK, MUT, DISP} from "../../shared/poster";
+import {poster, foot, round, text, png, shareFile, drawable, loadPic, INK, MUT, FILL} from "../../shared/poster";
 
 type Tab = "bib" | "crates";
 type Shelf = "hearts" | "side" | "vinyls";
@@ -106,7 +106,7 @@ export function profileCard() {
   const bar = el("div", "xpbar"), i = el("i"); i.style.width = Math.round(g.grade.pct * 100) + "%"; bar.appendChild(i); c.appendChild(bar);
   /* sous la barre : ce qu'il reste à gagner (à gauche) et le lien d'aide (à droite), sur une seule ligne */
   const next = el("div", "pnext");
-  next.append(el("span", "", g.grade.next ? T("Encore {0} XP pour « {1} »", {0: g.grade.need.toLocaleString(locale()), 1: T(g.grade.next)}) : T("Grade maximal atteint")),
+  next.append(el("span", "", g.grade.next ? nb(T("Encore {0} XP pour « {1} »", {0: g.grade.need.toLocaleString(locale()), 1: T(g.grade.next)})) : T("Grade maximal atteint")),
     btn("lnk xphow", T("Comment gagner ›"), () => xpSheet()));
   c.append(next, tastesBar());
   return c;
@@ -121,7 +121,7 @@ function xpSheet(gradesFirst = false) {
   const t = el("div", "xprules");
   XP_RULES.forEach(([k, pts, label]) => { const r = el("div", "xprule"); r.append(el("span", "", T(label)), el("b", "", "+" + pts), el("i", "", String(g.a[k]))); t.appendChild(r); });
   how.appendChild(t);
-  if (g.grade.next) ranks.appendChild(el("p", "fine", T("Encore {0} XP pour « {1} »", {0: g.grade.need.toLocaleString(locale()), 1: T(g.grade.next)})));
+  if (g.grade.next) ranks.appendChild(el("p", "fine", nb(T("Encore {0} XP pour « {1} »", {0: g.grade.need.toLocaleString(locale()), 1: T(g.grade.next)}))));
   ranks.appendChild(sec("", T("Les grades"), GRADES.length));
   const gl = el("div", "glist"); GRADES.forEach(([n, x], k) => { const r = el("div", "grow" + (k === g.grade.i ? " on" : k < g.grade.i ? " done" : "")); r.append(el("em", "", String(k + 1)), el("span", "gbadge g" + tierOf(k), T(n)), el("i", "", k === g.grade.i ? T("Ton grade") : (k < g.grade.i ? "✓ " : "") + x.toLocaleString(locale()) + " XP")); gl.appendChild(r); });
   ranks.appendChild(gl);
@@ -292,16 +292,18 @@ function drawWeek(b: HTMLElement) {
 }
 type Week = ReturnType<typeof weekStats>;
 async function passPNG(w: Week): Promise<Blob | null> {
-  const W = 1080, H = 1350, f = (d: Date) => fmtDate(d, {day: "numeric", month: "short"}), {cv, c} = await poster(W, H, T("Semaine du {0} au {1}", {0: f(w.from), 1: f(w.to)}), T("Passeport Tuneaway"));
+  const W = 1080, H = 1350, f = (d: Date) => fmtDate(d, {day: "numeric", month: "short"}), {cv, c} = await poster(W, H, T("Semaine du {0} au {1}", {0: f(w.from), 1: f(w.to)}), T("Passeport Tuneaway"), w.items[0]?.cover);
   if (SET.name) text(c, SET.name + " · " + T(myProgress().grade.name), 80, 330, 650, 36, INK, {max: W - 160});
-  ([[w.countries.length, T("pays")], [w.decades.length, T("décennies")], [w.fresh.length, T("genres nouveaux")]] as [number, string][]).forEach(([n, l], i) => { const x = 80 + i * 320; text(c, String(n), x - 6, 530, 700, 180, INK); text(c, l, x, 580, 500, 30, MUT, {max: 300}); });
-  let x = 80, y = 690; c.font = `500 30px ${DISP}`;
-  w.countries.slice(0, 14).forEach(cc => { const t = cname(cc); c.font = `500 30px ${DISP}`; const tw = c.measureText(t).width + 44; if (x + tw > W - 80) { x = 80; y += 80; } c.fillStyle = "#1E1E1E"; c.fillRect(x, y - 42, tw, 64); text(c, t, x + 22, y, 500, 30, INK); x += tw + 14; });
+  ([[w.countries.length, T("pays")], [w.decades.length, T("décennies")], [w.fresh.length, T("genres nouveaux")]] as [number, string][]).forEach(([n, l], i) => { const x = 80 + i * 320; text(c, String(n), x - 8, 540, 790, 210, INK, {max: 300, wide: true}); text(c, l, x, 594, 500, 32, MUT, {max: 290}); });
+  let x = 80, y = 708;
+  w.countries.slice(0, 14).forEach(cc => { const t = cname(cc); const tw = text(c, t, -2000, 0, 560, 32, INK) + 56; if (x + tw > W - 80) { x = 80; y += 82; } c.fillStyle = FILL; round(c, x, y - 45, tw, 68, 34); c.fill(); text(c, t, x + 28, y, 560, 32, INK); x += tw + 12; });
   y += 110;
   if (w.decades.length) { text(c, T("Époques : {0}", {0: w.decades.map(decName).join(" · ")}), 80, y, 650, 36, INK, {max: W - 160}); y += 62; }
   if (w.fresh.length) text(c, T("Nouveau : {0}", {0: w.fresh.slice(0, 4).map(sceneName).join(" · ")}), 80, y, 650, 36, INK, {max: W - 160});
-  text(c, "tuneaway.github.io", 80, H - 70, 500, 30, MUT);
-  return png(cv);
+  /* les pochettes de la semaine, s'il reste de la place */
+  const top = y + 26, z = 218, pics = top + z < H - 170 ? (await Promise.all(w.items.slice(0, 4).map(e => loadPic(drawable(e.cover))))).filter(p => !!p) : [];
+  pics.forEach((p, i) => { const px = 80 + i * (z + 16), py = H - 176 - z; c.save(); round(c, px, py, z, z, 10); c.clip(); c.drawImage(p, px, py, z, z); c.restore(); });
+  await foot(c, W, H); return png(cv);
 }
 async function sharePass(w: Week) {
   const blob = await passPNG(w); if (!blob) return;

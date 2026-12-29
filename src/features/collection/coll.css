@@ -168,5 +168,5 @@ i.hs-t{flex:none;font-size:var(--fs-meta);color:var(--ink-2)}
 
 @media (max-width:350px){.ptop .avatar{width:104px;height:104px;font-size:42px}.pwho b{font-size:29px}.pstat b{font-size:26px}.pbig.four b{font-size:52px}.hs-card:first-child{width:184px}}
 @media (min-width:560px){.crts{grid-template-columns:repeat(3,minmax(0,1fr))}.tampons{grid-template-columns:repeat(4,minmax(0,1fr))}.pbig.four{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media (min-width:1080px){.crts{grid-template-columns:repeat(5,minmax(0,1fr));gap:30px 20px}.tampons{grid-template-columns:repeat(6,minmax(0,1fr))}.pcard,.pr-nums,.pr-two,#v-prof .seg{width:min(100% - 2 * var(--gut),640px);margin-left:auto;margin-right:auto}}
+@media (min-width:1080px){.crts{grid-template-columns:repeat(5,minmax(0,1fr));gap:30px 20px}.tampons{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media (hover:hover) and (pointer:fine){.pinfo:hover{color:var(--ink)}.crt:hover .cov,.hs-card:hover .cov{filter:none}}

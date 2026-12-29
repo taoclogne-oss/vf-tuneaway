@@ -161,4 +161,5 @@ html[data-pal=galerie] .gs-in{background:#e9e9ec}
 .gs-more{align-self:flex-start;margin:10px 0 0}
 .gs-back{align-self:flex-start;margin-top:14px}
 @media (hover:hover) and (pointer:fine){.sc-radio:hover,.wg-nb:hover{background:var(--fill-2)}.gs-row:hover b{text-decoration:underline;text-decoration-color:rgb(var(--lum) / .4);text-underline-offset:3px}.wg-art:not(.on):hover{background:var(--fill-3)}}
-@media (min-width:700px){.a-decs{left:50%;right:auto;width:max-content;max-width:calc(100% - 320px);transform:translateX(-50%);top:calc(var(--st) + 14px)}.zctl{top:calc(var(--st) + 74px)}.fchip{top:calc(var(--st) + 74px)}.sc-hero{height:380px}}
+@media (min-width:700px){.a-decs{right:auto;width:max-content;max-width:calc(100% - 32px)}.sc-hero{height:380px}}
+@media (min-width:1000px){.a-decs{left:50%;max-width:calc(100% - 420px);transform:translateX(-50%);top:calc(var(--st) + 14px)}.zctl,.fchip{top:calc(var(--st) + 74px)}}

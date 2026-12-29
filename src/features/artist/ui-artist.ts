@@ -44,11 +44,11 @@ export function artistPage(n: string, o: ArtistPage = {}) {
   });
   /* présentation : la fiche de CET artiste (son numéro), jamais celle d'un homonyme */
   void card.then(c => artistBio(n, {dz: o.dz, am: o.am || (c && c.am), ja: o.ja})).then(h => {
-    if (h && h.pic) { const pic = h.pic, im = new Image(); im.alt = ""; im.decoding = "async"; im.onload = () => { lit = true; glow(pic.src); hero.classList.add("ok"); hero.after(link("art-credit", T("Photo") + " · " + pic.by + " ↗", pic.url)); }; im.onerror = () => { im.remove(); hero.classList.add("none"); }; im.src = pic.src; hero.prepend(im); } else hero.classList.add("none");
+    if (h && h.pic) { const pic = h.pic, im = new Image(); im.alt = ""; im.decoding = "async"; im.onload = () => { lit = true; glow(pic.src); hero.classList.add("ok"); hero.after(link("art-credit", T("Photo") + " · " + pic.by + "\u00a0↗", pic.url)); }; im.onerror = () => { im.remove(); hero.classList.add("none"); }; im.src = pic.src; hero.prepend(im); } else hero.classList.add("none");
     bio.textContent = ""; if (!h || !h.text) { bio.appendChild(el("p", "muted", T("Pas d'article trouvé pour cet artiste."))); return; }
     const p = el("p", "", shortBio(h.text)); bio.appendChild(p);
     if (p.textContent !== h.text) { const more = btn("lnk", T("Lire la suite"), () => { p.textContent = h.text; more.remove(); }); bio.appendChild(more); }
-    bio.appendChild(link("src", T("Wikipédia") + langNote(h.lang) + " · CC BY-SA ↗", h.url));
+    bio.appendChild(link("src", T("Wikipédia") + langNote(h.lang) + " · CC BY-SA\u00a0↗", h.url));
   }, () => { hero.classList.add("none"); bio.textContent = ""; bio.appendChild(el("p", "muted", T("Wikipédia ne répond pas pour l'instant."))); });
   /* ses albums, du plus récent au plus ancien */
   const drawAlbums = (list: Album[]) => {
