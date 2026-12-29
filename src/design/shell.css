@@ -112,8 +112,8 @@ html[data-pal=galerie] #sheet .sheet-x::before{background:rgb(0 0 0 / .1)}
 :is(.sh-pad,.albsheet,.liner) :is(.sec,.grid3){padding-left:0;padding-right:0}
 .sh-pad .sc-decs{margin:0 -22px;padding-left:22px;padding-right:22px}
 
-/* ---------- pleins écrans (bilan, Mes goûts, Défi) : une pièce à part, avec sa propre lampe (app/aura.ts) ---------- */
-.recap,.tq,.quiz{position:fixed;inset:0;z-index:48;display:flex;flex-direction:column;background:var(--bg);animation:layerin .42s var(--ease-drawer)}
+/* ---------- pleins écrans (bilan, Mes goûts, Défi, Musée) : une pièce à part, avec sa propre lampe (app/aura.ts) ---------- */
+.recap,.tq,.quiz,.musee{position:fixed;inset:0;z-index:48;display:flex;flex-direction:column;background:var(--bg);animation:layerin .42s var(--ease-drawer)}
 .tq{z-index:47}
 @keyframes layerin{from{opacity:0;transform:translateY(34px) scale(.985)}to{opacity:1;transform:none}}
 .lamp{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
@@ -137,5 +137,5 @@ html[data-pal=galerie] #sheet .sheet-x::before{background:rgb(0 0 0 / .1)}
 @media (prefers-reduced-motion:reduce){
   #dock,#tabs,#tabs::before,#sheet,#sheet.on,#toast,#toast.on{transition-property:opacity,visibility}
   #aura canvas,.lamp canvas{transition-duration:.3s!important}
-  .recap,.tq,.quiz{animation-name:viewin}
+  .recap,.tq,.quiz,.musee{animation-name:viewin}
 }

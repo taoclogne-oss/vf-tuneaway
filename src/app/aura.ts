@@ -40,7 +40,7 @@ export function bound(c: RGB, max = LIGHT_MAX): RGB {
 }
 /** d'où vient la lumière, écran par écran : hauteur du foyer (0 = haut), portée vers le bas, force */
 const SPOT: Record<string, [y: number, reach: number, k: number]> = {bac: [.40, .92, 1], deck: [.26, .86, 1], shop: [.02, .62, .92], comm: [.30, .84, .85], coll: [.02, .60, .85], prof: [.10, .60, .95],
-  recap: [.20, .88, 1], tq: [.24, .84, 1], quiz: [.30, .90, 1], alb: [.30, 1.1, 1]};
+  recap: [.20, .88, 1], tq: [.24, .84, 1], quiz: [.30, .90, 1], musee: [.26, .95, 1], alb: [.30, 1.1, 1]};
 
 /** peint le champ dans un tableau RGBA de w × h */
 export function field(g: Grid, out: Uint8ClampedArray, w: number, h: number, view = "deck") {
@@ -67,6 +67,7 @@ function readGrid(url: string): Promise<Grid | null> {
     const im = new Image(); im.crossOrigin = "anonymous"; im.decoding = "async"; const to = setTimeout(() => res(null), 8000);
     im.onload = () => { clearTimeout(to); try { const c = document.createElement("canvas"); c.width = c.height = 32; const x = c.getContext("2d", {willReadFrequently: true}); if (!x) { res(null); return; } x.drawImage(im, 0, 0, 32, 32); res(gridOf(x.getImageData(0, 0, 32, 32).data, 32, 32)); } catch (e) { res(null); } };
     im.onerror = () => { clearTimeout(to); res(null); };
+    if (/wikimedia\.org/.test(url)) im.referrerPolicy = "no-referrer";      // comme les images du Musée : la même demande, déjà en mémoire
     im.src = thumbOf(url);
   });
   if (grids.size > 80) grids.delete(grids.keys().next().value!);

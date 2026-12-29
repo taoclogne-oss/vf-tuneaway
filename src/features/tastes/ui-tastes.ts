@@ -55,7 +55,7 @@ export function openTastes() {
   /* ---------- la question ---------- */
   const ask = (q: Question) => {
     clear(T("Question du jour") + " · " + fmtDate(new Date(), {day: "numeric", month: "long"}));
-    glow(null); body.dataset.k = q.k; body.append(el("h1", "", nb(T(q.q))), el("p", "tq-lead", T("Chaque jour, une nouvelle question.")));
+    glow(null); body.dataset.k = q.k; body.append(el("h1", "", nb(T(q.q)).replace(/-(?=(?:t-)?(?:tu|il|elle|on|ils|elles|vous|nous)\b)/g, "-\u2060")), el("p", "tq-lead", T("Chaque jour, une nouvelle question.")));
     const mineBtn = () => answers().length ? [btn("big ghost", T("Mes réponses"), () => list())] : [];
     if (q.k === "text") {
       const ta = el("textarea", "tq-text"); ta.maxLength = TEXT_MAX; ta.rows = 4; ta.placeholder = T(HINT.text); ta.setAttribute("aria-label", T(q.q));

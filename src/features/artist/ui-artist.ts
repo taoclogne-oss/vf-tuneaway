@@ -9,6 +9,7 @@ import {loadArtist, freshArtist, readyDisco} from "../../services/data";
 import {artistCard, artistAm, artistBio} from "../../services/artist-info";
 import {albumSheet} from "../../shared/ui-common";
 import {NAV} from "../../app/nav";
+import {lamp} from "../../app/aura";
 import {appleAff} from "../money/money";
 import type {Album} from "../../core/types";
 import type {Artist} from "../discovery/types";
@@ -26,6 +27,7 @@ export function shortBio(s: string, max = BIO_SHORT) {
 export function artistPage(n: string, o: ArtistPage = {}) {
   const root = el("div", "art-page"), hero = el("div", "art-hero"), id = el("div", "art-id"), kick = el("div", "kick", T("Artiste"));
   id.append(kick, el("h2", "", n)); hero.append(el("i"), id); root.appendChild(hero);
+  const glow = lamp(root, "alb"); let lit = false; glow(null);                     // la fiche prend la lumière de la photo, sinon du premier album
   const bio = el("div", "art-bio"); bio.appendChild(el("p", "muted", "…")); root.appendChild(bio);
   if (o.genres && o.genres.length) { const g = el("div", "art-g"); o.genres.slice(0, 6).forEach(x => g.appendChild(btn("dchip", x.nom, () => { closeSheet(); setTimeout(() => NAV.scene(x.id), 280); }))); root.appendChild(g); }
   const discs = el("div"), grid = el("div", "wg-albums"), tops = el("div"); grid.appendChild(el("p", "muted", "…")); discs.append(sec("", T("Albums")), grid); root.append(discs, tops);
@@ -42,12 +44,12 @@ export function artistPage(n: string, o: ArtistPage = {}) {
   });
   /* présentation : la fiche de CET artiste (son numéro), jamais celle d'un homonyme */
   void card.then(c => artistBio(n, {dz: o.dz, am: o.am || (c && c.am), ja: o.ja})).then(h => {
-    if (h && h.pic) { const pic = h.pic, im = new Image(); im.alt = ""; im.decoding = "async"; im.onload = () => { hero.classList.add("ok"); hero.after(link("art-credit", T("Photo") + " · " + pic.by + " ↗", pic.url)); }; im.onerror = () => im.remove(); im.src = pic.src; hero.prepend(im); }
+    if (h && h.pic) { const pic = h.pic, im = new Image(); im.alt = ""; im.decoding = "async"; im.onload = () => { lit = true; glow(pic.src); hero.classList.add("ok"); hero.after(link("art-credit", T("Photo") + " · " + pic.by + " ↗", pic.url)); }; im.onerror = () => { im.remove(); hero.classList.add("none"); }; im.src = pic.src; hero.prepend(im); } else hero.classList.add("none");
     bio.textContent = ""; if (!h || !h.text) { bio.appendChild(el("p", "muted", T("Pas d'article trouvé pour cet artiste."))); return; }
     const p = el("p", "", shortBio(h.text)); bio.appendChild(p);
     if (p.textContent !== h.text) { const more = btn("lnk", T("Lire la suite"), () => { p.textContent = h.text; more.remove(); }); bio.appendChild(more); }
     bio.appendChild(link("src", T("Wikipédia") + langNote(h.lang) + " · CC BY-SA ↗", h.url));
-  }, () => { bio.textContent = ""; bio.appendChild(el("p", "muted", T("Wikipédia ne répond pas pour l'instant."))); });
+  }, () => { hero.classList.add("none"); bio.textContent = ""; bio.appendChild(el("p", "muted", T("Wikipédia ne répond pas pour l'instant."))); });
   /* ses albums, du plus récent au plus ancien */
   const drawAlbums = (list: Album[]) => {
     grid.textContent = ""; discs.querySelector(".art-more")?.remove();
@@ -55,7 +57,7 @@ export function artistPage(n: string, o: ArtistPage = {}) {
     if (!L.length && !o.dz && !o.am && lead && lead !== n && o.retry) { if (root.isConnected) o.retry(lead); return; }
     if (!L.length) { grid.appendChild(el("p", "muted", T("Pas trouvé en écoute pour l'instant."))); return; }
     const one = (al: Album) => { const b = btn("acard", null, () => open(al, n)), m = el("div", "am"); m.append(el("b", "", al.t), el("span", "", al.year ? String(al.year) : al.a)); b.append(cover(al), m); return b; };
-    L.slice(0, ALBUMS_FIRST).forEach(al => grid.appendChild(one(al)));
+    if (!lit) glow(L[0].cover); L.slice(0, ALBUMS_FIRST).forEach(al => grid.appendChild(one(al)));
     if (L.length > ALBUMS_FIRST) { const more = btn("lnk art-more", T("Voir les {n} autres", {n: L.length - ALBUMS_FIRST}), () => { more.remove(); L.slice(ALBUMS_FIRST).forEach(al => grid.appendChild(one(al))); }); discs.appendChild(more); }
   };
   void (async () => {
