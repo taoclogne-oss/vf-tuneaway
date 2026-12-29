@@ -1,0 +1,30 @@
+/* =====================================================================
+   LA LENTILLE des choix côte à côte (.seg) : elle glisse d'un choix à l'autre au lieu de sauter.
+   Les écrans redessinent souvent leur barre de choix entière : on se souvient de l'endroit où la lentille était, elle repart de là.
+   ===================================================================== */
+const seen = new Map<string, [x: number, w: number]>();
+const keyOf = (s: HTMLElement) => s.className.replace(/\b(lit|still)\b/g, "").trim() + "|" + (s.getAttribute("aria-label") || "") + "|" + s.children.length + "|" + (s.closest("[id]")?.id || "");
+/** pose la lentille d'une barre sous son choix allumé */
+export function setLens(s: HTMLElement) {
+  const on = s.querySelector<HTMLElement>(":scope>.on"); if (!on) { s.classList.remove("lit"); return; }
+  const w = on.offsetWidth, x = on.offsetLeft; if (!w) return;
+  const k = keyOf(s), was = s.classList.contains("lit") ? null : seen.get(k), put = (a: number, b: number) => { s.style.setProperty("--lx", a + "px"); s.style.setProperty("--lw", b + "px"); };
+  if (!s.classList.contains("lit")) { s.classList.add("still"); put(...(was || [x, w])); s.classList.add("lit"); void s.offsetWidth; s.classList.remove("still"); }
+  put(x, w); seen.set(k, [x, w]);
+  /* barre qui défile : le choix allumé reste visible */
+  if (s.scrollWidth > s.clientWidth + 2) { const l = x - (s.clientWidth - w) / 2; if (Math.abs(l - s.scrollLeft) > 8 && s.scrollTo) s.scrollTo({left: Math.max(0, l), behavior: was || !s.dataset.lensed ? "auto" : "smooth"}); }
+  s.dataset.lensed = "1";
+}
+let queued = false; const todo = new Set<HTMLElement>();
+const flush = () => { queued = false; const l = [...todo]; todo.clear(); l.forEach(s => { if (s.isConnected) setLens(s); }); };
+const add = (s: HTMLElement) => { todo.add(s); if (!queued) { queued = true; requestAnimationFrame(flush); } };
+export function initLens(root: HTMLElement) {
+  if (typeof MutationObserver === "undefined") return;
+  const scan = (n: Node) => { if (!(n instanceof HTMLElement)) return; if (n.classList.contains("seg")) add(n); else if (n.childElementCount) n.querySelectorAll<HTMLElement>(".seg").forEach(add); };
+  new MutationObserver(list => list.forEach(m => {
+    if (m.type === "attributes") { const t = m.target as HTMLElement; if (t.parentElement?.classList.contains("seg")) add(t.parentElement); else if (t.classList.contains("view") && t.classList.contains("on")) t.querySelectorAll<HTMLElement>(".seg").forEach(add); }
+    else if ((m.target as HTMLElement).classList?.contains("seg")) add(m.target as HTMLElement); else m.addedNodes.forEach(scan);
+  })).observe(root, {childList: true, subtree: true, attributes: true, attributeFilter: ["class"]});
+  addEventListener("resize", () => root.querySelectorAll<HTMLElement>(".seg").forEach(add));
+  root.querySelectorAll<HTMLElement>(".seg").forEach(add);
+}

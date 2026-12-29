@@ -30,6 +30,9 @@ import {readQuizLink} from "../features/quiz/quiz";
 import {openResult} from "../features/quiz/ui-quiz";
 import {mountProf, showProf} from "../features/profile/ui-profile";
 import {releaseCamera} from "../features/shop/scanner";
+import {light, showLight} from "./aura";
+import {initDock, dockAt, dockView} from "./dock";
+import {initLens} from "./lens";
 
 /* deux moteurs derrière un seul : extrait Apple Music, ou morceau entier YouTube si la personne l'a choisi */
 setEngine(createDualEngine(createPreviewEngine(), createYoutubeEngine(), wantsFull));
@@ -45,7 +48,7 @@ function go(v) {
   const was = view; view = v; if (v !== "deck") hideVideo();   // jamais de vidéo qui joue cachée
   document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v));
   document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
-  document.body.dataset.view = v;
+  document.body.dataset.view = v; dockAt(v); dockView($("v-" + v)); showLight(v);
   if (v === "atlas") startGlobe(); else stopGlobe();
   if (v === "bac") showBac();
   if (v === "shop" && was !== "shop") showShop(); else if (v !== "shop") releaseCamera();
@@ -82,7 +85,7 @@ function mini() {
   M.classList.toggle("pl", P.state === "playing");
 }
 M.addEventListener("click", () => { if (P.al) go("deck"); });
-on("state", mini); on("track", mini); on("load", () => { M.__al = null; mini(); });
+on("state", mini); on("track", mini); on("load", () => { M.__al = null; light("deck", P.al); mini(); });
 on("time", () => { if (M.hidden) return; const {t, d} = time(); const i = M.querySelector(".mbar i"); if (i) i.style.width = Math.min(100, d ? t / d * 100 : 0) + "%"; });
 
 /* ---------- onglets ---------- */
@@ -92,6 +95,7 @@ document.querySelectorAll("#tabs button").forEach(b => b.addEventListener("click
   go(v);
 }));
 $("scrim").addEventListener("click", () => closeSheet());
+initDock(go); initLens($("app"));
 
 /* ---------- langue : textes fixes de la page, et changement en direct (sans recharger) ---------- */
 const TAB_NAMES = {atlas: tk("Atlas"), bac: tk("Bac"), deck: tk("Platine"), shop: tk("Shop"), comm: tk("Communauté"), coll: tk("Collection"), prof: tk("Profil")};
@@ -118,7 +122,7 @@ export function start() {
   mountAtlas($("v-atlas")); mountBac($("v-bac")); mountDeck($("v-deck")); mountShop($("v-shop")); mountCommunity($("v-comm")); mountColl($("v-coll")); mountProf($("v-prof"));
   go("atlas");
   try { const v = sessionStorage.getItem("ph17auth:vue"); sessionStorage.removeItem("ph17auth:vue"); if (v && v !== "atlas" && $("v-" + v)) go(v); } catch (e) { /* */ }   // rechargée pour prendre la version du compte : même onglet
-  restore().then(ok => { if (ok) mini(); }).catch(() => {});
+  restore().then(ok => { if (ok) { light("deck", P.al); mini(); } }).catch(() => {});
   /* liens reçus : un bac (#bac=…), un avis (#avis=…), un résultat du défi (#defi=…) ou une invitation (#ami=…) */
   const sharedRev = readReviewLink(location.hash);
   if (sharedRev) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* */ } setTimeout(() => importReview(sharedRev), 400); }

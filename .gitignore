@@ -51,3 +51,6 @@ tools/apple/discos.json
 tools/youtube/brut.json
 tools/youtube/mb-brut.json
 tools/youtube/mb.json
+
+# Construction des robots de vérification (sans mémoire à part)
+dist-essai/
