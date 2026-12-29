@@ -19,7 +19,7 @@ describe("logo", () => {
 
   it("chaque couleur a ses icônes et sa fiche d'installation : même appli, même adresse, sa couleur", () => {
     const main = JSON.parse(readFileSync("public/manifest.webmanifest", "utf8"));
-    expect(main.id).toBe("/index.html");
+    expect(main.id).toBe("/vf-tuneaway/index.html"); // adresse partagée avec Tuneaway+ et test 2 : un identifiant à soi
     LOGO_IDS.filter(id => id !== LOGO_DEFAULT).forEach(id => {
       const m = JSON.parse(readFileSync(`public/logos/${id}.webmanifest`, "utf8"));
       expect([m.id, m.name, m.scope, m.start_url]).toEqual([main.id, main.name, "../", "../index.html?logo=" + id]);

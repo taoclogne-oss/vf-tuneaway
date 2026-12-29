@@ -15,6 +15,8 @@ wait $C || { tail -20 /tmp/vf-build.log; exit 1; }
 grep -E "Tests " /tmp/vf-tests.log
 grep -q '__VF = true' dist/index.html || { echo "Mémoire à part absente : on arrête."; exit 1; }
 grep -q 'Tuneaway VF' dist/manifest.webmanifest || { echo "Manifest inattendu : on arrête."; exit 1; }
+# l'adresse taoclogne-oss.github.io est partagée : un identifiant à soi, sinon installer cette version remplacerait Tuneaway+ (Android, ordinateur)
+grep -q '"id":"/vf-tuneaway/' dist/manifest.webmanifest || { echo "Identifiant d'appli partagé : on arrête."; exit 1; }
 touch dist/.nojekyll
 T=$(mktemp -d); IDX="$T/index"
 GIT_INDEX_FILE="$IDX" git --work-tree=dist add -A -f .
