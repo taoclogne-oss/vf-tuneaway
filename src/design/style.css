@@ -33,6 +33,11 @@ input:focus-visible,textarea:focus-visible{outline:none}
 .vhead{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding:calc(var(--st) + 22px) var(--gut) 16px}
 .vhead h1{font:760 var(--fs-2xl)/1.04 var(--disp);font-stretch:var(--wide);letter-spacing:-.045em}
 .vhead>div:first-child{min-width:0}
+/* un seul mot trop long pour la place (« Plattenspieler » sur un petit téléphone) : il se resserre, il ne passe pas sous les boutons */
+.vhead>.fit1{font-stretch:inherit;letter-spacing:inherit}
+.vhead>.fit1 h1{font-stretch:96%;letter-spacing:-.05em}
+.vhead>.fit2 h1{font-stretch:84%}
+.vhead>.fit3 h1{font-size:max(26px,.8em)}
 .vhead>div:first-child:has(>.kick){display:flex;flex-direction:column-reverse;gap:4px}
 .sec{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 14px;padding:0 var(--gut)}
 .sec h2{min-width:0;font:720 var(--fs-xl)/1.12 var(--disp);font-stretch:var(--semi);letter-spacing:-.034em}
@@ -114,8 +119,10 @@ input:placeholder-shown{text-overflow:ellipsis}
 .seg::-webkit-scrollbar{display:none}
 .seg::before{content:"";position:absolute;z-index:-1;left:0;top:3px;bottom:3px;width:var(--lw,0);border-radius:var(--r-pill);background:var(--lens);box-shadow:var(--lens-rim);transform:translateX(var(--lx,0));transition:transform var(--dur-spring) var(--spring),width var(--dur-spring) var(--spring);opacity:0}
 .seg.lit::before{opacity:1}
+/* la rangée défile : elle s'éteint au bord tant qu'il y a une suite (--fl et --fr suivent le doigt) */
+.roll{-webkit-mask:linear-gradient(90deg,transparent,#000 var(--fl,0px),#000 calc(100% - var(--fr,0px)),transparent);mask:linear-gradient(90deg,transparent,#000 var(--fl,0px),#000 calc(100% - var(--fr,0px)),transparent)}
 .seg.still::before{transition:none}
-.seg button{flex:1 0 auto;min-height:40px;padding:0 14px;border-radius:var(--r-pill);display:flex;align-items:center;justify-content:center;gap:6px;font-size:var(--fs-sm);font-weight:600;color:var(--ink-soft);white-space:nowrap}
+.seg button{transition:transform var(--dur-press) var(--ease-out),color .2s;flex:1 0 auto;min-height:40px;padding:0 14px;border-radius:var(--r-pill);display:flex;align-items:center;justify-content:center;gap:6px;font-size:var(--fs-sm);font-weight:600;color:var(--ink-soft);white-space:nowrap}
 .seg.fit1 button{padding:0 9px;gap:5px;font-stretch:88%}
 .seg.fit2 button{padding:0 6px;gap:4px;font-stretch:78%}
 .seg.fit3 button{padding:0 5px;gap:3px;font-size:12.5px;letter-spacing:-.03em}
@@ -258,6 +265,6 @@ input:placeholder-shown{text-overflow:ellipsis}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.15s!important;animation-duration:.2s!important}
   #mini.pl .mv,.dk-sleeve .sw,.rec.skel .cov,.trk .eq i{animation:none!important}
-  .seg::before{transition:none}
+  .seg::before,.a-decs::before{transition:none}
   .big:active,.pill:active,.tog:active,.dchip:active,.chip:active,.ib:active,.rb:active,.srcbtn:active,.scbtn:active,.seg button:active,.lang:active,.acard:active{transform:none}
 }

@@ -59,13 +59,24 @@ export function field(g: Grid, out: Uint8ClampedArray, w: number, h: number, vie
   }
 }
 
+/* ---------- clarté d'une pochette : le verre posé dessus en tient compte (app/dock.ts) ---------- */
+const clear = new Map<string, number>();
+/** clarté moyenne de pixels RGBA : 0 = noir, 1 = blanc */
+export function clarity(px: ArrayLike<number>): number { let s = 0, n = 0; for (let i = 0; i + 3 < px.length; i += 4) { s += lum([lin(px[i]), lin(px[i + 1]), lin(px[i + 2])]); n++; } return n ? s / n : 0; }
+/** clarté d'une pochette déjà lue ; sinon null, on la lit, et `then` est appelé quand la réponse est là (illisible : on la suppose plutôt claire) */
+export function clarityOf(url: string, then: () => void): number | null {
+  if (!url) return 0; const k = clear.get(url); if (k !== undefined) return k;
+  void readGrid(url).then(() => { if (!clear.has(url)) keepClear(url, .4); then(); }); return null;
+}
+function keepClear(url: string, v: number) { if (clear.size > 600) clear.delete(clear.keys().next().value!); clear.set(url, v); }
+
 /* ---------- lecture des pochettes ---------- */
 const grids = new Map<string, Promise<Grid | null>>();
 function readGrid(url: string): Promise<Grid | null> {
   const known = grids.get(url); if (known) return known;
   const p = new Promise<Grid | null>(res => {
     const im = new Image(); im.crossOrigin = "anonymous"; im.decoding = "async"; const to = setTimeout(() => res(null), 8000);
-    im.onload = () => { clearTimeout(to); try { const c = document.createElement("canvas"); c.width = c.height = 32; const x = c.getContext("2d", {willReadFrequently: true}); if (!x) { res(null); return; } x.drawImage(im, 0, 0, 32, 32); res(gridOf(x.getImageData(0, 0, 32, 32).data, 32, 32)); } catch (e) { res(null); } };
+    im.onload = () => { clearTimeout(to); try { const c = document.createElement("canvas"); c.width = c.height = 32; const x = c.getContext("2d", {willReadFrequently: true}); if (!x) { res(null); return; } x.drawImage(im, 0, 0, 32, 32); const d = x.getImageData(0, 0, 32, 32).data; keepClear(url, clarity(d)); res(gridOf(d, 32, 32)); } catch (e) { res(null); } };
     im.onerror = () => { clearTimeout(to); res(null); };
     if (/wikimedia\.org/.test(url)) im.referrerPolicy = "no-referrer";      // comme les images du Musée : la même demande, déjà en mémoire
     im.src = thumbOf(url);

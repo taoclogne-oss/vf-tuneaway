@@ -12,7 +12,7 @@
 /* le flou n'arrive que quand la page passe vraiment dessous */
 .mu-top::after{-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);-webkit-mask:linear-gradient(#000 40%,transparent);mask:linear-gradient(#000 40%,transparent);opacity:0;transition:opacity .25s}
 .mu-top.moved::after{opacity:1}
-.mu-x,.mu-top .mu-tt{background:var(--glass);-webkit-backdrop-filter:var(--blur-1);backdrop-filter:var(--blur-1);box-shadow:inset 0 .5px 0 rgb(var(--lum) / .42),inset 0 0 0 .5px rgb(var(--lum) / .15)}
+.mu-x,.mu-top .mu-tt{background:var(--glass-pic);-webkit-backdrop-filter:var(--blur-pic);backdrop-filter:var(--blur-pic);box-shadow:inset 0 .5px 0 rgb(var(--lum) / .42),inset 0 0 0 .5px rgb(var(--lum) / .15)}
 .mu-top .mu-x{width:44px;height:44px}
 .mu-top .mu-tt{flex:1;min-width:0;height:44px;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 17px;border-radius:22px}
 .mu-top .mu-tt .kick{font-size:var(--fs-2xs);font-weight:620;color:var(--ink)}
@@ -262,7 +262,7 @@
 .mu-go{position:relative;display:flex;align-items:center;gap:16px;width:100%;min-height:104px;padding:18px 18px 18px 22px;border-radius:30px;background:var(--fill-2);text-align:left;transition:transform var(--dur-fast) var(--ease-out),background-color .15s}
 .mu-go span:first-child{flex:1;min-width:0}
 .mu-go i{display:block;font-size:var(--fs-meta);color:var(--ink-2)}
-.mu-go b{display:block;margin-top:3px;font:730 25px/1.06 var(--disp);font-stretch:var(--semi);letter-spacing:-.042em;text-wrap:balance}
+.mu-go b{display:block;margin-top:3px;font:730 clamp(21px,6.4vw,25px)/1.06 var(--disp);font-stretch:var(--semi);letter-spacing:-.042em;text-wrap:balance;overflow-wrap:break-word}
 .mu-go .mu-ic{width:50px;height:50px;display:grid;place-items:center;border-radius:50%;background:var(--cop);color:var(--on-cop);box-shadow:inset 0 1px 0 rgb(255 255 255 / .3)}
 .mu-rc{background:var(--cop);color:var(--on-cop);box-shadow:inset 0 1px 0 rgb(255 255 255 / .3)}
 .mu-rc i{color:inherit}

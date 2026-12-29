@@ -42,6 +42,8 @@ const artistAlbums = loadArtist as unknown as (a: Artist, prio?: number) => Prom
 const COUNTRY_NAME: Record<string, string> = Object.fromEntries((COUNTRIES_JS as unknown as {c: string; name: string}[]).map(c => [c.c, c.name]));
 /** nom du pays dans la langue choisie, sinon le nom français */
 const cn = (c: string) => countryName(c, COUNTRY_NAME[c] || c);
+/** nom d'un pays touché sur le globe : aussi ceux qui n'ont aucun genre (« Soudan du Sud », pas « SS ») */
+function landName(c: string) { const n = cn(c); if (n !== c) return n; try { return new Intl.DisplayNames(["fr"], {type: "region"}).of(c === "UK" ? "GB" : c) || c; } catch (e) { return c; } }
 
 /** un genre à fiche détaillée, présenté comme tous les autres (plus de mise en avant) */
 const sceneHit = (sc: Scene): SearchHit => ({kind: "scene", id: sc.id, nom: sc.nom, sub: sc.lieu.split(" · ")[0] + " · " + cn(sc.pays) + " · " + sc.annees.replace(/\s/g, ""), acc: sc.acc, fam: SCENE_FAM[sc.id] || null});
@@ -142,7 +144,7 @@ export function mountAtlas(view: HTMLElement) {
     bk.textContent = T("Atlas · {0} genres", {0: WORLD.length + SCENES10.length});
     find.setAttribute("aria-label", T("Rechercher"));
     far.querySelector("span")!.textContent = T("Ailleurs"); vol.querySelector("span")!.textContent = T("Avion"); quiz.querySelector("span")!.textContent = T("Défi"); mus.querySelector("span")!.textContent = T("Musée");
-    drawDecs(decs); aim.classList.remove("on"); fchip.querySelector("button")?.setAttribute("aria-label", T("Revenir au monde"));
+    drawDecs(decs); aim.classList.remove("on"); fchip.querySelector("button")?.setAttribute("aria-label", T("Revenir au monde")); const land = fchip.querySelector("span"); if (land?.dataset.c) land.textContent = landName(land.dataset.c);
   };
   relabel();
 
@@ -159,7 +161,7 @@ export function mountAtlas(view: HTMLElement) {
     onPickWorld: g => openAny(g.id),
     onTouch: () => { touches++; landed(); stopPreview(); },
     canIdle: () => !sheetIsOpen() && !touches,           // touché une fois, il ne bouge plus tout seul : les points restent sous le doigt
-    onFocus: code => { fchip.textContent = ""; fchip.classList.toggle("on", !!code); if (code) { const x = svgBtn("", ICON.x, T("Revenir au monde"), () => G?.reset()); fchip.append(el("span", "", code), x); } }
+    onFocus: code => { fchip.textContent = ""; fchip.classList.toggle("on", !!code); if (code) { const x = svgBtn("", ICON.x, T("Revenir au monde"), () => G?.reset()); const n = el("span", "", landName(code)); n.dataset.c = code; fchip.append(n, x); } }
   }, small);
   G.setDim(sc => { const f = famPick(), w = worldById.get(sc.id); return (!!f && famOf(sc.id) !== f) || (!!SET.dec && (w ? !activeIn(w, SET.dec) : !itemsFor(SC.get(sc.id)!, SET.dec).length)); });
   applyWorldFilter();
@@ -191,11 +193,12 @@ let relabel: (() => void) | null = null;
 /** langue changée : redit les textes de l'Atlas */
 export const relabelAtlas = () => { if (relabel) relabel(); };
 function drawDecs(box: HTMLElement) {
-  box.textContent = "";
+  const x = box.scrollLeft; box.textContent = "";   // la rangée reste où elle était (sinon la décennie choisie sort de l'écran)
   [null, ...DECADES].forEach(d => {
     const b = btn("dchip" + (SET.dec === d ? " on" : ""), d ? decLabel(d) : T("Toutes"), () => { SET.dec = d; saveSet(); drawDecs(box); applyWorldFilter(); G?.redraw(); });
     if (!scenesWith(d)) b.disabled = true; box.appendChild(b);
   });
+  box.scrollLeft = x;
 }
 /** famille choisie (mémorisée dans les réglages ph17:set) : masque les genres des autres familles ; la décennie les estompe */
 const famPick = () => (typeof SET.fam === "string" && familyOf(SET.fam) ? SET.fam : null) as string | null;

@@ -20,12 +20,15 @@ body[data-view=atlas] #aura{opacity:0;transition:none}
 
 /* ---------- haut de l'écran : le contenu s'efface sous l'heure et la batterie, sans trait ---------- */
 #edge{position:fixed;left:0;right:0;top:0;height:calc(var(--st) + 26px);z-index:30;pointer-events:none;opacity:0;transition:opacity .22s}
-#edge::before{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0 / .62) 30%,rgb(0 0 0 / 0));-webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%);-webkit-mask:linear-gradient(#000 42%,transparent);mask:linear-gradient(#000 42%,transparent)}
+#edge::before{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0 / .66) 30%,rgb(0 0 0 / 0));-webkit-backdrop-filter:blur(12px) saturate(170%) brightness(.8);backdrop-filter:blur(12px) saturate(170%) brightness(.8);-webkit-mask:linear-gradient(#000 42%,transparent);mask:linear-gradient(#000 42%,transparent)}
 body.scrolled #edge{opacity:1}
 body[data-view=atlas] #edge{display:none}
 
 /* ---------- la barre : un seul objet à deux étages, le lecteur au-dessus des onglets ---------- */
 #dock{position:fixed;left:12px;right:12px;bottom:var(--dock-b);max-width:540px;margin:0 auto;z-index:40;border-radius:30px;background:var(--glass-2);-webkit-backdrop-filter:var(--blur-2);backdrop-filter:var(--blur-2);box-shadow:var(--lift-2);transition:border-radius .3s var(--ease-out)}
+/* le verre réagit : quand une pochette claire passe dessous, une ombre monte dans la barre (app/dock.ts pose --dim, de 0 à 1) */
+#dock::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#08080A;opacity:calc(var(--dim,0) * .56);transition:opacity .4s var(--ease-out);pointer-events:none}
+@media (prefers-reduced-transparency:reduce){#dock::after{display:none}}
 body.hasmini{--dock:calc(var(--tab) + var(--play) + var(--dock-b))}
 #tabs{--n:7;--i:0;position:relative;display:flex;height:var(--tab);padding:0 5px;touch-action:none;transition:height .34s var(--ease-drawer)}
 #tabs button{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--ink);transition:color .22s}
@@ -33,11 +36,12 @@ body.hasmini{--dock:calc(var(--tab) + var(--play) + var(--dock-b))}
 #tabs svg g{transition:opacity .16s}
 #tabs .f{opacity:0;fill:currentColor;stroke:none}
 #tabs button.on{color:var(--copt)}
+#tabs button.on span{color:var(--cop2)}
 #tabs button.on .f{opacity:1}
 #tabs button.on .o{opacity:0}
 #tabs button span{max-width:100%;overflow:hidden;font-size:min(var(--fs-micro),2.72vw);line-height:1.12;font-weight:600;font-stretch:76%;letter-spacing:.004em;white-space:nowrap;transition:opacity .2s}
 /* la lentille : elle suit l'onglet choisi, et le doigt quand on glisse (app/dock.ts pose --i) */
-#tabs::before{content:"";position:absolute;left:5px;top:5px;bottom:5px;width:calc((100% - 10px) / var(--n));border-radius:25px;background:var(--lens);box-shadow:var(--lens-rim);transform:translateX(calc(var(--i) * 100%));transition:transform var(--dur-spring) var(--spring)}
+#tabs::before{content:"";position:absolute;left:5px;top:5px;bottom:5px;width:calc((100% - 10px) / var(--n));border-radius:25px;background:linear-gradient(180deg,rgb(var(--lum) / .19),rgb(var(--lum) / .09));box-shadow:var(--lens-rim);transform:translateX(calc(var(--i) * 100%));transition:transform var(--dur-spring) var(--spring)}
 #tabs.hold::before{transform:translateX(calc(var(--i) * 100%)) scale(1.1,1.12);transition:transform .16s var(--ease-out)}
 #tabs.hold button.near svg{transform:scale(1.14)}
 /* en descendant dans une page, les noms s'effacent et la barre s'amincit : tout reste à un seul appui */
@@ -85,10 +89,17 @@ body.typing #dock{visibility:hidden}
 #sheet.tall{max-height:calc(100% - var(--st) - 12px)}
 /* recherche : pleine hauteur, champ collé en haut, au-dessus du clavier */
 #sheet.find{top:calc(var(--st) + 12px);max-height:none;padding-bottom:calc(var(--sb) + 28px + var(--kb,0px))}
-#sheet.find .stick{position:sticky;top:34px;z-index:2;padding-bottom:6px}
+#sheet.find .stick{position:sticky;top:48px;z-index:2;padding-bottom:6px}
+.stick>*{margin-top:0!important}
+.stick>.search{background:#2a2a2d}
+html[data-pal=galerie] .stick>.search{background:#e9e9ec}
+/* la liste s'éteint derrière le champ au lieu de ressortir autour de ses bords ronds */
+#sheet.find.moved .stick::before{content:"";position:absolute;z-index:-1;inset:-10px -22px -8px;background:linear-gradient(#1c1c1e,#19191b 80%,rgb(25 25 27 / 0));pointer-events:none}
+html[data-pal=galerie] #sheet.find .stick::before{display:none}
 /* poignée : la fiche suit le doigt ; le contenu s'efface dessous au lieu d'être coupé */
 #sheet .grab{position:sticky;top:0;height:58px;margin-bottom:-24px;z-index:3;cursor:grab;touch-action:none;pointer-events:none}
 #sheet:is(.tall,.find).moved .grab{background:linear-gradient(#1e1e20 42%,rgb(30 30 32 / 0))}
+#sheet.find.moved:has(.stick) .grab{background:linear-gradient(#1e1e20 41px,rgb(30 30 32 / 0) 49px)}
 #sheet.moved:not(.tall):not(.find) .grab{background:linear-gradient(rgb(18 18 20 / .92) 34%,rgb(18 18 20 / 0))}
 html[data-pal=galerie] #sheet .grab{background:none!important}
 #sheet .grab>*,#sheet .grab::after{pointer-events:auto}
@@ -101,8 +112,9 @@ html[data-pal=galerie] #sheet .grab{background:none!important}
 @media (hover:hover) and (pointer:fine){#sheet .sheet-x:hover::before{background:rgb(84 84 89 / .9)}}
 html[data-pal=galerie] #sheet .sheet-x::before{background:rgb(0 0 0 / .1)}
 
-/* bouton posé sur une liste qui défile : la liste s'éteint derrière lui (le fond du bouton passe sur ::after, le fondu est dessous) */
-:is(.bac-pick-go,.imp-go).big{position:sticky;bottom:calc(var(--go-b) + var(--sb));z-index:2;margin-top:18px;background:none;box-shadow:none}
+/* bouton posé sur une liste qui défile : la liste s'éteint derrière lui (le fond du bouton passe sur ::after, le fondu est dessous).
+   Un « sticky » se cale sur le contenu de la fiche, sans sa marge du bas (28px + --sb) : on la retire, sinon la liste reparaît sous le bouton. */
+:is(.bac-pick-go,.imp-go).big{position:sticky;bottom:calc(var(--go-b) - 28px);z-index:2;margin-top:18px;background:none;box-shadow:none}
 :is(.bac-pick-go,.imp-go)::before{content:"";position:absolute;z-index:-2;left:-22px;right:-22px;top:-34px;bottom:calc(-1 * var(--go-b) - var(--sb));background:linear-gradient(rgb(18 18 20 / 0),var(--solid) 40px);pointer-events:none}
 :is(.bac-pick-go,.imp-go)::after{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;background:var(--cop);box-shadow:inset 0 1px 0 rgb(255 255 255 / .30),inset 0 0 0 .5px rgb(255 255 255 / .16)}
 

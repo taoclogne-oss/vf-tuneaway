@@ -13,7 +13,7 @@ Répondre **en français, en notes courtes**, sans jargon. Être franc quand une
 
 ## Commandes
 - PowerShell : commencer par `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')` (sinon `git`/`npm` introuvables).
-- `npx tsc --noEmit` ; `bash tools/tests.sh` (999 tests en trois paquets, ~45 s) ; `ESSAI=1 npx vite build` → `dist-essai/`, version d'essai sans la mémoire à part, pour les photos et les robots ; `npx vite preview --port 4203` pour regarder `dist`.
+- `npx tsc --noEmit` ; `bash tools/tests.sh` (1 030 tests environ en trois paquets, ~45 s) ; `ESSAI=1 npx vite build` → `dist-essai/`, version d'essai sans la mémoire à part, pour les photos et les robots ; `npx vite preview --port 4203` pour regarder `dist`.
 - Avant un test dans le navigateur : désinscrire le service worker et vider `caches` (sinon l'ancienne version est servie).
 
 ## Publication — LE SITE PRINCIPAL N'EST JAMAIS TOUCHÉ D'ICI
@@ -244,4 +244,10 @@ Prompt « 5 évolutions » (03/12/2026) : lot 1 (Écouter en entier, pressages, 
   - `font-size:0` avec un texte dedans crée une 2e ligne de grille : centrer un chevron en `position:absolute`.
   - `.bin` : `clip-path:inset(-34px 0)` et non `overflow:hidden` (les ombres étaient coupées).
   - Un `transform` ou un `filter` sur un parent casse le flou (`backdrop-filter`) de ses enfants.
+  - **Photos sans verre** : sur le PC de Tao, Windows a « Effets de transparence » coupé → Edge annonce « transparence réduite » → les barres sont pleines (c'est voulu). Les outils de `tools/audit/` demandent maintenant le vrai verre ; pour voir l'autre cas : `RM='[{"name":"prefers-reduced-transparency","value":"reduce"}]'` avec l'outil photo.
+  - Un élément `position:sticky` dans une fiche se cale sur le contenu, sans la marge du bas de la fiche (28 px + `--sb`) : à retirer dans le calcul, sinon la liste reparaît dessous.
+  - Deux marges négatives qui se touchent ne s'ajoutent pas : la photo d'un genre s'arrêtait 24 px sous le bord de la fiche. `.scene` et `.art-page` sont en `display:flow-root`.
+  - Homonyme : les titres trouvés par la recherche sont des `.gs-row.trk`, les pistes de la platine des `li.trk`. Garder `li.` dans deck.css.
+  - `hear()` a besoin d'un rond `<i class="hic">` dans le bouton posé sur une pochette, sinon l'icône est nue.
+  - Le navigateur affiche « … » dès qu'il manque moins d'un pixel : `fit.ts` mesure au dixième de pixel.
 - Robots mis à jour : le titre d'une histoire courte est `.mu-h1` (dans la page) et non plus `.mu-tt h1`.

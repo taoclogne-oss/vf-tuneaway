@@ -20,10 +20,14 @@
 .brand .phono img{width:32px;height:32px;flex:none}
 .brand .kick{margin-top:5px;font-size:var(--fs-xs);color:var(--ink-2)}
 .a-find{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:calc(var(--st) + 12px);z-index:3}
-.a-decs{position:absolute;left:16px;right:16px;top:calc(var(--st) + 80px);height:44px;display:flex;align-items:center;gap:0;overflow-x:auto;padding:0 4px;border-radius:22px;background:rgb(22 22 25 / .66);box-shadow:inset 0 .5px 0 rgb(var(--lum) / .26),inset 0 0 0 .5px rgb(var(--lum) / .10);scrollbar-width:none;z-index:2}
+.a-decs{position:absolute;left:16px;right:16px;top:calc(var(--st) + 80px);height:44px;display:flex;align-items:center;gap:0;overflow-x:auto;padding:0 4px;border-radius:22px;background:rgb(22 22 25 / .66);box-shadow:inset 0 .5px 0 rgb(var(--lum) / .26),inset 0 0 0 .5px rgb(var(--lum) / .10);scrollbar-width:none;z-index:2;isolation:isolate}
 .a-decs::-webkit-scrollbar{display:none}
+.a-decs::before{content:"";position:absolute;z-index:-1;left:0;top:4px;bottom:4px;width:var(--lw,0);border-radius:var(--r-pill);background:var(--lens);box-shadow:var(--lens-rim);transform:translateX(var(--lx,0));transition:transform var(--dur-spring) var(--spring),width var(--dur-spring) var(--spring);opacity:0}
+.a-decs.lit::before{opacity:1}
+.a-decs.still::before{transition:none}
 .a-decs .dchip{height:36px;padding:0 13px;background:none;color:var(--ink-soft)}
-.a-decs .dchip.on{color:var(--ink);background:var(--lens);box-shadow:var(--lens-rim)}
+.a-decs .dchip.on{color:var(--ink);background:none;box-shadow:none}
+.a-decs:not(.lit) .dchip.on{background:var(--lens);box-shadow:var(--lens-rim)}
 .zctl{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:calc(var(--st) + 136px);display:flex;flex-direction:column;width:46px;border-radius:23px;background:rgb(22 22 25 / .66);box-shadow:inset 0 .5px 0 rgb(var(--lum) / .26),inset 0 0 0 .5px rgb(var(--lum) / .10);z-index:2}
 .zctl .glass{height:44px;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;font:400 24px/1 var(--sans)}
 .zctl .glass::before{display:none}
@@ -64,7 +68,10 @@ body.sheeted .reticle{opacity:0;transition-delay:0s}   /* une fiche est ouverte 
 }
 
 /* ---------- fiche d'un genre : la photo du lieu prend toute la largeur et se fond dans la fiche ---------- */
-.scene{--a:#C98A5B}
+/* flow-root : sans lui, la marge de la photo et celle de la poignée se confondent, et la photo s'arrête 24 px sous le bord de la fiche */
+.scene{--a:#C98A5B;display:flow-root}
+#sheet:has(.sc-hero.ok):not(.moved) .grab{background:none}
+#sheet:has(.sc-hero.ok):not(.moved) .grab::before{background:rgb(255 255 255 / .7)}
 .sc-hero{position:relative;height:min(330px,44vh);margin:-34px 0 0;overflow:hidden;background:linear-gradient(180deg,var(--fill-2),transparent)}
 .sc-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s var(--ease-out);-webkit-mask:linear-gradient(#000 34%,transparent 97%);mask:linear-gradient(#000 34%,transparent 97%)}
 .sc-hero.ok img{opacity:.92}
@@ -111,12 +118,16 @@ body.sheeted .reticle{opacity:0;transition-delay:0s}   /* une fiche est ouverte 
 .wg-nb:active{transform:scale(.97);background:var(--fill-2)}
 .wg-nb b{max-width:100%;font-size:15px;font-weight:620;line-height:1.3;letter-spacing:-.012em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wg-nb span{max-width:100%;font-size:var(--fs-meta);color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.farban{display:flex;align-items:center;gap:14px;margin:18px 20px 0;padding:10px 12px 10px 10px;border-radius:22px;background:var(--fill-1)}
-.farban .cov{width:64px;flex:none;border-radius:14px}
-.farban>div:not(.cov){flex:1;min-width:0;display:flex;flex-direction:column}
-.farban .kick{font-size:var(--fs-xs)}
-.farban b{font-weight:640;line-height:1.3;letter-spacing:-.014em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.farban span{font-size:var(--fs-meta);color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* « Ailleurs » : d'où vient le disque sur une ligne à lui, puis le disque ; le titre a deux lignes avant d'être coupé */
+.farban{display:grid;grid-template-columns:64px minmax(0,1fr) auto auto;align-items:center;column-gap:10px;margin:18px 20px 0;padding:11px 12px 12px;border-radius:22px;background:var(--fill-1)}
+.farban>div:not(.cov){display:contents}
+.farban .kick{grid-column:1/-1;grid-row:1;padding:0 2px 9px;font-size:var(--fs-xs);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.farban .cov{grid-column:1;grid-row:2/4;width:64px;border-radius:12px}
+.farban b{grid-column:2;grid-row:2;align-self:end;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;margin-left:4px;font-weight:640;line-height:1.24;letter-spacing:-.016em;overflow:hidden;overflow-wrap:anywhere}
+.farban span{grid-column:2;grid-row:3;align-self:start;margin-left:4px;font-size:var(--fs-meta);color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.farban .pp{grid-column:3;grid-row:2/4}
+.farban .rb{grid-column:4;grid-row:2/4;width:46px;height:46px}
+.farban .rb svg{width:21px;height:21px}
 .pp.sm{width:46px;height:46px;flex:none}
 .pp.sm svg{width:21px;height:21px}
 

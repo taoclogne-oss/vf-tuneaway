@@ -30,6 +30,8 @@ Une pièce d'écoute la nuit. La seule lampe, c'est le disque.
 ## Matière
 
 - **Verre** : `--glass`, `--glass-2`, `--glass-3` + `--blur-1/2/3`. Un liseré lumineux en haut (`inset 0 .5px 0`), un trait à peine visible autour. Jamais un verre clair posé sur un autre verre clair.
+- **Le verre réagit** : la barre regarde ce qui passe dessous (`feel()` dans `dock.ts`). Du sombre : elle reste claire et prend la couleur. Une pochette claire ou un bouton plein : elle s'assombrit (`--dim`, 0 à 1), et ses noms restent lisibles. Recette : flou, puis couleur poussée (`saturate`), puis lumière baissée (`brightness`), dans cet ordre.
+- **Verre posé sur une pochette** (note, bouton lecture) : `--glass-pic` + `--blur-pic`, plus sombre que les autres.
 - **Verre et performances** : au plus trois surfaces floutées à l'écran. Rien ne flotte au-dessus d'un flou qui bouge. Une grande fiche (`.tall`, `.find`) est pleine, pas floutée.
 - **Le bord** : en haut de l'écran, le contenu s'efface sous l'heure (`#edge`) au lieu d'être coupé par un trait.
 - **Boîtes** : une boîte = quelque chose qui se touche, ou un groupe de réglages. Jamais une boîte dans une boîte, jamais une boîte pour ranger du texte.
@@ -56,9 +58,10 @@ Une seule famille, **Mona Sans** (hébergée avec l'appli) : elle change de larg
 ## Composants à réutiliser
 
 - `.big` (54 px, une action par écran en `.cop`), `.pill`, `.tog`, `.ib` / `.rb` (ronds), `.lnk` (texte souligné).
-- `.seg` : choix côte à côte, avec la lentille. `.dchip` : filtres, **le choisi est blanc**, pas orange.
+- `.seg` (et les décennies de l'Atlas) : choix côte à côte, avec la lentille. Trop large, la rangée défile et s'éteint au bord (`.roll`, posé par `lens.ts`) : jamais un mot coupé net. `.dchip` : filtres, **le choisi est blanc**, pas orange.
 - `.lrow`, `.srow`, `.gs-row` : lignes. `.acard` + `.cov` : disque. `.es` : état vide (une icône fine, un titre, une phrase, une action).
-- Un bouton posé sur une liste qui défile (`.bac-pick-go`, `.imp-go`) a un fondu derrière lui.
+- Un bouton posé sur une liste qui défile (`.bac-pick-go`, `.imp-go`) a un fondu derrière lui. Un champ de recherche collé en haut (`.stick`) aussi.
+- Une fiche qui s'ouvre sur une photo (genre, artiste) : la photo va jusqu'au bord de la fiche, sans bande au-dessus.
 - `lamp(boîte, écran)` éclaire un plein écran ou une fiche avec une pochette.
 
 ## Règles qui ne se discutent pas

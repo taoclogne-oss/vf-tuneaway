@@ -1,6 +1,6 @@
 /* La lumière du disque : quelle que soit la pochette, le texte posé dessus se lit, et le noir reste noir en bas. */
 import {describe, it, expect} from "vitest";
-import {bound, field, gridOf, LIGHT_MAX} from "../src/app/aura";
+import {bound, clarity, field, gridOf, LIGHT_MAX} from "../src/app/aura";
 
 const lin = (v: number) => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4;
 const lum = (r: number, g: number, b: number) => .2126 * lin(r) + .7152 * lin(g) + .0722 * lin(b);
@@ -21,6 +21,7 @@ describe("la lumière du disque", () => {
   it("la clarté est plafonnée, et un bleu pur ne devient pas fluo", () => {
     for (const c of [[1, 1, 1], [1, .9, 0], [0, 0, 1], [.02, .02, .02]] as [number, number, number][]) { const o = bound(c); expect(.2126 * o[0] + .7152 * o[1] + .0722 * o[2]).toBeLessThanOrEqual(LIGHT_MAX + 1e-9); expect(Math.max(...o)).toBeLessThanOrEqual(.34 + 1e-9); }
   });
+  it("la clarté d'une pochette va du noir au blanc", () => { expect(clarity(COVERS[1][1])).toBe(0); expect(clarity(COVERS[0][1])).toBeCloseTo(1, 5); expect(clarity(COVERS[6][1])).toBeCloseTo(.5, 2); expect(clarity([])).toBe(0); });
   it("loin du disque, le noir est noir", () => {
     const out = new Uint8ClampedArray(W * H * 4); field(gridOf(COVERS[2][1], 32, 32), out, W, H, "deck");
     for (let x = 0; x < W; x++) { const i = ((H - 1) * W + x) * 4; expect([out[i], out[i + 1], out[i + 2]]).toEqual([0, 0, 0]); }

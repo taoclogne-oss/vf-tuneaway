@@ -5,17 +5,23 @@
    ===================================================================== */
 import {tidy} from "./typo";
 
-const LABELS = ".big>span,.tog>span,.scbtn>span,.srcbtn>span,.seg button>span,.pr-num>span,.bac-title>h1,.mu-tab>b";
+const LABELS = ".big>span,.tog>span,.scbtn>span,.srcbtn>span,.seg button>span,.pr-num>span,.bac-title>h1,.mu-tab>b,.vhead h1";
 const STEPS = ["fit1", "fit2", "fit3"];
 /** place offerte et texte du dernier calcul : tant qu'ils n'ont pas changé, on ne le refait pas (et on ne tourne pas en rond) */
 const done = new WeakMap<Element, string>();
 const keyOf = (s: HTMLElement, b: HTMLElement) => [b.parentElement?.clientWidth, s.textContent, document.documentElement.dataset.text].join("|");
 
+/** ça dépasse ? au dixième de pixel près : à moins d'un pixel, le navigateur met déjà « … » alors que les largeurs arrondies sont égales */
+function over(s: HTMLElement) {
+  if (s.scrollWidth > s.clientWidth) return true; if (!s.firstChild) return false;
+  const r = document.createRange(); r.selectNodeContents(s); return !!r.getBoundingClientRect && r.getBoundingClientRect().width > s.getBoundingClientRect().width + .1;
+}
 export function fit(s: HTMLElement) {
   const b = s.parentElement; if (!b || !s.clientWidth) return;                 // écran caché : on repassera quand il s'affichera
-  const key = keyOf(s, b); if (done.get(s) === key) return; done.set(s, key);
+  /* déjà réglé pour cette place : on s'arrête là, sauf si un voisin est arrivé entre-temps et que ça déborde de nouveau */
+  const key = keyOf(s, b); if (done.get(s) === key && (!over(s) || b.classList.contains("fit3"))) return; done.set(s, key);
   b.classList.remove(...STEPS);
-  for (const c of STEPS) { if (s.scrollWidth <= s.clientWidth) break; b.classList.add(c); }
+  for (const c of STEPS) { if (!over(s)) break; b.classList.add(c); }
 }
 
 /** surveille tous les libellés de l'appli, ceux d'aujourd'hui et ceux qui arriveront */
