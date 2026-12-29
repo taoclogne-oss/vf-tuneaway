@@ -115,9 +115,10 @@ input:placeholder-shown{text-overflow:ellipsis}
 .seg::before{content:"";position:absolute;z-index:-1;left:0;top:3px;bottom:3px;width:var(--lw,0);border-radius:var(--r-pill);background:var(--lens);box-shadow:var(--lens-rim);transform:translateX(var(--lx,0));transition:transform var(--dur-spring) var(--spring),width var(--dur-spring) var(--spring);opacity:0}
 .seg.lit::before{opacity:1}
 .seg.still::before{transition:none}
-.seg button{flex:1 0 auto;min-height:40px;padding:0 14px;border-radius:var(--r-pill);display:flex;align-items:center;justify-content:center;gap:6px;font-size:var(--fs-sm);font-weight:600;color:var(--ink-2);white-space:nowrap}
+.seg button{flex:1 0 auto;min-height:40px;padding:0 14px;border-radius:var(--r-pill);display:flex;align-items:center;justify-content:center;gap:6px;font-size:var(--fs-sm);font-weight:600;color:var(--ink-soft);white-space:nowrap}
 .seg.fit1 button{padding:0 9px;gap:5px;font-stretch:88%}
 .seg.fit2 button{padding:0 6px;gap:4px;font-stretch:78%}
+.seg.fit3 button{padding:0 5px;gap:3px;font-size:12.5px;letter-spacing:-.03em}
 .seg button.on{color:var(--ink)}
 .seg:not(.lit) button.on{background:var(--fill-3)}
 .seg button i{font-size:var(--fs-xs);font-weight:500;color:var(--ink-2)}

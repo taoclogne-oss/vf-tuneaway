@@ -1,6 +1,6 @@
 /* PAGE D'UN ARTISTE (ui-artist.ts) : la photo monte jusqu'au bord de la fiche, le nom est écrit dessus, puis elle se fond dans la page. */
 .art-page{position:relative;isolation:isolate}
-.art-page>.lamp{left:0;right:0;top:-34px;bottom:auto;height:760px;-webkit-mask:linear-gradient(#000 50%,transparent);mask:linear-gradient(#000 50%,transparent)}
+.art-page>.roomlight{left:0;right:0;top:-34px;bottom:auto;height:760px;-webkit-mask:linear-gradient(#000 50%,transparent);mask:linear-gradient(#000 50%,transparent)}
 .art-hero{position:relative;display:flex;align-items:flex-end;height:min(104vw,48dvh,430px);margin-top:-34px;overflow:hidden}
 .art-hero.none{height:196px}
 .art-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 24%;opacity:0;transition:opacity .6s var(--ease-out);-webkit-mask:linear-gradient(#000 46%,rgb(0 0 0 / .3) 80%,transparent);mask:linear-gradient(#000 46%,rgb(0 0 0 / .3) 80%,transparent)}

@@ -122,7 +122,7 @@ export async function paintLight(c: CanvasRenderingContext2D, w: number, h: numb
 }
 /** une lampe à part, pour ce qui recouvre l'écran (bilan, Mes goûts, Défi, fiche d'un disque) : posée sous le contenu de `box`, elle prend la couleur de l'image donnée */
 export function lamp(box: HTMLElement, view: string): (by?: string | null) => void {
-  const d = document.createElement("div"); d.className = "lamp"; d.setAttribute("aria-hidden", "true"); d.append(document.createElement("canvas"), document.createElement("canvas")); box.prepend(d);
+  const d = document.createElement("div"); d.className = "roomlight"; d.setAttribute("aria-hidden", "true"); d.append(document.createElement("canvas"), document.createElement("canvas")); box.prepend(d);
   let want: string | null = null;
   return by => { const u = by || ""; if (want === u) return; want = u; void (u ? readGrid(u) : Promise.resolve(null)).then(g => { if (want === u && d.isConnected) lay(d, g || NEUTRAL, view); }); };
 }

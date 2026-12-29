@@ -11,9 +11,9 @@
 .bac-title h1{font-size:27px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:.05em}
 .bac-title.fit1 h1{font-stretch:92%;letter-spacing:-.05em}
 .bac-title.fit2 h1{font-stretch:80%}
-.bac-title.fit3 h1{font-size:17px;line-height:1.08;white-space:normal;max-height:2.2em}
-.bac-title i{flex:none;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:var(--fill-3);font-size:0}
-.bac-title i::before{content:"";width:6px;height:6px;margin-top:-3px;border:solid currentColor;border-width:0 1.900px 1.900px 0;transform:rotate(45deg)}
+.bac-title.fit3 h1{font-size:17px;line-height:1.08;white-space:normal;text-wrap:balance;max-height:2.2em}
+.bac-title i{position:relative;flex:none;width:22px;height:22px;border-radius:50%;background:var(--fill-3);font-size:0}
+.bac-title i::before{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-6.3px 0 0 -4px;border:solid currentColor;border-width:0 1.900px 1.900px 0;transform:rotate(45deg)}
 .bac-title{transition:opacity .15s}.bac-title:active{opacity:.55}
 .bac-head .kick{margin-top:-2px}
 /* le disque du jour : sa pochette, dans un bouton de verre */

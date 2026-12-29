@@ -106,7 +106,7 @@
 .qz-rowb:active{opacity:.55}
 .qz-rowb .cov{flex:none;width:60px}
 .qz-rowb>div:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column}
-.qz-rowb b{font-weight:620;line-height:1.28;letter-spacing:-.014em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qz-rowb b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-weight:620;line-height:1.2;letter-spacing:-.014em;text-wrap:pretty}
 .qz-rowb span{font-size:var(--fs-meta);color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .qz-rowb i{font:700 17px/1 var(--disp);font-stretch:var(--semi);letter-spacing:-.02em}
 .qz-num{flex:none;display:grid;place-items:center;width:60px;height:60px;border-radius:var(--r-cov);background:var(--fill-2);font:740 24px/1 var(--disp)!important;color:var(--ink)!important}
@@ -151,7 +151,6 @@
 .qz-rq .qz-frp{flex:1 1 150px}
 .qz-rq2{display:flex;gap:8px}
 .qz-fr .pfield{margin-top:26px}
-.qz-leave{color:var(--ink-2)}
 .qz-inv{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:14px}
 .qz-inv .avatar.big{width:112px;height:112px;min-height:0;margin:0 0 18px;padding:0;font-size:42px}
 .qz-inv .sh-h{padding:0}

@@ -214,7 +214,7 @@ body:has(#v-deck.on.hasvideo) #edge{display:none}
 .vyp-desc{margin-top:12px;font-size:var(--fs-meta);line-height:1.45;color:var(--ink-2)}
 .vyp-chips{display:flex;gap:10px;overflow-x:auto;margin:12px -22px 0;padding:5px 22px 4px;scrollbar-width:none}
 .vyp-chips::-webkit-scrollbar{display:none}
-.vyp-chip{flex:none;display:flex;flex-direction:column;align-items:center;gap:8px;width:68px;color:var(--ink-2)}
+.vyp-chip{flex:none;display:flex;flex-direction:column;align-items:center;gap:8px;width:68px;color:var(--ink-soft)}
 .vyp-chip span{font-size:11.500px;font-weight:560;line-height:1.2;text-align:center}
 .vyp-chip i{transition:box-shadow .2s,transform var(--dur-press) var(--ease-out)}
 .vyp-chip:active i{transform:scale(.92)}

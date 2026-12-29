@@ -22,13 +22,16 @@
 .a-find{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:calc(var(--st) + 12px);z-index:3}
 .a-decs{position:absolute;left:16px;right:16px;top:calc(var(--st) + 80px);height:44px;display:flex;align-items:center;gap:0;overflow-x:auto;padding:0 4px;border-radius:22px;background:rgb(22 22 25 / .66);box-shadow:inset 0 .5px 0 rgb(var(--lum) / .26),inset 0 0 0 .5px rgb(var(--lum) / .10);scrollbar-width:none;z-index:2}
 .a-decs::-webkit-scrollbar{display:none}
-.a-decs .dchip{height:36px;padding:0 13px;background:none;color:var(--ink-2)}
+.a-decs .dchip{height:36px;padding:0 13px;background:none;color:var(--ink-soft)}
 .a-decs .dchip.on{color:var(--ink);background:var(--lens);box-shadow:var(--lens-rim)}
 .zctl{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:calc(var(--st) + 136px);display:flex;flex-direction:column;width:46px;border-radius:23px;background:rgb(22 22 25 / .66);box-shadow:inset 0 .5px 0 rgb(var(--lum) / .26),inset 0 0 0 .5px rgb(var(--lum) / .10);z-index:2}
 .zctl .glass{height:44px;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;font:400 24px/1 var(--sans)}
 .zctl .glass::before{display:none}
 .fchip{position:absolute;left:50%;top:calc(var(--st) + 136px);transform:translateX(-50%);display:none;align-items:center;gap:4px;height:40px;padding:0 4px 0 17px;border-radius:20px;background:var(--ink);color:#000;font-size:var(--fs-sm);font-weight:640;z-index:2;max-width:calc(100% - 150px);white-space:nowrap}
 .fchip.on{display:flex}
+/* texte agrandi : la ligne sous la marque prend sa place, tout descend d'un cran */
+html[data-text=l] .a-decs{top:calc(var(--st) + 84px)}html[data-text=l] :is(.zctl,.fchip){top:calc(var(--st) + 140px)}
+html[data-text=xl] .a-decs{top:calc(var(--st) + 89px)}html[data-text=xl] :is(.zctl,.fchip){top:calc(var(--st) + 145px)}
 .fchip span{overflow:hidden;text-overflow:ellipsis}
 .fchip button{width:36px;height:36px;flex:none;display:grid;place-items:center}
 .fchip svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}

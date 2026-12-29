@@ -1,0 +1,83 @@
+# Tuneaway VF : la direction visuelle
+
+Tout l'habillage a été reconstruit de zéro le 29/12/2026. Les fonctions, les données et les sept onglets n'ont pas bougé.
+Ce document dit comment l'appli se dessine, pour que chaque ajout reste dans la même pièce.
+
+## L'idée : « La lumière du disque »
+
+Une pièce d'écoute la nuit. La seule lampe, c'est le disque.
+
+- Le fond est noir. La pochette qui compte à cet instant (devant dans le bac, posée sur la platine, avis sous les yeux) éclaire doucement la pièce de sa propre couleur.
+- L'interface n'a presque pas de couleur : du blanc plus ou moins fort. Les couleurs viennent des pochettes.
+- L'accent (orange, ou la couleur choisie dans les Réglages) ne sert qu'à deux choses : **l'action principale** et **ce qui est allumé**. Jamais pour décorer.
+- Le verre ne sert qu'à **ce qui flotte** : barre d'onglets, mini-lecteur, boutons posés sur une image, petits menus, messages. Le contenu, lui, n'est jamais en verre.
+
+## Les fichiers
+
+| Fichier | Rôle |
+|---|---|
+| `src/design/tokens.css` | toutes les valeurs : couleurs, verre, ombres, rayons, tailles, courbes de mouvement |
+| `src/design/style.css` | les composants partagés (boutons, choix, champs, listes, pochettes, états vides) |
+| `src/design/shell.css` | la coque : barre flottante, mini-lecteur, fiches, messages, pleins écrans |
+| `src/app/aura.ts` | la lumière du disque (`showLight`, `lamp` pour une fiche ou un plein écran, `paintLight` pour une image à partager) |
+| `src/app/dock.ts` | la barre flottante : elle se resserre quand on descend, se rouvre quand on remonte, et se parcourt au doigt |
+| `src/app/lens.ts` | la lentille qui glisse d'un choix à l'autre (`.seg`) |
+| `src/shared/fit.ts` | un libellé trop long se resserre au lieu d'être coupé |
+| `src/shared/typo.ts` | ni « : » ni « ? » seul en début de ligne, « veux-tu » jamais coupé en deux |
+| `src/shared/poster.ts` | les images à partager |
+| `src/features/*/*.css` | chaque écran, avec les seules valeurs de `tokens.css` |
+
+## Matière
+
+- **Verre** : `--glass`, `--glass-2`, `--glass-3` + `--blur-1/2/3`. Un liseré lumineux en haut (`inset 0 .5px 0`), un trait à peine visible autour. Jamais un verre clair posé sur un autre verre clair.
+- **Verre et performances** : au plus trois surfaces floutées à l'écran. Rien ne flotte au-dessus d'un flou qui bouge. Une grande fiche (`.tall`, `.find`) est pleine, pas floutée.
+- **Le bord** : en haut de l'écran, le contenu s'efface sous l'heure (`#edge`) au lieu d'être coupé par un trait.
+- **Boîtes** : une boîte = quelque chose qui se touche, ou un groupe de réglages. Jamais une boîte dans une boîte, jamais une boîte pour ranger du texte.
+- **Rayons** : pochette 10, champ et petite carte 18, panneau 26, fiche 38, bouton en pilule. Les pochettes du bac sont presque carrées (5) : ce sont des objets.
+
+## Lettres
+
+Une seule famille, **Mona Sans** (hébergée avec l'appli) : elle change de largeur, pas seulement de graisse.
+
+- Très grand titre : large (112 %), serré (−0,058 em), interligne 0,96. Année, Musée, Mes goûts.
+- Titre d'écran et de fiche : 28 à 36 px, à peine élargi (106 %), −0,04 em.
+- Titre de section : 18 px, 720. Texte : 16 px. Détail : 13,5 px en blanc à 66 %.
+- Libellé étroit (onglets, boutons trop longs) : la police se resserre (76 à 86 %) avant toute coupe.
+- Un bouton n'a **jamais** de texte gris : un choix pas encore sélectionné est en `--ink-soft` (86 %), c'est la lentille qui montre le choisi. Le blanc à 66 % est réservé aux petites lignes d'info.
+- `--ink-3` (40 %) n'est **jamais** du texte à lire. Pas de petites capitales espacées, pas de numéro décoratif, pas de point médian en cascade.
+
+## Mouvement
+
+- Une touche s'enfonce tout de suite (`scale(.97)`, 140 ms). Un changement d'état dure moins de 300 ms. Une fiche monte en 460 ms avec `--ease-drawer`.
+- Ce qui glisse sous le doigt utilise un ressort (`--spring`, `--spring-2`, calculés par `tools/design/ressorts.mjs`).
+- On n'anime que la position, la taille et l'opacité (`transform`, `opacity`). Jamais `transition: all`, jamais depuis `scale(0)`, jamais d'effet de survol sur un écran tactile.
+- La platine garde ses propres temps (`--arm-swing`, `--cue-drop`, `--disc-flip`), partagés avec le moteur de lecture : testé.
+
+## Composants à réutiliser
+
+- `.big` (54 px, une action par écran en `.cop`), `.pill`, `.tog`, `.ib` / `.rb` (ronds), `.lnk` (texte souligné).
+- `.seg` : choix côte à côte, avec la lentille. `.dchip` : filtres, **le choisi est blanc**, pas orange.
+- `.lrow`, `.srow`, `.gs-row` : lignes. `.acard` + `.cov` : disque. `.es` : état vide (une icône fine, un titre, une phrase, une action).
+- Un bouton posé sur une liste qui défile (`.bac-pick-go`, `.imp-go`) a un fondu derrière lui.
+- `lamp(boîte, écran)` éclaire un plein écran ou une fiche avec une pochette.
+
+## Règles qui ne se discutent pas
+
+1. **Rien par-dessus la vidéo YouTube.** Avec une vidéo, l'écran Platine s'arrête au bord de la barre et de l'heure (`#v-deck.hasvideo`).
+2. **Le globe ne change jamais** (`src/features/atlas/globe.ts`).
+3. Les platines, les disques et les logos ont été choisis par Tao : ce sont des contenus, pas de l'habillage.
+4. Texte coloré sur noir : `--copt` ou `--cop2`, jamais `--cop`. Texte sur l'accent : `--on-cop`.
+5. Toute zone à toucher fait au moins 44 px, même si on la voit plus petite (`::after`).
+6. Champs de saisie à 16 px au moins (sinon l'iPhone zoome).
+7. Titre et contenu suffisent : pas de phrase qui explique l'interface.
+
+## Pour tout le monde
+
+- Mouvement réduit, transparence réduite et contraste renforcé sont pris en compte dans `tokens.css`, `style.css` et `shell.css`.
+- Trois tailles de texte, six langues, de 320 px à l'ordinateur. Au-delà de 1080 px, le contenu tient dans une colonne de 1000 px.
+
+## Vérifier
+
+- `node tools/audit/ecrans.mjs <dossier du site> <dossier des photos>` : les écrans en six langues et trois tailles (texte coupé, hors écran, trop petit).
+- `node tools/audit/fiches.mjs …` : la même chose pour les fiches.
+- `node tools/audit/parcours.mjs …` : des robots qui touchent l'appli comme une personne.

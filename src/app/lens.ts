@@ -9,7 +9,7 @@ export function setLens(s: HTMLElement) {
   const on = s.querySelector<HTMLElement>(":scope>.on"); if (!on) { s.classList.remove("lit"); return; }
   if (!on.offsetWidth) return;
   /* trop de choix pour la largeur (allemand, petit téléphone) : ils se serrent avant de devoir défiler */
-  s.classList.remove("fit1", "fit2"); for (const c of ["fit1", "fit2"]) { if (s.scrollWidth <= s.clientWidth) break; s.classList.add(c); }
+  s.classList.remove("fit1", "fit2", "fit3"); for (const c of ["fit1", "fit2", "fit3"]) { if (s.scrollWidth <= s.clientWidth) break; s.classList.add(c); }
   const w = on.offsetWidth, x = on.offsetLeft;
   const k = keyOf(s), was = s.classList.contains("lit") ? null : seen.get(k), put = (a: number, b: number) => { s.style.setProperty("--lx", a + "px"); s.style.setProperty("--lw", b + "px"); };
   if (!s.classList.contains("lit")) { s.classList.add("still"); put(...(was || [x, w])); s.classList.add("lit"); void s.offsetWidth; s.classList.remove("still"); }

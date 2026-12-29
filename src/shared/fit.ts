@@ -3,7 +3,9 @@
    (la police sait le faire), puis l'icône s'efface, puis il passe sur deux lignes. Styles : .fit1 .fit2 .fit3 (design/style.css).
    Mesuré au moment où le bouton prend sa taille, avant qu'on le voie : rien ne bouge à l'écran.
    ===================================================================== */
-const LABELS = ".big>span,.tog>span,.scbtn>span,.srcbtn>span,.seg button>span,.pr-num>span,.bac-title>h1";
+import {tidy} from "./typo";
+
+const LABELS = ".big>span,.tog>span,.scbtn>span,.srcbtn>span,.seg button>span,.pr-num>span,.bac-title>h1,.mu-tab>b";
 const STEPS = ["fit1", "fit2", "fit3"];
 /** place offerte et texte du dernier calcul : tant qu'ils n'ont pas changé, on ne le refait pas (et on ne tourne pas en rond) */
 const done = new WeakMap<Element, string>();
@@ -21,11 +23,11 @@ export function initFit(root: HTMLElement = document.body) {
   if (typeof ResizeObserver === "undefined" || typeof MutationObserver === "undefined") return;
   const ro = new ResizeObserver(L => { for (const e of L) { const s = e.target as HTMLElement; if (s.isConnected) fit(s); else ro.unobserve(s); } });
   const take = (n: Element) => { if (n.matches(LABELS)) ro.observe(n); n.querySelectorAll(LABELS).forEach(s => ro.observe(s)); };
-  take(root);
+  take(root); tidy(root);
   new MutationObserver(L => {
     for (const m of L) {
       const t = m.target as Element; if (t.matches?.(LABELS)) fit(t as HTMLElement);          // le texte vient de changer
-      m.addedNodes.forEach(n => { if (n.nodeType === 1) take(n as Element); });
+      m.addedNodes.forEach(n => { tidy(n); if (n.nodeType === 1) take(n as Element); });
     }
   }).observe(root, {childList: true, subtree: true});
   document.fonts?.addEventListener?.("loadingdone", () => root.querySelectorAll<HTMLElement>(LABELS).forEach(s => { done.delete(s); fit(s); }));   // la vraie police vient d'arriver

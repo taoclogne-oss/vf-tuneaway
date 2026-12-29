@@ -62,8 +62,9 @@
 .mu-find .gs-in{margin-top:0}
 .mu-tabs{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:10px;padding:3px;border-radius:var(--r-pill);background:var(--fill-1)}
 .mu-tabs[hidden]{display:none}
-.mu-tab{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:42px;padding:0 10px;border-radius:var(--r-pill);font-size:var(--fs-sm);line-height:1.15;color:var(--ink-2);transition:background-color .2s,color .2s}
-.mu-tab b{min-width:0;font-weight:600}
+.mu-tab{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:42px;padding:0 10px;border-radius:var(--r-pill);font-size:var(--fs-sm);line-height:1.15;color:var(--ink-soft);transition:background-color .2s,color .2s}
+.mu-tab b{min-width:0;overflow:hidden;white-space:nowrap;font-weight:600}
+.mu-tab.fit3{padding-top:4px;padding-bottom:5px}.mu-tab.fit3 b{white-space:normal;text-wrap:balance;text-align:center}
 .mu-tab i{font-size:var(--fs-xs);color:var(--ink-2)}
 .mu-tab.on{color:var(--ink);background:var(--lens);box-shadow:var(--lens-rim)}
 .mu-zones{max-width:1080px;margin:0 auto 18px}
@@ -205,11 +206,11 @@
 .mu-who>div i{display:block;margin-top:3px;font-size:var(--fs-sm);color:var(--ink-2)}
 .mu-who>p{margin-top:10px;font-size:calc(var(--fs-md) + 2px);line-height:1.6;color:var(--ink-soft);text-wrap:pretty}
 .mu-who .mu-fig{margin-top:16px}
-.mu-note{margin:30px -4px 0;padding:19px 20px 21px;border-radius:var(--r-lg);background:var(--fill-1)}
+.mu-note{margin:30px 0 0;padding:19px 20px 21px;border-radius:var(--r-lg);background:var(--fill-1)}
 .mu-note>b{display:block;font:700 var(--fs-lg)/1.18 var(--disp);font-stretch:var(--semi);letter-spacing:-.028em}
 .mu-note p{margin-top:7px;line-height:1.54;color:var(--ink-soft)}
 /* le cartel blanc */
-.mu-keep{margin:36px -4px 0;padding:22px 22px 25px;border-radius:var(--r-lg);background:#fff;color:#0a0a0b}
+.mu-keep{margin:36px 0 0;padding:22px 22px 25px;border-radius:var(--r-lg);background:#fff;color:#0a0a0b}
 .mu-keep h3{font-weight:560;font-size:var(--fs-sm);line-height:1.3;color:rgb(0 0 0 / .62)}
 .mu-keep p{margin-top:8px;font:660 calc(var(--fs-md) + 4px)/1.32 var(--disp);letter-spacing:-.026em;text-wrap:pretty}
 .mu-keep p+p{margin-top:14px;padding-top:14px;box-shadow:0 -.5px 0 rgb(0 0 0 / .22)}
@@ -258,7 +259,7 @@
 
 /* ---------- la suite ---------- */
 .mu-next{max-width:calc(620px + 2 * var(--gut));margin:30px auto 0;padding:0 var(--gut)}
-.mu-go{position:relative;display:flex;align-items:center;gap:16px;width:calc(100% + 8px);min-height:104px;margin:0 -4px;padding:18px 18px 18px 22px;border-radius:30px;background:var(--fill-2);text-align:left;transition:transform var(--dur-fast) var(--ease-out),background-color .15s}
+.mu-go{position:relative;display:flex;align-items:center;gap:16px;width:100%;min-height:104px;padding:18px 18px 18px 22px;border-radius:30px;background:var(--fill-2);text-align:left;transition:transform var(--dur-fast) var(--ease-out),background-color .15s}
 .mu-go span:first-child{flex:1;min-width:0}
 .mu-go i{display:block;font-size:var(--fs-meta);color:var(--ink-2)}
 .mu-go b{display:block;margin-top:3px;font:730 25px/1.06 var(--disp);font-stretch:var(--semi);letter-spacing:-.042em;text-wrap:balance}
@@ -270,7 +271,7 @@
 .mu-rcd{margin-top:40px}
 .mu-next .mu-crate+.mu-go{margin-top:12px}
 .mu-same{margin-top:40px}
-.mu-same .mu-toc{margin:14px -4px 0}
+.mu-same .mu-toc{margin:14px 0 0}
 .mu-same .mu-toc li+li::before{left:88px}
 .mu-same-pic{flex:none!important;width:60px;height:60px;border-radius:12px;overflow:hidden}
 .mu-same-pic .mu-pic{width:100%;height:100%;aspect-ratio:1!important}
@@ -364,7 +365,7 @@
 .mu-why p{margin-top:6px;line-height:1.5}
 .mu-end{max-width:calc(620px + 2 * var(--gut));margin:0 auto;padding:4dvh var(--gut) 0;text-align:center}
 .mu-score{display:flex;align-items:baseline;justify-content:center;gap:10px;font:790 clamp(120px,40vw,190px)/.84 var(--disp);font-stretch:var(--wide);letter-spacing:-.075em}
-.mu-score b{font-weight:inherit}
+.mu-score b{margin-right:.075em;font-weight:inherit}
 .mu-score span{font-size:34px;font-weight:640;letter-spacing:-.03em;color:var(--ink-2)}
 .mu-end h2{margin-top:26px}
 .mu-end .big{width:auto;margin:22px auto 0;padding:0 28px}
@@ -378,10 +379,13 @@
   .mu-hall,.mu-wall{padding:0 var(--gut)}
   .mu-card{min-height:270px}
   .mu-fig{margin-left:-40px;margin-right:-40px}
+  .mu-fig .mu-cartel{padding-left:40px;padding-right:40px}
   .mu-book>.mu-open:first-child{margin:0 calc((min(100vw,1080px) - 100%) / -2)}
   .mu-book>.mu-open:first-child .mu-cartel{padding:6px calc((min(100vw,1080px) - 620px) / 2) 0}
   .mu-hero{height:min(62dvh,620px)}
 }
+/* grand écran : l'image du chapitre sort de l'ombre sur les côtés aussi, au lieu d'être coupée net */
+@media (min-width:1100px){.mu-book>.mu-open:first-child .mu-pic{-webkit-mask-image:linear-gradient(#000 82%,rgb(0 0 0 / .28) 97%,transparent),linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(#000 82%,rgb(0 0 0 / .28) 97%,transparent),linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent);mask-composite:intersect}}
 @media (max-width:350px){.mu-name{font-size:32px}.mu-dates li{grid-template-columns:70px minmax(0,1fr)}.mu-dates b{font-size:18px}.mu-steps li{grid-template-columns:92px minmax(0,1fr)}}
 @media (hover:hover) and (pointer:fine){.mu-act:not(.on):hover,.mu-sq:not(:disabled):hover,.mu-opt:not(:disabled):not(.ok):hover,.mu-toc button:hover,.mu-go:not(.mu-rc):hover,.mu-crate:hover{background:var(--fill-3)}.mu-card .mu-pic img{transition:opacity .5s,transform .8s var(--ease-out)}.mu-card:hover .mu-pic img{transform:scale(1.035)}.mu-row:hover b,.mu-piece:hover b{color:var(--ink)}}
 @media (prefers-reduced-motion:reduce){.mu-zi,.mu-why{animation-name:viewin}.mu-card .mu-pic img{transform:none!important}}
