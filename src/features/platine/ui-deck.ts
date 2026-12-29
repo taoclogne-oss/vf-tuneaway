@@ -8,6 +8,7 @@ import {videoBox} from "./youtube";
 import {fullOn} from "../../data/youtube";
 import {appleAff} from "../money/money";
 import "./platine.css";
+import "./deck.css";
 import {el, btn, svgBtn, link, ICON, cover, bigCover, toast, fmtTime, emptyState, openSheet, closeSheet} from "../../core/dom";
 import {playWanted, unlock, P, on, toggle, next, prev, skipDisc, goSide, pickSide, playTrack, seekFrac, time, setCrackle, setSkate, canPlay, onVideo, hideVideo, videoStuck, setListen, playFull, fullState, engineInfo, current, isRadio, stage, ARM_SWING_MS, CUE_DROP_MS, type PlayerModel} from "./player";
 import {openListen, closeListen, ICON_LISTEN} from "./listen-out";
@@ -78,6 +79,10 @@ export function sideProgress(p: PlayerModel, t: number, d: number) {
   const f = Math.max(0, Math.min(1, d ? t / d : 0)), k = Math.max(0, s.idx.indexOf(p.i));
   return (k + f) / Math.max(1, s.idx.length);
 }
+
+const ICON_REVIEW = '<svg viewBox="0 0 24 24"><path d="M7 4.200h10a3.400 3.400 0 0 1 3.400 3.400v5.600a3.400 3.400 0 0 1-3.400 3.400h-4.300l-4.500 3.600v-3.600H7a3.400 3.400 0 0 1-3.400-3.400V7.600A3.400 3.400 0 0 1 7 4.200z"/></svg>';
+/** le grain d'un vieux disque : une onde avec un petit accroc */
+const ICON_CRACKLE = '<svg viewBox="0 0 24 24"><path d="M3.500 12h2.700l1.700-3.800 2.500 7.600L13 5.500l2.400 11 1.800-4.500h3.300"/></svg>';
 
 /* ---------- écran ---------- */
 interface Refs { way?: HTMLElement; src?: HTMLAnchorElement; badge?: HTMLElement; crk?: HTMLButtonElement; own?: HTMLButtonElement; want?: HTMLButtonElement; h2?: HTMLElement; by?: HTMLElement;
@@ -213,12 +218,9 @@ function render() {
 
   /* pochette + titre */
   const now = el("div", "dk-now");
-  const m = el("div", "dk-meta"); R.h2 = el("h2"); R.by = el("p"); m.append(R.h2, R.by); names();
-  const srcl = el("div", "srcline");
-  R.badge = el("span", "badge"); R.src = link("srclink", "", "https://music.apple.com/"); srcl.append(R.badge, R.src); source();
-  m.append(srcl, listenBtn(al)); now.append(sleeve(al), m); V.appendChild(now);   // (« Mettre de côté » est passé à côté de « Suivant »)
+  const m = el("div", "dk-meta"); R.h2 = el("h2"); R.by = el("p"); R.ctx = el("p", "dk-ctx", ""); m.append(R.h2, R.by, R.ctx); names();
+  now.append(sleeve(al), m); V.appendChild(now);   // (« Mettre de côté » est passé à côté de « Suivant »)
   if (fullState(al) === "list" && !SET.listen) askListen(al);
-  R.ctx = el("p", "dk-ctx", ""); V.appendChild(R.ctx);
 
   /* progression + commandes */
   const prog = el("div", "dk-prog"), tr = el("div", "tr"); R.bar = el("i"); tr.appendChild(R.bar);
@@ -235,6 +237,8 @@ function render() {
   }) as HTMLButtonElement;
   ctl.append(R.heart, svgBtn("rb", ICON.prev, T("Piste précédente"), () => prev()), R.pp, svgBtn("rb", ICON.next, T("Piste suivante"), () => next()), keepBtn(() => P.al, "rb"));
   V.appendChild(ctl); if (fullOn()) V.appendChild(R.way = listenChoice(al));
+  /* d'où vient le son, et les autres endroits où l'écouter en entier */
+  const srcl = el("div", "srcline"); R.badge = el("span", "badge"); R.src = link("srclink", "", "https://music.apple.com/"); srcl.append(R.badge, listenBtn(al), R.src); source(); V.appendChild(srcl);
   R.nextUp = el("div", "dk-nextup"); V.appendChild(R.nextUp); drawNext();
   R.msg = el("p", "dk-msg", ""); V.appendChild(R.msg);
 
@@ -243,15 +247,15 @@ function render() {
   R.list = el("ol", "tracks"); V.appendChild(R.list);
 
   /* réglages rapides */
-  const foot = el("div", "dk-foot");
-  const cr = btn("tog" + (SET.crackle ? " on" : ""), T("Craquement"), () => { SET.crackle = !SET.crackle; saveSet(); setCrackle(SET.crackle); cr.classList.toggle("on", SET.crackle); if (R.deck) syncDeck(R.deck); });
-  R.crk = cr; foot.append(cr, btn("tog", T("Notes de pochette"), () => linerSheet(al)), btn("tog", T("Playlist"), () => crateSheet(al)), btn("tog", T("Shop"), () => NAV.shop(al)), btn("tog", T("Mon avis"), () => pickForReview()));
-  V.appendChild(foot);
+  const foot = el("div", "dk-foot dk-more"), act = (icon: string, name: string, fn: () => void) => { const b = btn("tog", null, fn); b.innerHTML = icon; b.appendChild(el("span", "", name)); foot.appendChild(b); return b; };
+  act(ICON.notes, T("Notes de pochette"), () => linerSheet(al)); act(ICON.plus, T("Playlist"), () => crateSheet(al)); act(ICON.shop, T("Shop"), () => NAV.shop(al)); act(ICON_REVIEW, T("Mon avis"), () => pickForReview());
+  const cr = act(ICON_CRACKLE, T("Craquement"), () => { SET.crackle = !SET.crackle; saveSet(); setCrackle(SET.crackle); drawCr(); if (R.deck) syncDeck(R.deck); }), sw = el("i", "sw"); sw.appendChild(el("i")); cr.appendChild(sw);
+  const drawCr = () => { sw.classList.toggle("on", SET.crackle); cr.classList.toggle("on", SET.crackle); cr.setAttribute("aria-pressed", String(SET.crackle)); }; drawCr(); R.crk = cr;
   /* ce disque chez moi : sans passer par le Shop (qui reste l'endroit pour préciser l'édition) */
   const mine = el("div", "dk-foot dk-mine");
   R.own = btn("tog", "", () => toast(toggleOwned(al) ? T("Ajouté à tes vinyles") : T("Retiré de tes vinyles")));
   R.want = btn("tog", "", () => toast(toggleWanted(al) ? T("Ajouté à ta wishlist vinyle") : T("Retiré de ta wishlist")));
-  mine.append(R.own, R.want); V.appendChild(mine); updMine();
+  mine.append(R.own, R.want); V.append(mine, foot); updMine();
   renderTracks(); updTrack(); updState(); updTime();
 }
 

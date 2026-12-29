@@ -44,7 +44,9 @@ body.hasmini{--dock:calc(var(--tab) + var(--play) + var(--dock-b))}
 body.slim #tabs{height:48px}
 body.slim #tabs button span{opacity:0}
 body.slim #tabs button svg{transform:translateY(8px)}
-.tabdot{position:absolute;left:50%;top:7px;margin-left:8px;min-width:9px;height:9px;border-radius:9px;background:var(--cop);box-shadow:0 0 0 2px rgb(30 30 33)}
+/* nombre de nouveautés, posé sur le coin de l'icône */
+.tabdot{position:absolute;left:50%;top:5px;margin-left:4px;min-width:17px;height:17px;padding:0 4.5px;border-radius:9px;display:grid;place-items:center;background:var(--cop);color:var(--on-cop);font-size:11px;font-weight:720;font-stretch:90%;line-height:1;letter-spacing:0}
+body.slim .tabdot{top:3px;margin-left:5px}
 
 /* le lecteur : il pousse au-dessus des onglets quand un disque est posé */
 #dock{display:grid;grid-template-rows:0fr auto;transition:grid-template-rows var(--dur-spring) var(--spring)}

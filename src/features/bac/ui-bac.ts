@@ -19,6 +19,7 @@ import {P} from "../platine/player";
 import {keepBtn, albumSheet} from "../../shared/ui-common";
 import {dayCard, dayBadge} from "./ui-day";
 import {NAV} from "../../app/nav";
+import {light} from "../../app/aura";
 import type {Album} from "../../core/types";
 import type {Scene, CurItem} from "../discovery/types";
 import {metrics, pose, settle, resist, springStep, DRAG_PX_PER_RECORD, MAX_VELOCITY, type CrateMetrics} from "./crate3d";
@@ -400,6 +401,7 @@ function updInfo() {
     if (B.done) endChoices(end);
     return;
   }
+  light("bac", al);                                   // la pièce prend la couleur du disque de devant
   w.textContent = al.why ? T("Pourquoi ce disque : {0}", {0: al.why}) : "";
   if (B.done && B.i >= last()) { w.textContent = endText(); endChoices(end); }
   /* resté devant assez longtemps = proposé (ne reviendra plus) */

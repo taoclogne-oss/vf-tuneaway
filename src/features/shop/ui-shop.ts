@@ -27,6 +27,7 @@ import {ALL_ITEMS, SC as SC_} from "../discovery/curation";
 import {hashStr, rng, ukey} from "../../core/util";
 import type {CurItem, Scene} from "../discovery/types";
 import {NAV} from "../../app/nav";
+import {light} from "../../app/aura";
 import {hear} from "../../shared/hear";
 import type {Album} from "../../core/types";
 import {t as T, tk, tn, lbl, fmtNum} from "../../i18n/i18n";
@@ -99,9 +100,9 @@ const SC = SC_ as unknown as Map<string, Scene>, resolveIt = resolveItem as unkn
 /* ---------- accueil : sous-onglets ---------- */
 function renderShop() {
   if (!V) return;
-  const view = V; curAl = null; view.textContent = "";
+  const view = V; curAl = null; view.textContent = ""; light("shop", null);
   const h = el("header", "vhead"), t = el("div"); t.append(el("h1", "", T("Shop"))); h.appendChild(t); view.appendChild(h);
-  const bar = el("div", "shtabs"); bar.setAttribute("role", "tablist"); view.appendChild(bar);
+  const bar = el("div", "shtabs seg"); bar.setAttribute("role", "tablist"); view.appendChild(bar);
   const body = el("div", "shbody"); view.appendChild(body);
   const counts: Record<string, number> = {wish: wanted().length, coll: owned().length};
   const draw = () => {
@@ -176,11 +177,11 @@ function drawCompare(body: HTMLElement) {
   shelf(T("Mis de côté"), uniq(side() as unknown as Album[]));
   shelf(T("Tes coups de cœur"), uniq(hearts() as unknown as Album[]));
   /* « rayon du jour » : six disques de la Sélection, les mêmes toute la journée ; jamais d'accueil vide */
-  const day = new Date(), r = rng(hashStr("rayon:" + day.getFullYear() + "-" + day.getMonth() + "-" + day.getDate())), pool = (ALL_ITEMS as unknown as CurItem[]).slice(), box = el("div"), row = el("div", "qrow");
+  const day = new Date(), r = rng(hashStr("rayon:" + day.getFullYear() + "-" + day.getMonth() + "-" + day.getDate())), pool = (ALL_ITEMS as unknown as CurItem[]).slice(), box = el("div"), row = el("div", "daywall");
   box.append(sec("", T("Le rayon du jour")), el("p", "fine top", T("Six disques de la Sélection Tuneaway à chercher en vinyle.")), row);
   for (let i = 0; i < 6 && pool.length; i++) {
     const it = pool.splice(Math.floor(r() * pool.length), 1)[0], c = btn("acard", null); c.append(typoSleeve(it, SC.get(it.sc)), row2(it.t, it.a + " · " + it.y)); c.lastElementChild!.className = "am"; row.appendChild(c);
-    const got = resolveIt(it, -6).catch(() => null); void got.then(al => { if (al && al.cover && c.isConnected) c.replaceChild(cover(al), c.firstChild!); });
+    const got = resolveIt(it, -6).catch(() => null); void got.then(al => { if (al && al.cover && c.isConnected) { c.replaceChild(cover(al), c.firstChild!); if (!i && !P.al && !curAl) light("shop", al); } });
     c.addEventListener("click", () => { void got.then(al => showShop(al ? {...al, y0: it.y, year: it.y, sc: it.sc} : {t: it.t, a: it.a, y0: it.y, year: it.y, sc: it.sc} as unknown as Album)); });
   }
   quick.appendChild(box);
@@ -530,8 +531,8 @@ export const noVinylText = (f: [string, number][]) => T("Sorti seulement en {0}"
 async function renderAlbum(al: Album) {
   if (!V) return;
   const view = V; view.textContent = ""; view.scrollTop = 0;
-  const h = el("header", "vhead"), t = el("div"); t.append(el("h1", "", T("Le vinyle")));
-  h.append(t, svgBtn("ib", ICON.left, T("Retour au Shop"), () => { curAl = null; renderShop(); })); view.appendChild(h);
+  const h = el("header", "vhead sh-top"), t = el("div"); t.append(el("h1", "", T("Le vinyle"))); light("shop", al);
+  h.append(svgBtn("ib", ICON.left, T("Retour au Shop"), () => { curAl = null; renderShop(); }), t); view.appendChild(h);
   const top = el("div", "sh-album"); top.appendChild(cover(al, true));
   const m = el("div"); m.append(el("h2", "", al.t), el("p", "", al.a + (al.y0 || al.year ? " · " + (al.y0 || al.year) : "")));
   const togs = el("div", "togs"), mine = el("p", "mine"); m.append(togs, mine);
