@@ -88,6 +88,8 @@ Une seule famille, **Mona Sans** (hébergée avec l'appli) : elle change de larg
 - `node tools/audit/fiches.mjs …` : la même chose pour les fiches.
 - `node tools/audit/parcours.mjs …` : des robots qui touchent l'appli comme une personne.
 
+- **La page d'un artiste** (30/12) : même construction que la fiche d'un genre. Photo en bandeau (un tiers d'écran au plus), les deux gestes, l'étagère des albums, puis les titres. La biographie vient en dernier, repliée.
+
 ## Racines (30/12/2026)
 - Un genre = un vinyle, sa pochette au milieu (72 % du diamètre), la même forme en 46, 62, 106 et 220 px. Le grand tourne seulement quand c'est lui qu'on entend.
 - Un lien = un sillon : il fait le tour du petit disque, file droit, puis entre dans le grand, comme une courroie. Couleur = la famille du genre ; trait plus fort quand les deux articles de Wikipédia le disent. Au-dessus des disques, jamais sur une pochette.

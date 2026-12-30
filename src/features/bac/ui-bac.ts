@@ -411,7 +411,7 @@ function updInfo() {
     return;
   }
   light("bac", al);                                   // la pièce prend la couleur du disque de devant
-  w.textContent = al.why ? T("Pourquoi ce disque : {0}", {0: al.why}) : "";
+  w.textContent = al.why || "";
   if (B.done && B.i >= last()) { w.textContent = endText(); endChoices(end); }
   /* resté devant assez longtemps = proposé (ne reviendra plus) */
   B.seenT = setTimeout(() => { if (front() === al) markSeen(al); }, SEEN_AFTER_MS);

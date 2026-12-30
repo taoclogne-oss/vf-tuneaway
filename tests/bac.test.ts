@@ -87,7 +87,7 @@ describe("Bac plein écran", () => {
     expect(r.querySelector(".rec-top span")!.textContent).toBe(al.a + " · " + al.year);
     expect(r.style.getPropertyValue("--tint")).toMatch(/^#[0-9a-f]{6}$/);
     expect(["#17140f", "#f6f0e6"]).toContain(r.style.getPropertyValue("--tint-ink"));
-    expect(text(V, "#bwhy")).toBe("Pourquoi ce disque : Sélection City Pop");
+    expect(text(V, "#bwhy")).toBe("Sélection City Pop");                          // la raison seule : la ligne se lit d'un coup
   });
 
   it("le disque de devant est entier et droit ; ceux de derrière montent, reculent et s'inclinent", async () => {

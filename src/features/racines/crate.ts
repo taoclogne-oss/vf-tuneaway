@@ -22,3 +22,8 @@ export function mixStream(parts: Part[], given: string[] = [], seenOk = true): S
   };
   return st;
 }
+/** un bac fait d'une liste de disques toute prête (la discographie d'un artiste, du premier au dernier) */
+export function listStream(list: Album[], given: string[] = []): Stream {
+  const out = new Set(given), left = list.filter(al => !out.has(akey(al)) && !!out.add(akey(al))), st = {sc: sceneById(left[0]?.sc || "") || sceneById("bossa")!, dec: null, adv: 0, seenOk: true, done: !left.length, give() { /* */ }} as unknown as Stream;
+  st.next = async (n = 1) => { const got = left.splice(0, n); if (!left.length) st.done = true; return got; }; return st;
+}

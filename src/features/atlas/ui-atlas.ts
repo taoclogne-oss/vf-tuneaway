@@ -15,6 +15,7 @@ import {COUNTRIES as COUNTRIES_JS} from "../../data/countries";
 import {ukey} from "../../core/util";
 import {VEDETTES, VEDETTE_ERA, SCENE_FAM} from "../../data/vedettes";
 import {nameRank, namedArtists, type WebFound} from "../artist/find";
+import {SHELF_MAX, discCard, genreHead, genreStory, shelf} from "../../shared/shelf";
 import {artistPage} from "../artist/ui-artist";
 import {makeStream, farScene, flightRoute, flightLabel, worldScene, inArtistEra, dist, knownArtist} from "../discovery/discover";
 import {WORLD_LINKS} from "../../data/artistes";
@@ -23,7 +24,6 @@ import {SET, saveSet, isSeen, markSeen, seenCount, markExplore, markFlight} from
 import {P, on as onPlayer, warmDisc} from "../platine/player";
 import {photoUrl} from "../../data/photos";
 import {albumSheet, typoSleeve, keepBtn} from "../../shared/ui-common";
-import {hear} from "../../shared/hear";
 import {lamp} from "../../app/aura";
 import {NAV} from "../../app/nav";
 import {quizMenu} from "../quiz/ui-quiz";
@@ -316,39 +316,11 @@ export function worldNeighbours(g: WorldGenre, n = 6): WorldGenre[] {
    LA FICHE D'UN GENRE : la musique d'abord (30/12). Sans faire défiler : le nom, les deux gestes, et l'étagère de disques, qu'on écoute sur place.
    La photo du lieu tient dans l'en-tête ; l'histoire est dessous, repliée. Même fiche pour les 10 scènes détaillées et tous les genres du monde.
    ===================================================================== */
-/** en-tête d'une ligne : la photo du lieu en vignette, le nom, l'endroit et les années */
-function genreHead(root: HTMLElement, name: string, where: string, photo: string | null) {
-  const h = el("header", "sc-hero"), pic = el("span", "sc-pic"), ht = el("div", "sc-ht"), h2 = el("h2", name.length > 17 ? "long" : "", name);
-  if (photo) { const im = new Image(); im.alt = ""; im.decoding = "async"; im.referrerPolicy = "no-referrer"; im.onload = () => pic.classList.add("ok"); im.onerror = () => im.remove(); im.src = photo; pic.appendChild(im); }
-  ht.append(h2, el("div", "kick", where)); h.append(pic, ht); root.appendChild(h);
-}
 /** les deux gestes du genre : un disque au hasard sur la platine, ou tout le bac */
 function genreActs(root: HTMLElement, sc: Scene, dec: () => number | null) {
   const acts = el("div", "sc-acts"), go = btn("big cop", null, () => sortir(sc, dec())); go.innerHTML = ICON.vinyl + "<span>" + T("Sortir un disque") + "</span>";
   acts.append(go, btn("big ghost", T("Remplir le bac"), () => { closeSheet(); NAV.bac(sc.id, dec()); })); root.appendChild(acts);
   setTimeout(() => { if (root.isConnected) void nextDisc(sc, dec()); }, 450);
-}
-/** l'étagère : une rangée de grandes pochettes qu'on pousse du doigt, un appui sur ▶ joue sur place ; « Tout voir » l'ouvre en grille */
-const SHELF_MAX = 12;
-function shelf(root: HTMLElement, cls: string, light: (u?: string | null) => void) {
-  const box = el("div", cls + " shelf"), all = btn("shelf-all", null, () => { box.classList.toggle("open"); label(); }); let n = 0, tick = 0;
-  const label = () => { const open = box.classList.contains("open"); all.hidden = n < 4; all.replaceChildren(el("span", "", open ? T("Réduire") : T("Tout voir")), el("i", "", open ? "" : String(n))); all.setAttribute("aria-expanded", String(open)); };
-  /* la pochette au bord de l'étagère éclaire la fiche */
-  const look = () => { tick = 0; const x = box.getBoundingClientRect().left + 90; let best: HTMLImageElement | null = null, far = 1e4; box.querySelectorAll<HTMLImageElement>(".cov img").forEach(im => { const r = im.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - x); if (d < far) { far = d; best = im; } }); if (best) light((best as HTMLImageElement).src); };
-  box.addEventListener("scroll", () => { if (!tick) tick = window.setTimeout(look, 160); }, {passive: true}); root.append(box, all); label();
-  return {box, look, clear() { box.replaceChildren(); box.scrollLeft = 0; n = 0; label(); }, add(c: HTMLElement) { box.appendChild(c); n++; if (n === SHELF_MAX || n < 5 || !(n % 6)) label(); }, count(k: number) { n = k; label(); }, note(s: string) { box.replaceChildren(el("p", "muted", s)); n = 0; label(); }};
-}
-/** une pochette de l'étagère : la toucher ouvre le disque, ▶ le joue sans quitter la fiche */
-function discCard(face: HTMLElement, title: string, sub: string, key: string, open: () => void, get: () => Promise<Album | null>, ctx: unknown) {
-  const c = el("div", "acard"), b = btn("ac-open", null, open), m = el("div", "am"); m.append(el("b", "", title), el("span", "", sub)); b.append(face, m); b.setAttribute("aria-label", title + ", " + sub);
-  const p = btn("ac-hear", null); hear(p, "genre:" + key, title, async () => { const al = await get(); if (!al) toast(T("Pas trouvé en écoute pour l'instant.")); return al ? {al, ctx} : null; }); c.append(b, p); return c;
-}
-/** l'histoire : trois lignes, puis tout, avec la photo du lieu en grand */
-function genreStory(root: HTMLElement, paras: string[], photo: string | null, extra: (Node | null)[] = [], open = false) {
-  const s = el("section", "sc-hist"), full = el("div", "sc-full"); s.appendChild(el("h3", "", T("Histoire")));
-  paras.forEach(x => full.appendChild(el("p", "", x))); s.appendChild(full); extra.forEach(x => { if (x) s.appendChild(x); });
-  const more = btn("sc-more", T("Lire la suite"), () => { s.classList.add("open"); more.remove(); if (photo) { const f = el("span", "sc-big"), im = new Image(); im.alt = ""; im.decoding = "async"; im.referrerPolicy = "no-referrer"; im.onload = () => f.classList.add("ok"); im.onerror = () => f.remove(); im.src = photo; f.appendChild(im); full.before(f); } });
-  if (open) s.classList.add("open"); else full.after(more); root.appendChild(s); return {s, full, more};
 }
 /* ---------- fiche d'un genre mondial ---------- */
 /** « Ville · Pays », ou le pays seul quand la ville est le pays (genres ajoutés le 06/12) */
