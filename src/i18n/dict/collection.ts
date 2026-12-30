@@ -128,7 +128,6 @@ export const COLLECTION: Dict = {
   "genres": ["genres", "géneros", "Genres", "generi", "ジャンル"],
   "décennies": ["decades", "décadas", "Jahrzehnte", "decenni", "年代"],
   "vols": ["flights", "vuelos", "Flüge", "voli", "フライト"],
-  "Variété musicale : {0}/100": ["Musical variety: {0}/100", "Variedad musical: {0}/100", "Musikalische Vielfalt: {0}/100", "Varietà musicale: {0}/100", "音楽の多様性：{0}/100"],
   "Tampons": ["Stamps", "Sellos", "Stempel", "Timbri", "スタンプ"],
   "Obtenu": ["Earned", "Conseguido", "Erhalten", "Ottenuto", "獲得済み"],
   "Pays visités": ["Countries visited", "Países visitados", "Besuchte Länder", "Paesi visitati", "訪れた国"],

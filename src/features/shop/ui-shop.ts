@@ -29,6 +29,7 @@ import type {CurItem, Scene} from "../discovery/types";
 import {NAV} from "../../app/nav";
 import {light} from "../../app/aura";
 import {hear} from "../../shared/hear";
+import {findSound} from "../../shared/sound";
 import type {Album} from "../../core/types";
 import {t as T, tk, tn, lbl, fmtNum} from "../../i18n/i18n";
 import {dgsLink, dgsAdd} from "../../services/discogs-user";
@@ -226,7 +227,7 @@ async function lookup(raw: string, out: HTMLElement) {
   out.appendChild(el("p", "muted", T("Je cherche le {0} sur Discogs…", {0: code})));
   let hits: BarcodeHit[] = [];
   try { hits = await byBarcode(code); }
-  catch (e) { out.textContent = ""; out.append(el("p", "muted", T("Discogs ne répond pas pour l'instant (limite : 25 requêtes par minute).")), link("srcbtn", T("Chercher ce code sur Discogs ↗"), "https://www.discogs.com/search/?q=" + code + "&type=release")); return; }
+  catch (e) { out.textContent = ""; out.append(el("p", "muted", T("Discogs ne répond pas pour l'instant.")), link("srcbtn", T("Chercher ce code sur Discogs ↗"), "https://www.discogs.com/search/?q=" + code + "&type=release")); return; }
   if (!out.isConnected) return;
   out.textContent = "";
   if (!hits.length) { out.append(el("p", "muted", T("Aucun disque Discogs ne porte ce code-barres.")), link("srcbtn", T("Chercher sur Discogs ↗"), "https://www.discogs.com/search/?q=" + code + "&type=release")); return; }
@@ -507,10 +508,6 @@ function collRows(body: HTMLElement, q: string) {
 
 /* ---------- écouter un disque depuis le Shop ---------- */
 const SHOP_CTX = () => ({ctx: {kind: "shop", ...lbl(tk("Shop"))}});
-/** le même disque dans le catalogue d'écoute (Apple) ; null = pas trouvé (jamais un autre album du même artiste) */
-async function findSound(al: Pick<Album, "a" | "t">): Promise<Album | null> {
-  try { const res = await searchAny(al.a + " " + al.t); return res.find(x => akey(x) === akey(al)) || null; } catch (e) { return null; }
-}
 /** disque prêt à être écouté : tel quel, ou retrouvé (wishlist et vinyles venus de Discogs ou d'un code-barres) */
 async function withSound(al: Album, b: HTMLButtonElement): Promise<Album | null> {
   if (al.id) return al;
@@ -553,16 +550,15 @@ async function renderAlbum(al: Album) {
   /* le disque sous les yeux : l'écouter, ou ouvrir sa fiche (aussi en touchant la pochette) */
   const la = btn("big cop", null), li = el("i", "hic"); la.append(li, el("span", "", T("Écouter"))); hear(la, "shop:" + akey(al), al.t, fromShop(al, la), li);
   const fi = btn("big ghost", T("Fiche du disque"), () => { void withSound(al, fi).then(x => { if (x) albumSheet(x, SHOP_CTX()); }); });
-  const la2 = el("div", "sh-acts"); la2.append(la, fi); view.appendChild(la2);
+  const la2 = el("div", "sh-acts"); la2.append(la, fi); m.insertBefore(la2, togs);
   const cv = top.firstElementChild as HTMLElement; cv.classList.add("tap"); cv.addEventListener("click", () => fi.click());
 
   const best = el("button", "pref") as HTMLButtonElement; best.type = "button"; view.appendChild(best);
-  const box = el("div", "eds"); box.appendChild(el("p", "muted", T("Je cherche les éditions dans MusicBrainz puis Discogs…"))); view.appendChild(box);
+  const box = el("div", "eds"); box.appendChild(el("p", "muted", T("Je cherche les éditions…"))); view.appendChild(box);
   const selp = el("div", "selp"); view.appendChild(selp);
   view.appendChild(infoNote(T("Prix Discogs en direct : le plus bas, hors frais de port."), T("Prix Discogs en direct (plus bas prix, en euros, hors frais de port). Les autres enseignes ne publient pas leurs prix : Tuneaway ouvre leur recherche.")));
   view.appendChild(sec("", T("Chez les enseignes")));
   const retail = drawRetail(view, al.a + " " + al.t);
-  view.appendChild(el("p", "fine", T("Pas de « prix conseillé » calculé : seules les données Discogs sont accessibles librement. Une moyenne sur une seule source serait trompeuse.")));
 
   /* 1) les éditions : lien MusicBrainz → Discogs ; s'il manque (ou si MusicBrainz ne répond pas), recherche Discogs directe */
   const term = shopTerm(al.a, al.t);
@@ -574,7 +570,6 @@ async function renderAlbum(al: Album) {
   /* lien MusicBrainz vers le mauvais disque (ex. un single du même nom, sans vinyle) : on cherche directement sur Discogs */
   if (!master || (!list.length && !down)) {
     master = null;
-    box.textContent = ""; box.appendChild(el("p", "muted", T("Je cherche « {0} » directement sur Discogs…", {0: al.t})));
     try { const r = await searchEditions(al.a, al.t); master = r.master; list = classify(r.list); } catch (e) { down = true; }
   }
   if (!box.isConnected) return;
@@ -586,8 +581,9 @@ async function renderAlbum(al: Album) {
     best.before(no); box.appendChild(link("srcbtn", T("Chercher sur Discogs ↗"), searchUrl)); retail.set(null, null); return;
   }
   if (!list.length) {
-    box.append(el("p", "muted", down ? T("Discogs ne répond pas pour l'instant (limite : 25 requêtes par minute). Réessaie dans un moment.")
-      : T("Aucune édition vinyle connue pour ce disque sur Discogs (certains titres n'ont jamais été pressés en vinyle).")), link("srcbtn", T("Chercher sur Discogs ↗"), searchUrl));
+    box.appendChild(el("p", "muted", down ? T("Discogs ne répond pas pour l'instant.") : T("Aucune édition vinyle connue pour ce disque sur Discogs.")));
+    if (down) box.appendChild(btn("srcbtn sh-again", T("Réessayer"), () => { if (curAl === al) void renderAlbum(al); }));
+    box.appendChild(link("srcbtn", T("Chercher sur Discogs ↗"), searchUrl));
     retail.set(null, null); return;
   }
   /* 2) éditions par catégorie ; toucher une ligne = la choisir (les enseignes se mettent à jour) */
@@ -712,7 +708,7 @@ async function openEdition(al: Album, v: ClassedEdition, p0: Price | null, after
     fact(T("Communauté"), T("{0} l'ont · {1} la veulent", {0: fmtNum(r.have), 1: fmtNum(r.want)}));
     if (r.rating != null) fact(T("Note Discogs"), fmtNum(r.rating) + " / 5 · " + tn(r.votes, "{n} vote", "{n} votes"));
     if (r.barcodes.length) fact(T("Code-barres"), r.barcodes.slice(0, 2).join(", "));
-  } catch (e) { facts.textContent = ""; facts.appendChild(el("p", "muted", T("Discogs ne répond pas pour l'instant (limite : 25 requêtes par minute)."))); }
+  } catch (e) { facts.textContent = ""; facts.appendChild(el("p", "muted", T("Discogs ne répond pas pour l'instant."))); }
   if (!p0) { try { const p = await price(v.id); if (root.isConnected) showPrice(p); } catch (e) { /* pas de prix */ } }
 }
 

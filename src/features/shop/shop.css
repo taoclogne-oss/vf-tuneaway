@@ -51,10 +51,11 @@
 .sh-album>.cov{width:min(68vw,300px);flex:none;box-shadow:0 26px 70px rgb(0 0 0 / .55)}
 .sh-album>.cov.tap{cursor:pointer;transition:transform var(--dur-press) var(--ease-out)}
 .sh-album>.cov.tap:active{transform:scale(.97)}
-.sh-album>div:not(.cov){width:100%;min-width:0}
+.sh-album>div:not(.cov){position:relative;width:100%;min-width:0}          /* au-dessus de l'ombre de la pochette, qui grisait le titre */
 .sh-album h2{font:750 var(--fs-h2)/1.08 var(--disp);font-stretch:var(--semi);letter-spacing:-.042em;text-wrap:balance;overflow-wrap:break-word}
 .sh-album p{margin-top:5px;color:var(--ink-2)}
-.sh-album .togs{justify-content:center;margin-top:18px}
+.sh-album .sh-acts{margin:20px 0 0}
+.sh-album .togs{justify-content:center;margin-top:8px}
 .sh-album .tog{flex:1 1 0;min-width:0;height:46px;padding:0 10px;font-size:var(--fs-sm)}
 p.mine{margin-top:12px;font-size:var(--fs-meta);line-height:1.4;color:var(--ink-2)}
 p.mine:empty{display:none}

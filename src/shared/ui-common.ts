@@ -7,6 +7,7 @@ import {appleAff} from "../features/money/money";
 import * as CUR from "../features/discovery/curation";
 import {NAV, type PlayOpts} from "../app/nav";
 import {hear} from "./hear";
+import {findSound} from "./sound";
 import {lamp} from "../app/aura";
 import "./album.css";
 import type {Album} from "../core/types";
@@ -70,7 +71,10 @@ export function albumCard(al: Album, opts: {cls?: string; onClick?: (al: Album) 
 /* fiche album (avant de sortir le disque) */
 export function albumSheet(al: Album, ctx?: PlayOpts) {
   const root = el("div", "albsheet");
-  const top = el("div", "as-top"); const cv = cover(al, true, "as-cov"); top.appendChild(cv); if (al.id) { const h = btn("as-hear", null), i = el("i", "hic"); h.appendChild(i); hear(h, "fiche:" + al.id, al.t, () => ({al: {...al}, ctx: ctx?.ctx}), i); cv.appendChild(h); }
+  const top = el("div", "as-top"); const cv = cover(al, true, "as-cov"); top.appendChild(cv);
+  /* ▶ sur la pochette, toujours : un disque venu de Discogs est d'abord retrouvé dans le catalogue d'écoute */
+  const h = btn("as-hear", null), i = el("i", "hic"); h.appendChild(i); cv.appendChild(h);
+  hear(h, "fiche:" + (al.id || akey(al)), al.t, async () => { const x = al.id ? {...al} : await findSound(al); if (!x) toast(T("Pas trouvé en écoute pour l'instant")); return x && {al: x, ctx: ctx?.ctx}; }, i);
   const m = el("div", "as-meta"); const sc = al.sc ? SC.get(al.sc) : undefined;
   m.append(el("h2", "", al.t), el("div", "kick", [sc ? sc.nom : null, al.y0 || al.year].filter(Boolean).join(" · ")), el("p", "", al.a));
   if (al.why) m.appendChild(el("p", "why", T("Pourquoi ce disque : {0}", {0: al.why})));

@@ -142,7 +142,6 @@ i.hs-t{flex:none;font-size:var(--fs-meta);color:var(--ink-2)}
 .pbig.four b{font-size:62px;line-height:.98}
 .pbig span{font-size:var(--fs-meta);line-height:1.3;color:var(--ink-2)}
 .pbig.four span{font-size:var(--fs-md)}
-.passport .pline{margin-top:16px}
 .cbody>.pline{margin:6px var(--gut)}
 .pweek{display:flex;flex-direction:column;gap:2px;margin:0 var(--gut);padding:12px 0}
 .pweek+.pweek{border-top:.5px solid rgb(var(--lum) / .15)}

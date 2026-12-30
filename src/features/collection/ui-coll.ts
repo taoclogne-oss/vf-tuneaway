@@ -248,7 +248,6 @@ export function drawPass(b: HTMLElement) {
   const big = el("div", "pbig four");
   [[g.a.countries, T("pays")], [g.a.genres, T("genres")], [g.a.decades, T("décennies")], [g.a.flights, T("vols")]].forEach(([n, l]) => { const d = el("div"); d.append(el("b", "", String(n)), el("span", "", String(l))); big.appendChild(d); });
   card.appendChild(big);
-  card.appendChild(el("p", "pline", T("Variété musicale : {0}/100", {0: g.variety})));
   b.append(recapCard(), card);
   /* tampons mérités (et ceux qui restent à gagner, avec la façon de les obtenir) */
   b.appendChild(sec("", T("Tampons"), g.stamps.filter(s => s.got).length + "/" + g.stamps.length));
