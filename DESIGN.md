@@ -115,6 +115,11 @@ Les disques vus par la tranche, la couleur prise sur chaque pochette : c'est la 
 - La semaine se lit en pochettes empilées, un succès en anneau qui se remplit : le chiffre est à côté, jamais seul.
 - La page d'un pays commence par ce qu'on peut écouter ; pas de grande image.
 
+## Le Profil : un disque à son nom (30/12)
+- La photo est l'étiquette d'un vinyle, les sillons allumés disent où on en est : la progression se voit avant de se lire. Une seule jauge, jamais une barre en plus.
+- Un seul grand titre, le pseudo ; ni « Profil », ni « Bonjour ». Les chiffres sont portés par des images (pochettes en éventail, dernière note, visages), jamais seuls dans une case.
+- Une porte ne tient que sur une ligne ; au doigt, tout le carré répond.
+
 ## Les bilans : « Mes goûts » et « Ton année » (30/12)
 - Une page = un objet, le plus grand possible : un disque qui sort de sa pochette, une page de passeport, une ville de pochettes. Jamais une barre de graphique : une décennie est haute parce que ses disques sont empilés.
 - L'objet au milieu cède la place, jamais le titre ni les boutons : rien n'est coupé, de 320 × 568 à l'ordinateur.

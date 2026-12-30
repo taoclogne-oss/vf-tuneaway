@@ -23,11 +23,10 @@
 /* le rayon du jour : une grande pochette, cinq petites, comme un mur de disquaire */
 .daywall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px;padding:0 var(--gut)}
 .daywall .acard:first-child{grid-column:span 2;grid-row:span 2}
+.daywall .acard:nth-child(7){display:none}
 .daywall .acard:first-child .am b{font:720 21px/1.14 var(--disp);font-stretch:var(--semi);letter-spacing:-.034em}
 .daywall .acard:first-child .am span{margin-top:4px;font-size:var(--fs-sm)}
 .daywall .acard:not(:first-child) .am b{-webkit-line-clamp:1}
-.daywall .acard:not(:first-child) .cov.typo b{font-size:12.5px}
-.daywall .acard:not(:first-child) .cov.typo :is(i,span){font-size:9.5px}
 
 /* ligne de disque + un bouton rond à côté */
 .lplay{display:flex;align-items:center;gap:6px;width:calc(100% - 2 * var(--gut));margin:0 var(--gut)}
@@ -234,3 +233,5 @@ button.ed-row:active{opacity:.55}
 /* ordinateur : la pochette à gauche, le reste à côté */
 @media (min-width:700px){.sh-album{flex-direction:row;align-items:flex-end;gap:32px;text-align:left}.sh-album>.cov{width:250px}.sh-album .togs{justify-content:flex-start}.sh-album .tog{flex:none;padding:0 20px}.sh-acts{margin-top:28px}.sh-acts .big{flex:none;min-width:200px}}
 @media (hover:hover) and (pointer:fine){.pref:hover,.rt:hover,.scan-cam:hover{background:var(--fill-2)}button.ed-row:hover .lb{text-decoration:underline;text-decoration-color:rgb(var(--lum) / .4);text-underline-offset:3px}}
+/* écran large : le grand disque, six petits à côté */
+@media (min-width:560px){.daywall{grid-template-columns:repeat(5,minmax(0,1fr));gap:20px 16px}.daywall .acard:nth-child(7){display:flex}}

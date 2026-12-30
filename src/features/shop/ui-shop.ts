@@ -21,11 +21,11 @@ import {isOwned, toggleOwned, isWanted, toggleWanted, wanted, owned, setTarget, 
 import {checkAlerts, unseenAlerts, markAlertsSeen} from "./alerts";
 import {shelfItems, shelfValue, missing, refreshShelf} from "./shelf";
 import {P} from "../platine/player";
-import {albumSheet, typoSleeve} from "../../shared/ui-common";
+import {albumSheet} from "../../shared/ui-common";
 import {poster, foot, round, COP, text, clip, jpg, shareFile, drawable, loadPic, INK, MUT, FILL} from "../../shared/poster";
-import {ALL_ITEMS, SC as SC_} from "../discovery/curation";
-import {hashStr, rng, ukey} from "../../core/util";
-import type {CurItem, Scene} from "../discovery/types";
+import {ukey} from "../../core/util";
+import {dayShelf} from "./rayon";
+import type {CurItem} from "../discovery/types";
 import {NAV} from "../../app/nav";
 import {light} from "../../app/aura";
 import {hear} from "../../shared/hear";
@@ -97,7 +97,6 @@ const row2 = (b: string, s: string) => { const d = el("div"); d.append(el("b", "
 export const editionLine = (e: Pick<VinylEdition, "y" | "c" | "label" | "catno">) => [e.y ? String(e.y) : "", e.c, e.label, String(e.catno || "").split(",")[0].trim()].filter(Boolean).join(" · ");
 const tabNow = () => (TABS.some(t => t[0] === SET.shopTab) ? SET.shopTab : "compare") as string;
 
-const SC = SC_ as unknown as Map<string, Scene>, resolveIt = resolveItem as unknown as (it: CurItem, prio?: number) => Promise<Album | null>;
 /* ---------- accueil : sous-onglets ---------- */
 function renderShop() {
   if (!V) return;
@@ -177,15 +176,10 @@ function drawCompare(body: HTMLElement) {
   shelf(T("Écoutés récemment"), uniq(recent(12).map(e => ({id: e.id, t: e.al, a: e.a, cover: e.cover, y0: e.y, year: e.y, src: e.src, sc: e.sc} as unknown as Album))));
   shelf(T("Mis de côté"), uniq(side() as unknown as Album[]));
   shelf(T("Tes coups de cœur"), uniq(hearts() as unknown as Album[]));
-  /* « rayon du jour » : six disques de la Sélection, les mêmes toute la journée ; jamais d'accueil vide */
-  const day = new Date(), r = rng(hashStr("rayon:" + day.getFullYear() + "-" + day.getMonth() + "-" + day.getDate())), pool = (ALL_ITEMS as unknown as CurItem[]).slice(), box = el("div"), row = el("div", "daywall");
-  box.append(sec("", T("Le rayon du jour")), el("p", "fine top", T("Six disques de la Sélection Tuneaway à chercher en vinyle.")), row);
-  for (let i = 0; i < 6 && pool.length; i++) {
-    const it = pool.splice(Math.floor(r() * pool.length), 1)[0], c = btn("acard", null); c.append(typoSleeve(it, SC.get(it.sc)), row2(it.t, it.a + " · " + it.y)); c.lastElementChild!.className = "am"; row.appendChild(c);
-    const got = resolveIt(it, -6).catch(() => null); void got.then(al => { if (al && al.cover && c.isConnected) { c.replaceChild(cover(al), c.firstChild!); if (!i && !P.al && !curAl) light("shop", al); } });
-    c.addEventListener("click", () => { void got.then(al => showShop(al ? {...al, y0: it.y, year: it.y, sc: it.sc} : {t: it.t, a: it.a, y0: it.y, year: it.y, sc: it.sc} as unknown as Album)); });
-  }
-  quick.appendChild(box);
+  /* « rayon du jour » : six disques de six pays, les mêmes toute la journée ; jamais d'accueil vide */
+  const day = dayShelf(new Date(), 7), wall = el("div", "daywall"); quick.append(sec("", T("Le rayon du jour")), wall);
+  day.forEach((al, i) => { const c = btn("acard", null, () => showShop({...al, y0: al.year} as Album)); c.append(cover(al, !i), row2(al.t, al.a + " · " + al.year)); c.lastElementChild!.className = "am"; wall.appendChild(c); });
+  if (!P.al && !curAl && day[0]) light("shop", day[0]);
   if (LAST.list && LAST.top && V) V.scrollTop = LAST.top;
 }
 /* icône code-barres (traits fins, comme les autres icônes) */

@@ -213,7 +213,6 @@ export const SHOP: Dict = {
   "carte autour de toi": ["map around you", "mapa a tu alrededor", "Karte in deiner Nähe", "mappa intorno a te", "周辺の地図"],
   "Vus récemment": ["Recently viewed", "Vistos hace poco", "Zuletzt angesehen", "Visti di recente", "最近見たもの"],
   "Le rayon du jour": ["Today's shelf", "La estantería del día", "Regal des Tages", "Lo scaffale del giorno", "今日の棚"],
-  "Six disques de la Sélection Tuneaway à chercher en vinyle.": ["Six records from the Tuneaway Selection to look for on vinyl.", "Seis discos de la Selección Tuneaway para buscar en vinilo.", "Sechs Platten aus der Tuneaway-Auswahl, die du auf Vinyl suchen kannst.", "Sei dischi della Selezione Tuneaway da cercare in vinile.", "Tuneawayセレクションから、レコードで探したい6枚。"],
   "Importer une liste": ["Import a list", "Importar una lista", "Liste importieren", "Importa una lista", "リストを取り込む"],
   "Ta liste, un album par ligne": ["Your list, one album per line", "Tu lista, un álbum por línea", "Deine Liste, ein Album pro Zeile", "La tua lista, un album per riga", "リスト（1行に1アルバム）"],
   "Un album par ligne : artiste et titre.": ["One album per line: artist and title.", "Un álbum por línea: artista y título.", "Ein Album pro Zeile: Künstler und Titel.", "Un album per riga: artista e titolo.", "1行に1アルバム：アーティストとタイトル。"],
