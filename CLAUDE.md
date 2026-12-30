@@ -19,6 +19,7 @@ Répondre **en français, en notes courtes**, sans jargon. Être franc quand une
 ## Publication — LE SITE PRINCIPAL N'EST JAMAIS TOUCHÉ D'ICI
 - Dépôt `taoclogne-oss/vf-tuneaway` : `main` = le code, `gh-pages` = le site construit → https://taoclogne-oss.github.io/vf-tuneaway/
 - **Publier** : tout commiter, puis `bash tools/publier.sh` (types + tests + construction, puis envoi). Il refuse un autre dépôt, des changements non commités, ou un site sans mémoire à part.
+- **Son refusé par l'iPhone** : l'appui suivant, où qu'il soit, le relance (`refused` dans player.ts). Un bouton lecture / pause appelle donc `tapPlay()`, jamais `toggle()` : sinon « touchend » lance le son et « click » le coupe aussitôt.
 - **Mémoire à part** (`src/app/isolate.js`, collé en haut de index.html par vite.config.ts) : l'adresse taoclogne-oss.github.io est partagée avec Tuneaway+, test 2 et l'ancien site ; ici chaque clé est rangée sous `vf:`. Les vraies données (`ph17:`) ne sont ni lues ni changées. Conséquence : le site s'ouvre vide, sauf si on se connecte à son compte (le compte est le vrai).
 - `window.__VF` = vrai seulement sur ce site : le compteur de visites y est coupé (`stats/visit.ts`), pour ne pas gonfler les chiffres du site principal.
 - Si Tao choisit cette version pour le site principal : reprendre `src/`, `index.html`, `public/` et `tests/` dans `phono` **sans** `isolate.js` ni le nom « Tuneaway VF » des manifests ; ses données suivent (mêmes clés ph17:).
