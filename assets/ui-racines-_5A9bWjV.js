@@ -1,167 +1,185 @@
-import{M as e,P as t,_n as n,a as r,an as i,b as a,bn as o,cn as s,d as c,h as l,i as u,in as d,n as f,o as p,p as m,s as h,x as g}from"./dom-Bt4qptCQ.js";import{B as _,C as v,G as ee,d as y,q as b,r as x}from"./aura-Cn4ffe0I.js";import{B as te,V as S,a as C,c as w,i as ne,r as re,t as T,z as ie}from"./index-bb-JmMAH.js";import{K as ae,N as E,P as D,R as O,ot as k}from"./quiz-yrkJLskb.js";import{s as A}from"./legal-DE1VReIY.js";import{a as j,i as M,m as N}from"./mondial-DKJ2o-Iz.js";import{n as oe}from"./catalogue-BEk-0K-C.js";var P=`acidhouse<housemusic,chicagohouse,hinrg
+import{M as e,P as t,_n as n,a as r,an as i,b as a,bn as o,cn as s,d as c,h as l,i as u,in as d,n as f,o as p,p as m,s as h,x as g}from"./dom-rqlatQhu.js";import{B as _,C as v,G as ee,d as y,q as b,r as x}from"./aura-DPXEtWkX.js";import{B as te,V as S,a as C,c as w,i as ne,r as re,t as T,z as ie}from"./index-BokO04BK.js";import{K as E,N as D,P as O,R as k,ot as A}from"./quiz-DY05CBbW.js";import{a as j,i as ae,m as M}from"./mondial-CFNPt9wk.js";import{n as N}from"./catalogue-Co1-6nzU.js";import{s as P}from"./legal-DobtDBs2.js";var oe=`acidcore<gabber,hardcore
+acidhouse<housemusic,chicagohouse,hinrg
 acidjazz<funk*,disco*,jazzpop*,soul,dancerock,hiphop,sfpsych
 acidrock<blues*,folkrock*,garagerock*,usrock,sfpsych
-afrobeat<funk*,highlife*,usjazz*,soul,fuji,_72
+afrobeat<funk*,highlife*,usjazz*,soul,fuji,_74
 afrobeats<soca*,afrobeat*,dancehall,fuji,hiplife,highlife,hiphop,juju,palmwine,rnbus,housemusic
 afrocuban<son
-afrohouse<kwaito*,housemusic*,mbaqanga,tribalhouse,_15
+afrohouse<kwaito*,housemusic*,mbaqanga,tribalhouse,_16
 aggrotech<ebm,industrialmusic
 alte<afrobeats*,dancehall,reggae,hiphop
 alternativecountry<country*,countryrock*,alternativerock,outlawcountry*,nypunk,rockabilly,indieus,heartlandrock,southernrock,folkrock
 alternativedance<ymo*,newwave*,electronicrock,postdisco*,alternativerock*,indieus,postpunk,housemusic*
-alternativehiphop<hiphop*,hongkonghiphop,funk,usjazz,soul,reggae,politicalhiphop
+alternativehiphop<hiphop*,hongkonghiphop,funk,usjazz,soul,reggae,politicalhiphop,undergroundhiphop
 alternativemetal<alternativerock*,nwobhm
-alternativepop<popmusic*,alternativerock,rnbus,dreampop,artpop,ymo,hiphop,_0,_16
+alternativepop<popmusic*,alternativerock,rnbus,dreampop,artpop,ymo,hiphop,_0,_14
 alternativerock<newwave*,nypunk,postpunk,hardcorepunk*,powerpop,janglepop
-amapiano<kwaito*,gqom*,usjazz,soul,loungemusic,housemusic,_15
-ambienthouse<ambientmusic*,housemusic*,newagemusic,acidhouse*,_3,_35
-ambientmusic<easylistening*,experimentalmusic,krautrock*,minimalism,_0,_2,_40
+amapiano<kwaito*,gqom*,usjazz,soul,loungemusic,housemusic,_16
+ambienthouse<ambientmusic*,housemusic*,newagemusic,acidhouse*,_4,_35
+ambientmusic<easylistening*,experimentalmusic,krautrock*,minimalism,_0,_2,_41
 anarchopunk<nypunk
 anatolia<sfpsych,progit,turku,psychedelicfolk,folkrock
 anisong<kayokyoku
 antifolk<contemporaryfolkmu*,nypunk
 arabesk<turku,_44
+argentineheavymeta<nwobhm,hardrock,bluesrock
+arrocha<forro,pagodebaiano,bolero,brega
+arrochadeira<arrocha,pagodebaiano
 artpop<popmusic*
-artpunk<experimentalrock*,nypunk,artrock,_5
-artrock<experimentalrock*,sfpsych,usjazz,_1,_4,_5
-australianhiphop<hiphop,funk,usjazz,soul,raprock,postpunk,poprap,_2,_70
+artpunk<experimentalrock*,nypunk,artrock,_3
+artrock<experimentalrock*,sfpsych,usjazz,_1,_3,_5
+australianhiphop<hiphop,funk,usjazz,soul,raprock,postpunk,poprap,_2,_72
 austropop<popmusic,usrock
-avantgardejazz<bebop*,usjazz*,_5
+avantgardejazz<bebop*,usjazz*,_3
 axe<sambareggae*,frevo,reggae,merengue,forro,poprock
+azonto<_119
+baiao<_40
 baithakgana<hindustani,bollywood
 bakersfieldsound<country,rockandroll,rockabilly,honkytonk
-balearicbeat<housemusic*,postdisco,bossa,_13,_15,_17
-balkanbrass<_1,_62
+balearicbeat<housemusic*,postdisco,bossa,_13,_16,_17
+balkanbrass<_1,_64
 baltimoreclub<hiphop*,breakbeat,miamibass,housemusic,techno,_42
-banda<ranchera,corrido,_14,_39,_65,_77
+banda<ranchera,corrido,_15,_39,_68,_79
 bangladeshihiphop<hiphop,rnbus,soul
 bangladeshirock<rockandroll,poprock,bluesrock,hardrock,nwobhm,folkrock,alternativerock,progit
-baroquepop<popmusic*,usrock,_4,_100
+baroquepop<popmusic*,usrock,britishinvasion,_5,_101
+basquerock<usrock,rockandroll
 bassline<speedgarage*,housemusic,rnbus
-battlerap<_132
+battlerap<_134
 beachmusic<doowop*,rhythmandblues*,country
 bebop<swing*
-bedroompop<popmusic,slackerrock
+bedroompop<popmusic*,indieus,dreampop
 belgianhardcoretec<newbeat*,techno,ebm,acidhouse,ukelectro
+belgianrock<usrock,rockandroll
 benga<rumbacongo*
-berlinschoolofelec<progit*,funk*,experimentalrock*,sfpsych,germanrock,dronemusic,acidrock*,minimalism,artrock,freejazz,jazzpop,electronicrock,_0,_5,_19,_28
+berlinschoolofelec<progit*,funk*,experimentalrock*,sfpsych,germanrock*,dronemusic,acidrock*,minimalism,artrock,freejazz,jazzpop,electronicrock,experimentalmusic,_0,_3,_19,_29
 bhangra<popmusic
 bigbeat<breakbeat,housemusic,techno,usrock,acidhouse*,hiphop,_0,_9
 bitpop<chiptune*,ymo,electropop,newwave,_12,_13
 blackgaze<shoegaze*,blackmetal2*,posthardcore*,postmetal*,screamo,postblackmetal
-blackmetal<nypunk,berlinschoolofelec,gothicrock,_60
+blackmetal<nypunk,berlinschoolofelec,gothicrock,_62
 blackmetal2<thrash*,deathmetal,hardcorepunk*
-bleeptechno<chiptune*,detroittechno,chicagohouse,reggae,hiphop,acidhouse,industrialmusic,techno,_2,_3,_12
-bluegrass<blues*,country*,scottishfolkmusic,irishtrad,oldtimemusic*,christiancountrymu,southerngospel,_26,_51,_64
-blues<spirituals*,_1,_23
+bleeptechno<chiptune*,detroittechno,chicagohouse,reggae,hiphop,acidhouse,industrialmusic,techno,_2,_4,_12
+bluegrass<blues*,country*,scottishfolkmusic,irishtrad,oldtimemusic*,christiancountrymu,southerngospel,_27,_51,_66
+blues<spirituals*,_1,_24
 bluesrock<blues*,electricblues*,usrock
 bolero<son
 bongoflava<tanzanianhiphop*,taarab,dancehall
 boogaloo<usjazz,soul,rhythmandblues,mambo,son
 boogierock<bluesrock*,boogiewoogie*,rockandroll
 boombap<hiphop,hongkonghiphop,alternativehiphop,eastcoasthiphop*
-bossa<samba*,usjazz*,choro,_4
-bouncemusic<hiphop,southrap,hongkonghiphop,southernhiphop,eastcoasthiphop,nola,_3
-bouyon<zouk,_45,_54,_59
+bossa<samba*,usjazz*,choro,_5
+bouncemusic<hiphop,southrap,hongkonghiphop,southernhiphop,eastcoasthiphop,nola,_4
+bouyon<zouk,_45,_53,_61
 brazilianhiphop<spanishhiphop,latinhiphop
 brazilianpunkrock<brrock
-brazilianrapgeek<hiphop,hongkonghiphop,nerdcore
+brazilianrapgeek<hiphop*,hongkonghiphop,nerdcore*,trapmusic
 brazilianthrashmet<brrock
-breakbeat<hiphop*,funk*,freestylemusic,postdisco,turntablism,_3
+breakbeat<hiphop*,funk*,freestylemusic,postdisco,turntablism,_4
 breakcore<dnb*,hardcore*,jungle*,gabber,idm,digitalhardcore,electroindustrial,hardtechno,breakbeat
-brega<bolero,jovemguarda,poprock,merseybeat,soul,_79
+brega<bolero,jovemguarda,poprock,merseybeat,soul,_81
+bregafunk<brega,funkcarioca,tecnobrega,_22
 bregapop<brega,carimbo,ska,reggae
 britfolk<folkrock
 britishblues<blues,britishjazz,skiffle*,electricblues*,rhythmandblues
 britishsoul<soul,rhythmandblues,gospel,blues
-britpop<alternativerock*,poprock*,britishinvasion,madchester*,glamrock*,neopsychedelia,modrevival*,nypunk,newwave*,_16
+britpop<alternativerock*,poprock*,britishinvasion,madchester*,glamrock*,neopsychedelia,modrevival*,nypunk,newwave*,_14
 brokenbeat<breakbeat,housemusic,jazzfunk,rnbus,acidjazz,dnb,_2,_8
 brooklyndrill<hiphop,hongkonghiphop,eastcoasthiphop*,drill*,ukdrill,gangstarap,chicagodrill
 brostep<ukgarage,breakbeat,reggae,jungle,dnb,_2
 brrock<usrock,rockandroll,blues,latinrock,sfpsych
-bubblegumdance<popmusic*,usrock,garagerock*,merseybeat,_27,_85
-bubblegummusic<popmusic,usrock,garagerock,merseybeat,_27,_85
+bubblegumdance<popmusic*,usrock,garagerock*,merseybeat,_28,_87
+bubblegummusic<popmusic,usrock,garagerock,merseybeat,_28,_87
 bulgarianhiphop<hiphop
 cajun<country*,blues,rhythmandblues*,_38,_50
-cambodianrock<rockandroll,sfpsych,garagerock,usjazz,bossa,blues,mambo,_7,_58
+cambodianrock<rockandroll,sfpsych,garagerock,usjazz,bossa,blues,mambo,_7,_60
 campursari<dangdut
 canadianblues<blues,chicagoblues,electricblues,jumpblues,bluesrock
 canadianhiphop<oldschoolhiphop
 cancionmelodica<copla,_11
-canterburyscene<progit*,progressiverock,sfpsych,experimentalrock,_5
-cantopop<usjazz,rockandroll,usrock,rhythmandblues,soul,disco,ymo,newwave,softrock,easylistening,cpop,_0,_1,_4,_11,_20
-celticmetal<folkmetal*,blackmetal2,nwobhm,_57
-celticpunk<folkpunk*,nypunk,britfolk,irishrebelsong,_57
-chalga<balkanfolkmusic,arabesk,guca,dancepop,popmusic,_22,_61
-chamame<paraguayanpolka,_53
-champeta<kompa*,soukous,highlife,mbaqanga,_34
-chicagodrill<trapmusic,gangstarap,footwork,_103
+canterburyscene<progit*,progressiverock,sfpsych,experimentalrock,_3
+cantopop<usjazz,rockandroll,usrock,rhythmandblues,soul,disco,ymo,newwave,softrock,easylistening,cpop,_0,_1,_5,_11,_20
+celticmetal<folkmetal*,blackmetal2,nwobhm,_58
+celticpunk<folkpunk*,nypunk,britfolk,irishrebelsong,_58
+chalga<balkanfolkmusic,arabesk,guca,dancepop,popmusic,_23,_63
+chamame<paraguayanpolka,_52
+champeta<kompa*,soukous,highlife,mbaqanga,_22
+chicagodrill<trapmusic,gangstarap,footwork,_104
 chicagohiphop<hiphouse
 chicagosoul<soul,rhythmandblues,gospel,doowop,blues
 chicanorap<hiphop*,spanishhiphop,hongkonghiphop,latinhiphop
-chillwave<ymo*,yacht*,newwave*,electropop*,dreampop*,bedroompop,sfpsych,shoegaze,rnbus,ambientmusic,funk,indieus,newagemusic,softrock,_0,_16,_89,_98
+chicha<peruviancumbia,huayno,sfpsych
+chillwave<ymo*,yacht*,newwave*,electropop*,dreampop*,bedroompop,sfpsych,shoegaze,rnbus,ambientmusic,funk,indieus,newagemusic,softrock,_0,_14,_90,_99
 chimurenga<electricblues
 chinarock<cpop
-chinesehiphop<cpop
-chiptune<ymo,nwobhm,neoclassicalmetal,jazzpop,_0,_12,_90
+chinesehiphop<cpop,hiphop
+chiptune<ymo,nwobhm,neoclassicalmetal,jazzpop,_0,_12,_91
 choppedandscrewed<hiphop,southrap*,hongkonghiphop,southernhiphop,houstonhiphop
-choro<_14,_39,_53,_54,_71,_116,_117
+choro<_15,_39,_40,_52,_53,_73,_118
 christianalternati<alternativerock*,christianrock*,contemporarychrist*,christianpunk*
-christiancountrymu<country*,southerngospel*,contemporarychrist,_25,_30
+christiancountrymu<country*,southerngospel*,contemporarychrist,_26,_31
 christianhardcore<hardcorepunk*,christianrock,christianpunk*,crossoverthrash
 christianhiphop<hiphop*,hongkonghiphop,contemporarychrist
-christianmetal<nwobhm,christianrock*,contemporarychrist,_30
-christianpunk<christianrock*,contemporarychrist,nypunk,_30
+christianmetal<nwobhm,christianrock*,contemporarychrist,_31
+christianpunk<christianrock*,contemporarychrist,nypunk,_31
 christianrb<rhythmandblues*,contemporarychrist,gospel
-christianrock<usrock,contemporarychrist,_30
-citypop<popmusic,funk,rhythmandblues,disco,softrock,yacht,jazzpop,soul,okinawa,bossa,_0,_7,_29
-classicfemaleblues<spirituals,_23,_37,_94
-coimbrafado<fado
-coldwave<nypunk,_0,_33
-collegiateacappell<_134
-comedyhiphop<hiphop,hongkonghiphop,alternativehiphop,_105,_106
-comedyrock<usrock,_105,_106
-conscioushiphop<_107
-contemporarychrist<gospel,_30
-contemporaryfolkmu<oldtimemusic,_1,_26,_37,_51,_57
-cooljazz<bebop,swing,_4
-country<newmexicomusic,oldtimemusic*,reddirt,southerngospel,_26,_37,_50
+christianrock<usrock,contemporarychrist,_31
+citypop<popmusic,funk,rhythmandblues,disco,softrock,yacht,jazzpop,soul,okinawa,bossa,_0,_7,_30
+classicfemaleblues<spirituals,_24,_37,_95
+coimbrafado<_40,_140
+coldwave<nypunk,_0,_34
+collegiateacappell<_136
+colombianrock<usrock
+comedyhiphop<hiphop,hongkonghiphop,alternativehiphop,_106,_107
+comedyrock<usrock,_106,_107
+conscioushiphop<_108
+contemporarychrist<gospel,_31
+contemporaryfolkmu<oldtimemusic,_1,_27,_37,_51,_58
+cooljazz<bebop,swing,_5
+country<newmexicomusic,oldtimemusic*,reddirt,southerngospel,_27,_37,_50
 countryandirish<country,irishtrad,_1
 countryblues<gospel,_1
-countrypop<country*,popmusic*,rockabilly,usrock,_88
+countrypop<country*,popmusic*,rockabilly,usrock,_89
 countryrap<hiphop*,country*,southrap
 countryrock<country*,usrock
 coupedecale<soca
 cowpunk<country*,countryrock*,nypunk,newwave,rootsrock,honkytonk,_1
-crackrocksteady<anarchopunk,dbeat,_31,_99
-croatianhiphop<hiphop,urbancontemporary,dancepop,comedyhiphop,trapmusic,alternativerock,drill,_88
+cpop<usjazz
+crackrocksteady<anarchopunk,dbeat,_32,_100
+croatianhiphop<hiphop,urbancontemporary,dancepop,comedyhiphop,trapmusic,alternativerock,drill,_89
+croatianrock<usrock,rockandroll
 crossoverthrash<thrash*,hardcorepunk*
 crunk<hiphop,southrap*,hongkonghiphop,miamibass,bouncemusic*,gangstarap,memphisrap*,southernhiphop
-crustpunk<anarchopunk*,dbeat*,_31,_99
+crustpunk<anarchopunk*,dbeat*,_32,_100
 cuarteto<tarantella,gaitazuliana
+cumbiaboliviana<cumbia,peruviancumbia
+cumbiasalvadorena<cumbia
 cumbiavillera<cumbia,peruviancumbia*
 cybermetal<nwobhm,industrialmusic,industrialrock*,industrialmetal
+czechrock<usrock,rockandroll
 dancehall<ska*,reggae*,rocksteady,_0,_2
 dancepop<ymo*,disco*,popmusic*,electropop*,housemusic,postdisco*,_8
 dancepunk<disco*,electronicrock,nypunk,postpunk,newwave,postdisco
 dancerock<disco*,postdisco*,poprock,usrock,newwave,postpunk,rhythmandblues
 dangdut<hindustani,jaipong,_44
+danishrock<usrock,rockandroll
 darkambient<ambientmusic*,industrialmusic,dronemusic*,_6
+darkrock<gothicrock,alternativerock,nwobhm
 darkstep<jungle,techno,reggaefusion,housemusic,ambientmusic,breakbeat,industrialmusic,_2,_9,_13,_46
 dbeat<hardcorepunk*,streetpunk*,anarchopunk,nwobhm
 deathcore<deathmetal*,hardcorepunk*,metalcore*
 deathdoom<doommetal*,deathmetal*
 deathgrind<grindcore*,deathmetal*
-deathmetal<thrash*,hardcorepunk*,_60
+deathmetal<thrash*,hardcorepunk*,_62
 deathrock<gothicrock,nypunk,glamrock
 deepfunk<funk*
 deltablues<countryblues
-dembow<reggaeton*,merengue,housemusic,dancehall,_78
+dembow<reggaeton*,merengue,housemusic,dancehall,_80
 denpasong<anisong*,happyhardcore,eurodance,eurobeat
 desihiphop<hiphop,rnbus,soul
 detroitrock<drill,chicagodrill
-detroittechno<ymo*,industrialmusic,chicagohouse,techno,_3
-digicore<hiphop,hongkonghiphop,nightcore*,trapmusic*,emorap*,pluggmusic*,_0,_8,_104
+detroittechno<ymo*,industrialmusic,chicagohouse,techno,_4
+digicore<hiphop,hongkonghiphop,nightcore*,trapmusic*,emorap*,pluggmusic*,_0,_8,_105
 digitalhardcore<dnb*,hardcorepunk*,gabber,breakbeat,techno,nwobhm,riotgrrrl,industrialrock,_0,_6,_8
 disco<funk*,phillysoul*,psychedelicsoul*
 discopolo<eurodance,disco,_10,_17,_21
@@ -169,95 +187,114 @@ divahouse<housemusic*,dancepop*,rnbus,soul,disco,gospel,_8,_18
 djent<progressivemetal*
 dmvhiphop<gogo,hiphop,eastcoasthiphop,southrap
 dnb<jungle*,techno,reggaefusion,housemusic,ambientmusic*,breakbeat*,industrialmusic,darkstep,jazzstep,_2,_9,_13,_46
+dominicanrock<rockandroll
 doommetal<nwobhm,blues
 doowop<rhythmandblues*
-dreampop<gothicrock*,etherealwave*,alternativerock*,neopsychedelia*,_16
+dreampop<gothicrock*,etherealwave*,alternativerock*,neopsychedelia*,_14
 dreamtrance<trance,housemusic,progressivehouse*,eurodance
-drill<hiphop,hongkonghiphop,trapmusic*,gangstarap*,footwork,chicagohiphop,_103
+drill<hiphop,hongkonghiphop,trapmusic*,gangstarap*,footwork,chicagohiphop,_104
 dronemetal<doommetal*,dronemusic*
-dronemusic<minimalism,experimentalmusic,_0,_5,_32
+dronemusic<minimalism,experimentalmusic,_0,_3,_33
 dubpoetry<_2
 dubstep<dnb*,ukgarage,breakbeat*,reggae,jungle*,_2
-dubtechno<techno*,ambientmusic,minimaltechno,_2,_3
+dubtechno<techno*,ambientmusic,minimaltechno,_2,_4
 dunedin<alternativerock,janglepop,nypunk,postpunk,newwave,surf,garagerock,psychedelicpop,bedroompop
 duranguense<banda*
+dutchhiphop<hiphop
+dutchrock<usrock,rockandroll
+earlyreggae<rocksteady,ska,soul,rhythmandblues
 eastcoasthiphop<funk,disco,rhythmandblues,usjazz,blues
-easylistening<_24,_40
-ebm<industrialmusic,electronicrock,postpunk,ymo,berlinschoolofelec,disco,_3
+easycore<poppunk,hardcorepunk,melodichardcore,metalcore
+easylistening<_25,_41
+ebm<industrialmusic,electronicrock,postpunk,ymo,berlinschoolofelec,disco,_4
 electricblues<blues*,deltablues,jumpblues,pianoblues
 electroindustrial<ebm*,industrialmusic
 electronicore<metalcore*,_0
-electronicrock<usrock,popmusic,artrock,_0,_5,_19,_28
-electropop<ymo*,popmusic*,_0,_13,_83
+electronicrock<usrock,popmusic,artrock,_0,_3,_19,_29
+electropop<ymo*,popmusic*,_0,_13,_85
 emo<hardcorepunk*,posthardcore*,indieus,postpunk,alternativerock
 emopop<emo*,popmusic*,poppunk*
-emorap<hiphop*,emo*,numetal*,poppunk*,trapmusic*,posthardcore*,indieus,_104
+emorap<hiphop*,emo*,numetal*,poppunk*,trapmusic*,posthardcore*,indieus,_105
 enka<ryukoka*,tango,blues,doowop,_43
-entechno<rebetiko,_4,_22
-etherealwave<gothicrock*,postpunk,newwave,_33
+entechno<rebetiko,_5,_23
+estonianrock<usrock
+etherealwave<gothicrock*,postpunk,newwave,_34
 ethiopiques<afrobeat,soul,_7
 eurobeat<italodisco*,jpop,hinrg*,dancepop*,electronicrock
 eurodance<housemusic*,techno*,hinrg*,popmusic,hiphop,disco,_10
-exotica<usjazz,easylistening,_40,_76
-experimentalrock<usrock,experimentalmusic,freejazz,_5,_6,_19,_28,_93
+exotica<usjazz,easylistening,_41,_78
+experimentalhiphop<alternativehiphop,experimentalmusic,sfpsych,alternativerock,acidjazz,_0,_1,_3
+experimentalmusic<_3
+experimentalrock<usrock,experimentalmusic,freejazz,_3,_6,_19,_29,_94
 fintango<tango
-flamenco<_21,_110
+flamenco<_21,_112
 flamencorock<flamenco*,usrock,progit
 floridadeathmetal<deathmetal,thrash
 folkmetal<nwobhm,_1
 folkpunk<nypunk,britfolk,folkrock,_1
 folkrock<contemporaryfolkmu*,usrock
-folktronica<contemporaryfolkmu*,glitch*,idm,_13,_35,_95
+folktronica<contemporaryfolkmu*,glitch*,idm,_13,_35,_96
 footwork<dnb,hiphop,hongkonghiphop,darkstep,jazzstep,housemusic,_42
 freakbeat<merseybeat*,garagerock,surf
-freejazz<usjazz*,experimentalmusic,avantgardejazz*,_5
-freestylemusic<hiphop*,dancepop,ymo,hinrg,postdisco,_3,_7,_29
-frenchcore<gabber,happyhardcore,_87
+freeformhardcore<eurobeat,happyhardcore,hardcore,trance,psychedelictrance,_57
+freejazz<usjazz*,experimentalmusic,avantgardejazz*,_3
+freestylemusic<hiphop*,dancepop,ymo,hinrg,postdisco,_4,_7,_30
+frenchcore<gabber,happyhardcore,_88
+frenchjazz<usjazz,chanson,_109
+frenchpunk<nypunk,frenchrock
+frenchrock<rockandroll,chanson,frenchjazz*,_1,_109
 frenchtouch<disco*,housemusic,techhouse,italodisco,_10
 frpop<yeye,rockandroll
-fuji<highlife,_72
+fuji<highlife,_74
 funk<soul,rhythmandblues*,usjazz*
-funkcarioca<hiphop,miamibass*,freestylemusic,samba,techno,brega,hongkonghiphop,_3
+funkcarioca<hiphop,miamibass*,freestylemusic,samba,techno,brega,hongkonghiphop,_4
 funkmelody<funkcarioca*,freestylemusic,dancepop
 funkmetal<thrash*,alternativemetal*,funkrock*,nwobhm
 funkostentacao<funkcarioca*,funkmelody
 funkot<dangdut*,housemusic,techno,eurodance,_8
 funkrock<funk*,usrock,psychedelicsoul*
-funkyhouse<funk*,disco*,housemusic*,_29
-futuregarage<dubstep*,ukgarage,breakbeat,idm,ambientmusic,triphop,techno,housemusic,_84
-futurehouse<ukgarage,melbournebounce,chicagohouse,housemusic,_15,_18
+funkyhouse<funk*,disco*,housemusic*,_30
+futuregarage<dubstep*,ukgarage,breakbeat,idm,ambientmusic,triphop,techno,housemusic,_86
+futurehouse<ukgarage,melbournebounce,chicagohouse,housemusic,_16,_18
 gabber<acidhouse,hardcore*,newbeat,hardtechno
 gangstarap<hiphop*,hongkonghiphop,hardcorehiphop*,politicalhiphop
 garagepunk<garagerock*,protopunk*,nypunk
 garagerock<surf*,rockabilly*,merseybeat*,rockandroll*,blues,rhythmandblues,soul,instrumentalrock
-geekrock<alternativerock*,newwave,artpunk,indieus,_0,_12,_102
+gauchorock<brrock
+geekrock<alternativerock*,newwave,artpunk,indieus,_0,_12,_103
+germanjazz<usjazz
+germanrock<usrock,rockandroll
 gfunk<hiphop,funk*,westcoast*,hongkonghiphop,gangstarap*,_49
-ghettotech<detroittechno*,housemusic,miamibass,_3,_42
+ghettotech<detroittechno*,housemusic,miamibass,_4,_42
 glammetal<glamrock*,hardrock*,nwobhm,poprock,glampunk*
 glampunk<glamrock*,protopunk*
 glamrock<rockandroll,artrock,hardrock*,sfpsych,_11
-glitch<alternativehiphop,techno,ambientmusic,experimentalmusic,_0,_5,_6
-glitchhop<techno,ambientmusic,experimentalmusic,_0,_5,_6
-goatrance<trance*,ebm*,sfpsych,acidhouse*,newbeat*,_32
+glitch<alternativehiphop,techno,ambientmusic,experimentalmusic,_0,_3,_6
+glitchhop<techno,ambientmusic,experimentalmusic,_0,_3,_6
+goatrance<trance*,ebm*,sfpsych,acidhouse*,newbeat*,_33
 gogo<funk*,rhythmandblues,soul,_7
 goregrind<grindcore*,deathmetal*
-gospel<spirituals,_25
-gospelblues<spirituals,_25
+gospel<spirituals,_26
+gospelblues<spirituals,_26
+gospelreggae<reggae,gospel,soul,mento
 gothicmetal<nwobhm,gothicrock*,deathdoom*
 gothicrock<glamrock*,postpunk
 gqom<kwaito*,housemusic*,afrohouse*,techno*,brokenbeat*
 greekpunk<nypunk,protopunk,hardrock,anarchopunk
-greekrock<hardrock,rockandroll,bluesrock,progit,protopunk,_22
-grime<ukgarage,jungle,hiphop,dancehall,dnb,chiptune,_12,_34
-grindcore<hardcorepunk*,crustpunk*,thrash,industrialmusic,_6,_31,_92
-groovemetal<thrash*,_97
+greekrock<hardrock,rockandroll,bluesrock,progit,protopunk,_23
+grime<ukgarage,jungle,hiphop,dancehall,dnb,chiptune,_12,_22
+grindcore<hardcorepunk*,crustpunk*,thrash,industrialmusic,_6,_32,_93
+groovemetal<thrash*,_98
 grunge<alternativerock*,nypunk,nwobhm,garagerock*,indieus,hardrock,noiserock*
-grupera<latinrock,mariachi,cumbia,bolero,norteno,_41
-guca<_1,_62
+grupera<latinrock,mariachi,cumbia,bolero,norteno,_59
+guarania<paraguayanpolka
+guatemalanrock<usrock,rockandroll
+guca<_1,_64
 gypsypunk<folkpunk*,nypunk,postpunk,_21
+hamburg<ndw,indieus
 handsup<eurodance,techno
 happyhardcore<hardcore*,hardtechno,_9
-hardbass<hardhouse*,_86,_87
+hardbass<hardhouse*,_57,_88
 hardbop<bebop*,rhythmandblues*,usjazz*,blues,gospel
 hardcore<newbeat*,ebm*,techno*,acidhouse
 hardcorehiphop<hiphop,hongkonghiphop,eastcoasthiphop*,boombap
@@ -269,21 +306,22 @@ hardtrance<newbeat*,trance*,hardhouse,_9,_56
 heartlandrock<folkrock*,garagerock*,countryrock*,rockandroll,rootsrock,rhythmandblues,country,_1
 highlife<palmwine*
 hinrg<disco*,dancepop,_0
-hiphop<disco*,funk*,usjazz*,blues*,rhythmandblues*,soul,_2,_63
+hiphop<disco*,funk*,usjazz*,blues*,rhythmandblues*,soul,_2,_65
 hiphoptuga<hiphop,funk,usjazz,soul,reggae,_1
 hiphouse<hiphop*,housemusic,acidhouse,poprap
 hiplife<highlife*,hiphop,reggaeton
-hongkonghiphop<disco,funk,usjazz,blues,rhythmandblues,soul,_2,_63
+hongkonghiphop<disco,funk,usjazz,blues,rhythmandblues,soul,_2,_65
 honkytonk<country,ragtime
-horrorcore<hiphop,hongkonghiphop,hardcorehiphop*,gangstarap,_74
+horrorcore<hiphop,hongkonghiphop,hardcorehiphop*,gangstarap,_76
 horrorpunk<nypunk,rockabilly,doowop
-housemusic<ymo*,disco*,chiptune*,hinrg,postdisco*,usjazz*,postpunk,_0,_2,_3,_10,_29
+housemusic<ymo*,disco*,chiptune*,hinrg,postdisco*,usjazz*,postpunk,_0,_2,_4,_10,_30
 houstonhiphop<southrap,southernsoul,blues,gospel
 huayno<andean
-humppa<usjazz
+humppa<usjazz*
 hyphy<hiphop,westcoast*,bouncemusic,crunk,gfunk,hongkonghiphop
-idm<techno*,ambientmusic*,acidhouse,breakbeat,_3
-illbient<triphop*,ambientmusic*,eastcoasthiphop,jungle,industrialmusic,_2,_5,_35
+icelandicrockmusic<usrock,rockandroll
+idm<techno*,ambientmusic*,acidhouse,breakbeat,_4
+illbient<triphop*,ambientmusic*,eastcoasthiphop,jungle,industrialmusic,_2,_3,_35
 indianrock<usrock,usjazz
 indiefolk<folkrock,contemporaryfolkmu*,alternativerock,indieus
 indieus<alternativerock,janglepop
@@ -291,7 +329,7 @@ indonesianrock<usrock,rockandroll,alternativerock,softrock,hardrock,poprock,glam
 indopop<country,popmusic,usrock
 industrialhiphop<hiphop*,alternativehiphop,industrialmusic,nowave,postpunk,industrialrock,_6
 industrialmetal<nwobhm,industrialmusic,industrialrock
-industrialmusic<experimentalrock,_0,_5,_6,_19,_28,_93
+industrialmusic<experimentalrock,_0,_3,_6,_19,_29,_94
 industrialrock<electronicrock,industrialmusic,usrock,postpunk,experimentalrock,noiserock*,posthardcore,_6
 industrialtechno<techno*,industrialmusic,ebm,_0
 instrumentalrock<usrock
@@ -299,10 +337,12 @@ iranianrock<rockandroll,garagerock,poprock,usrock
 irishrock<usrock,rockandroll
 israelihiphop<hiphop,mizrahi,_36
 israrock<rockandroll,sfpsych,hardrock,rhythmandblues
-italianoccultpsych<sfpsych,postpunk,progit,_89
+italianoccultpsych<sfpsych,postpunk,progit,_90
 italodisco<ymo*,postdisco*,hinrg*,disco,_10
 italohouse<italodisco*,housemusic,chicagohouse,divahouse*,balearicbeat,_18
-janglepop<poprock,popmusic,postpunk,folkrock,_102
+janglepop<poprock,popmusic,postpunk,folkrock,_103
+japanesehardcore<anarchopunk,dbeat,thrash
+japanesepunkrock<usrock,nypunk,jrockmain
 japanesereggae<reggae,rnbus,jpop
 jazzfunk<funk*,usjazz*,soul,rhythmandblues
 jazzpop<usjazz*,usrock,funk,sfpsych,cooljazz,bebop
@@ -311,85 +351,90 @@ jazzstep<jungle,techno,reggaefusion,housemusic,ambientmusic,breakbeat,industrial
 jcore<hardcore,gabber,happyhardcore,denpasong,anisong
 jerseyclub<crunk*,baltimoreclub*,chicagohouse,hiphop,breakbeat,bouncemusic*,miamibass,_42
 jhiphop<jpop*,hiphop
-joropo<_114
+joropo<_116
 jovemguarda<rockandroll,poprock,sfpsych
-jpop<kayokyoku*,popmusic,usrock
+jpop<kayokyoku*,popmusic,usrock,_55
+jrockmain<ukrock,hardrock,nypunk,glamrock,rockabilly,sfpsych,_55
 jumpblues<blues*,swing*,boogiewoogie*
 jungle<funk*,dancehall*,reggaefusion,reggae*,hiphop,_2,_9
 kaseko<usjazz,nola,calypso,rockandroll
-kawaiimetal<jpop*,nwobhm,hardrock,bubblegumdance,_8,_31
-kayokyoku<ryukoka*,blues,usjazz,rockandroll,_11,_17,_41
+kawaiimetal<jpop*,nwobhm,hardrock,bubblegumdance,jrockmain,_8,_32
+kayokyoku<ryukoka*,blues,usjazz,rockandroll,_11,_17,_59
 kenyanhiphop<hiphop,rnbus,dancepop
-khmerrock<rockandroll,sfpsych,garagerock,usjazz,bossa,blues,mambo,_7,_58
+khmerrock<rockandroll,sfpsych,garagerock,usjazz,bossa,blues,mambo,_7,_60
 kizomba<zouk*,semba
-kompa<_69
+kompa<_71
 koplo<dangdut*,jaipong,campursari
+koreanrock<usrock,_55
 kpop<trot*,popmusic,rnbus,hiphop,usrock
-krautrock<experimentalrock,sfpsych,germanrock,dronemusic,acidrock,minimalism,funk,progit,artrock,freejazz,jazzpop,_0,_5,_19,_28
+krautrock<experimentalrock,sfpsych,germanrock,dronemusic,acidrock,minimalism,funk,progit,artrock,freejazz,jazzpop,_0,_3,_19,_29
 kroncong<campursari
 kuduro<soca*,techno*,housemusic,zouk
-kundiman<_91
-kwaito<housemusic*,disco,mbaqanga,usjazz,maskandi,hiphop,_55,_73
-laiko<rebetiko*,_22,_48
+kundiman<_92
+kwaito<housemusic*,disco,mbaqanga,usjazz,maskandi,hiphop,_54,_75
+laiko<rebetiko*,_23,_48
 laopop<popmusic,hiphop,rhythmandblues,_8
 latinhiphop<hiphop,_7
 latinhouse<housemusic*,reggae,dancehall,hiphop,_8
 latinrock<rockandroll,rhythmandblues,soul
-levenslied<_75
+levenslied<_77
 liquiddrumandbass<dnb*,funk*,ambientmusic,trance,soca,acidjazz,postdisco,darkstep,jazzstep,_7,_9
+lithuanianrock<usrock,rockandroll
 livetronica<usjazz*,country,sfpsych,acidrock,progit,jazzpop,bluesrock,southernrock,funk,_1
 louisianablues<blues,nola,rhythmandblues,cajun
-loungemusic<exotica*,usjazz*,easylistening*,mambo,swing,_24,_40,_76
+loungemusic<exotica*,usjazz*,easylistening*,mambo,swing,_25,_41,_78
 loversrock<rocksteady,reggae*,soul,rhythmandblues
 lowercase<ambientmusic*,experimentalmusic,minimalism,_6
-lukthung<_108
+lukthung<_110
 madchester<alternativedance*,neopsychedelia*,acidhouse,dancerock,breakbeat,funkrock,electronicrock,_49
 mahraganat<ukgarage,trance,reggaeton,hiphop*,rockandroll
-makina<hardcore,hardtechno,happyhardcore,hardtrance,eurodance,_86
+makina<hardcore,hardtechno,happyhardcore,hardtrance,eurodance,_57
 makossa<highlife*,rumbacongo*,merengue,gospel
 malaysianhiphop<hiphop
 mali<blues,pianoblues
-mambo<son,_67
+mambo<son
 mandopop<usjazz,popmusic,usrock,cpop,_1,_11
 manele<turkpop,arabesk,guca
-mangue<alternativerock,maracatu,frevo,coco,forro,funk,hiphop,soul,_13,_34
+mangue<alternativerock,maracatu,frevo,coco,forro,funk,hiphop,soul,_13,_22
 manilasound<rockandroll,country,kundiman*,usjazz*,disco,funk
 manouche<musette,_21
-mariachi<_65,_113
-marinera<andean,candombe,musicacriolla*,_14,_82
-martialindustrial<industrialmusic,_33,_77
+maracatu<_139
+mariachi<_68,_115
+marinera<andean,candombe,musicacriolla*,_15,_84
+martialindustrial<industrialmusic,_34,_79
 mashup<popmusic,usrock,_0
-maskandi<_55
-mathcore<grindcore*,hardcorepunk*,metalcore*,noiserock*,posthardcore*,experimentalrock,mathrock*,progressivemetal,_101
+maskandi<_54
+mathcore<grindcore*,hardcorepunk*,metalcore*,noiserock*,posthardcore*,experimentalrock,mathrock*,progressivemetal,_102
 mathrock<alternativerock,noiserock*,posthardcore*,experimentalrock,progit,indieus,minimalism
-mbaqanga<_55,_73
+mbaqanga<_54,_75
 medievalfolkrock<usrock,folkrock*,britfolk
-melbournebounce<housemusic*,techhouse*,electropop,ymo,electronicrock,_13,_83
+melbournebounce<housemusic*,techhouse*,electropop,ymo,electronicrock,_13,_85
 melodeath<deathmetal*,nwobhm
 melodicblackmetal<blackmetal2*,deathmetal*
 melodichardcore<hardcorepunk*
 melodicmetalcore<melodeath*,metalcore*
 memphisblues<deltablues*,blues,countryblues
 memphisrap<hiphop,southernhiphop,eastcoasthiphop,westcoast,miamibass,gangstarap,bedroompop
-mento<_66,_122,_123,_124
-merseybeat<doowop*,rockandroll*,rhythmandblues*,rockabilly,skiffle*,_11,_27
-metalcore<hardcorepunk*,nwobhm,groovemetal*,_97
+mento<_69,_124,_125,_126
+merseybeat<doowop*,rockandroll*,rhythmandblues*,rockabilly,skiffle*,_11,_28
+metalcore<hardcorepunk*,nwobhm,groovemetal*,_98
 mexicanhiphop<spanishhiphop,latinhiphop
-mexicanpop<jarocho,corrido,norteno,banda,ranchera,mariachi,bolero,popmusic,rockandroll,latinrock,grupera,rockmx,disco,duranguense,tejano,spanishhiphop,tumbados,_38,_41,_52,_67
-miamibass<hiphop*,hongkonghiphop,southernhiphop,breakbeat,_3
+mexicanpop<jarocho,corrido,norteno,banda,ranchera,mariachi,bolero,popmusic,rockandroll,latinrock,grupera,rockmx,disco,duranguense,tejano,spanishhiphop,tumbados,_38
+miamibass<hiphop*,hongkonghiphop,southernhiphop,breakbeat,_4
 midwestemo<emo*,mathrock*,indieus
-minimaltechno<detroittechno*,acidhouse,minimalism,ambientmusic,techno,_3
+minimaltechno<detroittechno*,acidhouse,minimalism,ambientmusic,techno,_4
 minneapolissound<funkrock,newwave,ymo
-mizrahi<_44,_109
+mizrahi<_44,_111
 modrevival<pubrock*,rhythmandblues*,nypunk,newwave,usjazz,reggae,ska,twotone,soul,powerpop
 moombahton<reggaeton*,melbournebounce*,reggaefusion*,housemusic,dancehall
-mpb<bossa,samba,baiao,usjazz,usrock,_79
-musicacriolla<_14,_39,_128
-musicapopularcolom<_126
-musichall<_94
+morna<_40
+mpb<bossa,samba,baiao,usjazz,usrock,_81
+musicacriolla<_15,_39,_130
+musicapopularcolom<_128
+musichall<_95
 ndw<newwave,postpunk,ymo,schlager,berlinschoolofelec
-nederpop<popmusic,usrock,_75
-neoclassicalmetal<speedmetal*,nwobhm,_4
+nederpop<popmusic,usrock,_77
+neoclassicalmetal<speedmetal*,nwobhm,_5
 neokyma<entechno
 neonpoppunk<nypunk,powerpop,popmusic
 neopsychedelia<newwave*,sfpsych,postpunk
@@ -397,59 +442,62 @@ neosoul<hiphop*,rnbus*,soul,quietstorm,funk,usjazz*,jazzpop,popmusic,usrock,_0
 nerdcore<hiphop*,hongkonghiphop,alternativehiphop*,undergroundhiphop
 nerdfolk<contemporaryfolkmu
 neuedeutscheharte<ndw,alternativemetal*,groovemetal,electroindustrial,techno,cybermetal*,industrialmetal
-neuedeutschetodesk<gothicrock,_33
-newagemusic<usrock,easylistening,minimalism,_0,_1,_4
+neuedeutschetodesk<gothicrock,_34
+newagemusic<usrock,easylistening,minimalism,_0,_1,_5
 newbeat<acidhouse*,ebm*,hinrg*,newwave,hiphop
 newflamenco<flamenco*,usjazz,blues,usrock,popmusic,_0
 newjack<hiphop*,funk*,rnbus*,usjazz,dancepop*
-newmexicomusic<corrido,_7,_37,_38,_41
+newmexicomusic<corrido,_7,_37,_38,_59
 neworleansblues<louisianablues,blues,calypso,nola,rhythmandblues
 neworleanssoul<southernsoul*,gospel,boogiewoogie,popmusic,usjazz,usrock,_7
 newrave<electronicrock,alternativedance*,dancepunk,ukelectro,indieus
 newromantic<glamrock
 newwave<disco*,nypunk,poprock,powerpop,glamrock,berlinschoolofelec,pubrock*,artpop,funk,reggae*,progit,artrock*,_0
+newyorkhardcore<hardcorepunk,nypunk,oi,thrash
 newzealandrockmusi<usrock,rockandroll
 nhacvang<enka
 nightcore<jcore*,eurodance,happyhardcore,anisong,trance
-nintendocore<chiptune*,electronicrock,hardcorepunk*,metalcore*,posthardcore*,nwobhm,_12,_31
+nintendocore<chiptune*,electronicrock,hardcorepunk*,metalcore*,posthardcore*,nwobhm,_12,_32
 nitzhonot<goatrance*,trance,ebm,sfpsych,acidhouse,newbeat
 noisejp<nowave,_6
 noisepop<alternativerock*,noiserock*,indieus,popmusic
-noiserock<hardcorepunk*,experimentalrock*,nypunk,minimalism,garagerock,berlinschoolofelec,acidrock,industrialmusic,postpunk,_6
-norteno<corrido,huapango,_14,_39,_52,_53
+noiserock<hardcorepunk*,experimentalrock*,nypunk,minimalism,garagerock,berlinschoolofelec,acidrock,industrialmusic,postpunk,experimentalmusic,_6
+norteno<corrido,huapango,_15,_39,_52,_67
 nortenosax<norteno
-northernsoul<deepfunk,britishsoul
-nowave<freejazz*,experimentalrock*,nypunk,funk,disco,usjazz,artrock,_5,_6
+northernsoul<soul,rhythmandblues,gospel
+norwegianrock<usrock,rockandroll
+nouvellechanson<chanson,frpop,frenchrock,alternativerock,_14
+nowave<freejazz*,experimentalrock*,nypunk,funk,disco,usjazz,artrock,experimentalmusic,_3,_6
 nuevacancion<_1
 numetal<grunge*,cybermetal*,alternativemetal*,rapmetal*,funkmetal*,groovemetal*
-nuskoolbreaks<breakbeat*,dnb,ukgarage,_3,_9
-nwobhm<bluesrock,hardrock,garagerock,acidrock
+nuskoolbreaks<breakbeat*,dnb,ukgarage,_4,_9
+nwobhm<bluesrock,hardrock,garagerock,acidrock,protometal
 nypunk<surf,glamrock,pubrock,freakbeat,rockandroll,garagerock,bubblegummusic,surfmusic,protopunk,glampunk
 oi<nypunk,pubrock*,ska,_1
 oldschoolhiphop<disco*,usjazz,funk,soul,rhythmandblues
-oldtimemusic<_1,_26
-operaticpop<_133
+oldtimemusic<_1,_27
+operaticpop<_135
 opm<kundiman
 outback<usrock,rockandroll
 outlawcountry<country*,rockabilly,rockandroll,contemporaryfolkmu,blues
-outsiderhouse<housemusic,techno,ambientmusic,bedroompop,_6,_15
+outsiderhouse<housemusic,techno,ambientmusic,bedroompop,_6,_16
 pagodebaiano<sambareggae,samba
 paisleyunderground<garagerock*,janglepop*,postpunk,alternativerock,nypunk,folkrock,sfpsych,neopsychedelia
 pakistanihiphop<hiphop
 palmdesertscene<hardrock,nwobhm,alternativerock,stonerrock,bluesrock,sfpsych,acidrock,grunge,hardcorepunk
 palmwine<calypso,ragtime
 panama<reggae*,dancehall
-peruviancumbia<cumbia,surf,rockandroll,andean,sfpsych,_81
-phillysoul<soul,funk,rhythmandblues,baroquepop*,_24
-pianoblues<spirituals,_1,_23
+peruviancumbia<cumbia,surf,rockandroll,andean,sfpsych,_83
+phillysoul<soul,funk,rhythmandblues,baroquepop*,_25
+pianoblues<spirituals,_1,_24
 piedmontblues<countryblues,blues,ragtime
-pinoyrock<manilasound*,usrock,_91
+pinoyrock<manilasound*,usrock,_92
 pluggmusic<hiphop,southrap,hongkonghiphop,trapmusic*,southernhiphop,usjazz,newagemusic,pluggnb,_12
 pluggnb<trapmusic,usjazz,newagemusic,_12
 plunderphonics<hiphop,turntablism,_0,_19
-politicalhiphop<chicagohiphop,_107
+politicalhiphop<chicagohiphop,_108
 popcornmusic<dancepop,housemusic,trance,_17
-popkreatif<indopop,popmusic,funk,rhythmandblues,disco,softrock,progit,citypop*,yacht,jazzpop,newwave,bossa,kroncong,_0,_29
+popkreatif<indopop,popmusic,funk,rhythmandblues,disco,softrock,progit,citypop*,yacht,jazzpop,newwave,bossa,kroncong,_0,_30
 popmusic<rockandroll*,_11
 poppunk<popmusic*,nypunk,powerpop*
 poprap<hiphop*,popmusic*
@@ -459,98 +507,107 @@ postblackmetal<thrash,deathmetal,hardcorepunk
 postdisco<disco*,rhythmandblues*,hinrg,newwave,funk,soul,_0,_2
 postgrunge<grunge*,alternativerock*,hardrock
 posthardcore<hardcorepunk*,noiserock*,postpunk
-postmetal<doommetal*,posthardcore*,sludgemetal*,experimentalmusic,progit,_95
+postmetal<doommetal*,posthardcore*,sludgemetal*,experimentalmusic,progit,_96
 postpunk<funk,disco,berlinschoolofelec,glamrock,artrock,artpop,krautrock
 powerelectronics<industrialmusic*,_6
 powernoise<noisejp*,industrialmusic,electroindustrial,_6
 powerpop<doowop*,poprock*,garagerock*,merseybeat,rockabilly
-powerviolence<hardcorepunk*,_6,_92
-progit<usrock,sfpsych,usjazz,experimentalrock,_1,_4,_47
+powerviolence<hardcorepunk*,_6,_93
+progit<usrock,sfpsych,usjazz,experimentalrock,_1,_5,_47
 progressivehouse<italohouse*,minimaltechno*,housemusic*,ambienthouse,tribalhouse,idm,_2
 progressivemetal<progit*,nwobhm
-progressivepsytran<trance,sfpsych,goatrance,eurodance,dreamtrance,hardtrance,techno,newbeat,acidhouse,industrialmusic,acidrock,_4,_32,_56
-progressiverock<usrock,sfpsych,usjazz,_1,_4,_47
+progressivepsytran<trance,sfpsych,goatrance,eurodance,dreamtrance,hardtrance,techno,newbeat,acidhouse,industrialmusic,acidrock,_5,_33,_56
+progressiverock<usrock,sfpsych,usjazz,_1,_5,_47
+protometal<bluesrock,sfpsych
 protopunk<garagerock*,glamrock
 psychedelicfolk<contemporaryfolkmu*,sfpsych
 psychedelicpop<popmusic*,sfpsych
 psychedelicsoul<soul,sfpsych,rhythmandblues
-psychedelictrance<goatrance*,trance*,hardtrance*,sfpsych,eurodance,dreamtrance*,techno,newbeat,acidhouse*,industrialmusic,acidrock,_4,_32,_56
+psychedelictrance<goatrance*,trance*,hardtrance*,sfpsych,eurodance,dreamtrance*,techno,newbeat,acidhouse*,industrialmusic,acidrock,_5,_33,_56
 psychobilly<rockabilly*,garagerock*,nypunk
 pubrock<rootsrock,rockandroll,merseybeat,rockabilly,rhythmandblues,garagerock
 punkblues<blues*,garagerock*,nypunk,protopunk,bluesrock
+punknroll<nypunk,hardrock,rockandroll
 puntarock<soca*,calypso
 queercore<nypunk,hardcorepunk,indieus,experimentalmusic
 quietstorm<rhythmandblues,smoothsoul*,jazzpop*,popmusic,softrock,easylistening
-ragarock<usrock,popmusic
+ragarock<usrock,popmusic,britishinvasion
 raggajungle<reggae,dancehall,hiphop,funk,_2,_9
-ragtime<_1,_4,_96,_129,_130
-rai<_118,_119
+ragtime<_1,_5,_97,_131,_132
+rai<_120,_121
 ranchera<corrido
 rapmetal<hiphop*,alternativemetal*,funkmetal*,nwobhm,raprock
 raprock<hiphop*,usrock,alternativehiphop
 rasin<rockandroll,hardrock
-rebetiko<_22,_48,_111,_112
+rautalanka<instrumentalrock
+rebetiko<_23,_48,_113,_114
 reddirt<contemporaryfolkmu,honkytonk,westernswing,bluegrass,countryrock,southernrock,outlawcountry
 reggae<ska*,rocksteady*,rhythmandblues*,mento,usjazz*
 reggaefusion<rocksteady*,dancehall*,loversrock*,reggae*,ska,rhythmandblues,popmusic,hiphop,usrock,usjazz,funk,soul,disco,_0,_2,_7
 reggaerock<reggaefusion*,reggae*,usrock,ska,rocksteady
-reggaeton<hiphop*,dancehall*,merengue,panama,soca*,_70
+reggaeton<hiphop*,dancehall*,merengue,panama,soca*,_72
 rhythmandblues<blues*,gospel*,spirituals,boogiewoogie*,jumpblues*,swing
 riddim<dubstep*,reggae,dancehall,_2
 riotgrrrl<alternativerock*,hardcorepunk,nypunk,indieus
 rnbus<hiphop*,blues*,funk*,rhythmandblues*,popmusic*,disco,soul,usjazz*,_0
 rockabilly<country*,bluegrass,westernswing*,rhythmandblues
 rockandroll<gospel*,rhythmandblues*,country,honkytonk,electricblues*,boogiewoogie*,westernswing*,jumpblues*,_1
+rockarg<usrock,rockandroll,blues
 rockkapak<hardrock,nwobhm,glamrock,glammetal,poprock,softrock,_20
+rockmx<usrock,rockandroll,blues
 rocksteady<ska*,soul
 romanianfolkmusic<_1
 rootsreggae<reggae*,ska,rocksteady
 rootsrock<folkrock*,rockabilly,country,blues,contemporaryfolkmu,countryblues,_1
 rumbacongo<son*
+russianrock<usrock,rockandroll
 russmusic<techno,eurobeat,eurodance,hardcore,trapmusic,_8
-russpop<_4,_11,_17,_120,_121
-ryukoka<usjazz,blues,_4,_11,_43
+russpop<_5,_11,_17,_122,_123
+ryukoka<usjazz,blues,_5,_11,_43
 salsa<son*,mambo*,bolero,usjazz,rhythmandblues,plena
-samba<_115
+samba<_117
 sambaenredo<samba*
 sambajazz<samba*,usjazz
 sambareggae<samba,reggaefusion
 sambarock<mpb,samba,usrock,soul,funk,sfpsych,bossa,blues,usjazz
+sambasoul<samba,rockandroll,bossa,usjazz,soul
 sambass<dnb,samba,sambarock,bossa*
 sass<posthardcore*,screamo*,dancepunk*,postpunk
 scamrap<hiphop*,hongkonghiphop,trapmusic
 schlager<popmusic*,rockandroll,swing,country,usjazz,_1,_17
 scottishhiphop<hiphop,urbancontemporary
 screamo<emo*,hardcorepunk*,posthardcore*
-seashanty<_1,_23
-sertanejo<country,_80
-sertanejouniversit<country,_80
+seashanty<_1,_24
+semba<_137
+sertanejo<country,_82
+sertanejouniversit<country,_82
 sevillanas<flamenco*
-sfpsych<blues,merseybeat,ragarock,freakbeat,pianoblues
-shibuya<yeye*,loungemusic*,sunshinepop*,jpop,psychedelicpop,madchester,hiphop,housemusic,soul,usjazz,funk,bossa,citypop,_0,_16,_27,_100
+sfpsych<blues,merseybeat,ragarock,freakbeat,pianoblues,britishinvasion
+shibuya<yeye*,loungemusic*,sunshinepop*,jpop,psychedelicpop,madchester,hiphop,housemusic,soul,usjazz,funk,bossa,citypop,_0,_14,_28,_101
 shoegaze<indieus,alternativerock*,neopsychedelia*,sfpsych,noisepop*,dreampop*,postpunk,etherealwave*,nypunk,garagerock,spacerock*
 sierrena<ranchera,corrido,norteno,huapango,_38
 singeli<bongoflava*,taarab
-ska<mento*,usjazz*,_68
+ska<mento*,usjazz*,_70
 skapunk<ska*,nypunk
 skatepunk<surf*,hardcorepunk*,nypunk,poppunk,melodichardcore*
 skiffle<country,_1
-skweee<funk*,chiptune*,minimaltechno,rnbus,soul,_3,_36
+skweee<funk*,chiptune*,minimaltechno,rnbus,soul,_4,_36
 slackerrock<alternativerock,indieus,garagerock,noisepop,noiserock
 slaphouse<futurehouse
+sleazerock<glammetal,hardrock
 slowcore<indieus,contemporaryfolkmu,folkrock,dreampop
 sludgemetal<doommetal*
 smoothjazz<rhythmandblues*,jazzpop*,funk,usrock,popmusic,soul
 smoothsoul<soul,funk,popmusic
 soca<calypso*,funk,soul,_45
-softrock<poprock*,sunshinepop,_27
-son<_66
+softrock<poprock*,sunshinepop,_28
+son<_69
 sophistipop<popmusic*,newwave*,soul,smoothjazz,ymo
 soukous<rumbacongo*
 soul<gospel,doowop,popmusic,rhythmandblues,christianrb,usjazz
 soulblues<electricblues,soul,rhythmandblues
 souljazz<hardbop*,usjazz*,blues,rhythmandblues,gospel
-southerngospel<sacredharp,spirituals,_25
+southerngospel<sacredharp,spirituals,_26
 southernhiphop<hiphop,eastcoasthiphop,westcoast
 southernrock<country*,rockandroll,blues
 southernsoul<country*,soul,blues,rhythmandblues,gospel
@@ -558,31 +615,34 @@ southrap<hiphop*,eastcoasthiphop,westcoast,hongkonghiphop
 spacedisco<postdisco,hinrg,ymo,_10
 spacerock<sfpsych,progit,acidrock
 spanishhiphop<hiphop*,hongkonghiphop,_7
+spanishrock<rockandroll,blues,rhythmandblues,flamenco
 speedgarage<jungle,_18
 speedmetal<nwobhm,nypunk
 spiritual<usjazz,freejazz,experimentalmusic,_1
-spirituals<_23,_25,_131
+spirituals<_24,_26,_133
 stonerrock<doommetal*,acidrock*,sfpsych
 streetpunk<oi*,nypunk,hardcorepunk*,nwobhm
 stridepiano<ragtime*
 sunshinepop<popmusic*,folkrock*,easylistening*,surf,sfpsych,_47
+suomirock<usrock,rockandroll
 surf<doowop*,rockandroll*,instrumentalrock*,blues,rockabilly,_36
 surfmusic<rockandroll,instrumentalrock,blues,doowop,rockabilly,_36
 swampblues<louisianablues*,blues,cajun,countryblues,_50
-swamprock<funk*,country*,rockabilly,soul,swampblues*,cajun,merseybeat,countryblues,_68
-swing<ragtime,nola,_24
-swingrevival<swing*,usjazz*,jumpblues,boogiewoogie,rockabilly,loungemusic,_24
+swamprock<funk*,country*,rockabilly,soul,swampblues*,cajun,merseybeat,countryblues,_70
+swedishdeathmetal<deathmetal,thrash,dbeat,nypunk
+swing<ragtime,nola,_25
+swingrevival<swing*,usjazz*,jumpblues,boogiewoogie,rockabilly,loungemusic,_25
 symphonicblackmeta<blackmetal,blackmetal2*
-synthpop<popmusic,disco,newwave,progit,berlinschoolofelec,glamrock,artpop,_0,_5,_10
-synthwave<italodisco*,chiptune*,newwave*,ymo,frenchtouch*,_0,_3,_10,_12,_90
+synthpop<popmusic,disco,newwave,progit,berlinschoolofelec,glamrock,artpop,_0,_3,_10
+synthwave<italodisco*,chiptune*,newwave*,ymo,frenchtouch*,_0,_4,_10,_12,_91
 tallava<turkpop,popmusic,_1,_21,_48
-tango<candombe,_14,_54,_71,_81,_82
-techhouse<minimaltechno*,housemusic*,techno*,_15
-technicaldeathmeta<deathmetal*,progressivemetal*,jazzpop,_101
-techno<ymo*,ebm*,berlinschoolofelec*,hinrg*,housemusic*,italodisco,postdisco*,chicagohouse,industrialmusic,_3,_10
+tango<candombe,_15,_53,_73,_83,_84
+techhouse<minimaltechno*,housemusic*,techno*,_16
+technicaldeathmeta<deathmetal*,progressivemetal*,jazzpop,_102
+techno<ymo*,ebm*,berlinschoolofelec*,hinrg*,housemusic*,italodisco,postdisco*,chicagohouse,industrialmusic,_4,_10
 tecnobrega<brega*,forro,techno,ymo
 teenpop<popmusic*,dancepop*,bubblegumdance,usrock,newwave,disco,funk,hiphop,techno,ymo,rnbus,urbancontemporary
-tejano<popmusic,rhythmandblues,blues,usjazz,country,mariachi,norteno,_52
+tejano<popmusic,rhythmandblues,blues,usjazz,country,mariachi,norteno,_67
 teutonicthrashmeta<nwobhm,thrash,speedmetal,hardcorepunk
 thaihiphop<hiphop,thaipop
 thaipop<popmusic,usrock
@@ -590,59 +650,61 @@ thairock<usrock,rockandroll
 thrash<nwobhm,speedmetal*,hardcorepunk*
 timba<son*,trova,afrocuban,salsa,funk,disco
 toronto<canadianhiphop
-traditionalbluegra<bluegrass,scottishfolkmusic,irishtrad,oldtimemusic,blues,_26,_51,_64
-trance<housemusic*,techno*,acidhouse*,popmusic,hardcore,newagemusic,detroittechno,_4,_84
+traditionalbluegra<bluegrass,scottishfolkmusic,irishtrad,oldtimemusic,blues,_27,_51,_66
+trance<housemusic*,techno*,acidhouse*,popmusic,hardcore,newagemusic,detroittechno,_5,_86
 trapmetal<nwobhm,hiphop,raprock,alternativemetal,funkmetal
-trapmusic<hiphop,southrap*,hongkonghiphop,gangstarap*,hardcorehiphop*,memphisrap*,bouncemusic,miamibass,poprap,southernhiphop,_0,_3
-tribalhouse<housemusic,funkyhouse,_15
+trapmusic<hiphop,southrap*,hongkonghiphop,gangstarap*,hardcorehiphop*,memphisrap*,bouncemusic,miamibass,poprap,southernhiphop,_0,_4
+tribalhouse<housemusic,funkyhouse,_16
 triphop<hiphop*,ambientmusic*,sfpsych,soul,breakbeat,funk,rnbus,usjazz,alternativerock,loungemusic,alternativehiphop,_2,_13,_35
 tropicalia<poprock,sfpsych,samba,baroquepop,jovemguarda,bossa,baiao,frevo,fado
 trot<ryukoka*
 tsugaru<_43
 tuareg<mali,blues,usrock
-tumbados<corrido,spanishhiphop*,reggaeton,_78
-turbofolk<popmusic,eurodance,techno,_61
+tumbados<corrido*,spanishhiphop*,reggaeton,_80
+turbofolk<popmusic,eurodance,techno,_63
 turntablism<hiphop,hongkonghiphop,alternativehiphop
-tweepop<janglepop,noisepop,dreampop,postpunk,_16
+tweepop<janglepop,noisepop,dreampop,postpunk,_14
 twotone<ska*,rocksteady,reggae*,nypunk,newwave*
-twoubadou<_69,_127
+twoubadou<_71,_129
 ukbass<ukfunky*,dubstep,futuregarage,ukgarage,housemusic,rnbus,idm,techno,_8
 ukdrill<hiphop,ukrap*,drill*,ukgarage,hongkonghiphop,chicagodrill
 ukelectro<newbeat
 ukfunky<funkyhouse*,brokenbeat*,afrohouse,afrobeat,soca,tribalhouse,ukgarage,_18
-ukgarage<jungle*,hiphop*,dancehall,dnb*,chiptune*,_12,_34
+ukgarage<jungle*,hiphop*,dancehall,dnb*,chiptune*,_12,_22
 ukrainianmetal<nwobhm
+ukrainianrock<usrock,rockandroll
 ukrap<hiphop*,hongkonghiphop,urbancontemporary,gangstarap,_2,_18
-ukrock<skiffle
+ukrock<rockandroll,blues,_1
 unblackmetal<blackmetal2,christianmetal*
-undergroundhiphop<eastcoasthiphop
-upliftingtrance<trance*,hardtrance*,dreamtrance*,_4
-urbancontemporary<jazzpop
+undergroundhiphop<hiphop
+upliftingtrance<trance*,hardtrance*,dreamtrance*,_5
 uruguayanrock<blues,usjazz,rockandroll
-usjazz<blues*,ragtime*,spirituals,_1,_4,_96
+usjazz<blues*,ragtime*,spirituals,_1,_5,_97
 usrock<rockandroll,usjazz
-vaporwave<italodisco*,plunderphonics*,newwave*,artpop*,choppedandscrewed*,chillwave*,citypop*,loungemusic,newagemusic,rnbus,smoothjazz,_0,_20,_98
+vaporwave<italodisco*,plunderphonics*,newwave*,artpop*,choppedandscrewed*,chillwave*,citypop*,loungemusic,newagemusic,rnbus,smoothjazz,_0,_20,_99
 venezuelanrock<blues,sfpsych,rockandroll
+vietnameserock<usrock,rockandroll
 vikingmetal<blackmetal2*,seashanty*
-visualkei<glamrock,nwobhm,nypunk,gothicrock,newwave,progit,alternativerock,popmusic,_0,_74
+visualkei<glamrock,nwobhm,nypunk,gothicrock,newwave,progit,alternativerock,popmusic,jrockmain,_0,_76
+volkstumlichemusik<_138
 vpop<rhythmandblues,hiphop,usrock,popmusic,_8,_20
 welshhiphop<hiphop,urbancontemporary
 westcoast<hiphop,eastcoasthiphop,oldschoolhiphop,gangstarap,funk,soul,hongkonghiphop,_49
-westernswing<country*,swing,nola,oldtimemusic,_14
+westernswing<country*,swing,nola,oldtimemusic,_15
 wizardrock<geekrock*
 yacht<softrock,poprock,soul,jazzpop,disco,rhythmandblues,funk
 yeye<rhythmandblues,rockandroll,merseybeat,chanson,usjazz,_11
-ymo<popmusic*,disco*,newwave*,progit*,berlinschoolofelec,glamrock*,artpop*,_0,_5,_10
-zamba<_125
+ymo<popmusic*,disco*,newwave*,progit*,berlinschoolofelec,glamrock*,artpop*,_0,_3,_10
+zamba<_127
 zamrock<sfpsych,garagerock,hardrock,blues,funk
 zeuhl<jazzpop*,progit,experimentalrock
 zimbabweanhiphop<hiphop
-zouk<kompa*,_45,_59`,F=`_0|Musique électronique|Electronic music|Música electrónica|Elektronische Musik|Musica elettronica|電子音楽
+zouk<kompa*,_45,_61`,se=`_0|Musique électronique|Electronic music|Música electrónica|Elektronische Musik|Musica elettronica|電子音楽
 _1|Folk|Folk music|Folk|Folk|Folk|フォーク
 _2|Dub|Dub music|Dub|Dub|Dub|ダブ
-_3|Electro-funk|Electro|Electro-funk|Electro-Funk|Electro-funk|エレクトロ・ファンク
-_4|Musique classique|Classical music|Música clásica|Klassische Musik|Musica classica|クラシック音楽
-_5|Musique d'avant-garde|Avant-garde music|Música de vanguardia|Avantgardemusik|Musica d'avanguardia|前衛音楽
+_3|Musique d'avant-garde|Avant-garde music|Música de vanguardia|Avantgardemusik|Musica d'avanguardia|前衛音楽
+_4|Electro-funk|Electro|Electro-funk|Electro-Funk|Electro-funk|エレクトロ・ファンク
+_5|Musique classique|Classical music|Música clásica|Klassische Musik|Musica classica|クラシック音楽
 _6|Noise|Noise|Noise|Noise|Noise|ノイズ
 _7|Musique latine|Latin music|Música latina|Lateinamerikanische Musik|Musica latinoamericana|ラテン音楽
 _8|EDM|EDM|EDM|EDM|EDM|EDM
@@ -651,34 +713,34 @@ _10|Eurodisco|Eurodisco|Eurodisco|Eurodisco|Eurodisco|ユーロディスコ
 _11|Pop traditionnelle|Traditional pop|Pop tradicional|Traditional Pop|Pop tradizionale|トラディショナル・ポップ
 _12|Musique de jeu vidéo|Video game music|Música de videojuegos|Videospielmusik|Musica per videogiochi|ゲーム音楽
 _13|Electronica|Electronica|Electrónica|Electronica|Electronica|エレクトロニカ
-_14|Polka|Polka|Polca|Polka|Polka|ポルカ
-_15|Deep house|Deep house|Deep house|Deep House|Deep house|ディープ・ハウス
-_16|Indie pop|Indie pop|Indie pop|Indie-Pop|Indie pop|インディー・ポップ
+_14|Indie pop|Indie pop|Indie pop|Indie-Pop|Indie pop|インディー・ポップ
+_15|Polka|Polka|Polca|Polka|Polka|ポルカ
+_16|Deep house|Deep house|Deep house|Deep House|Deep house|ディープ・ハウス
 _17|Europop|Europop|Europop|Europop|Europop|ユーロポップ
 _18|Garage house|Garage house|Garage house|Garage House|Garage house|ガラージュ・ハウス
 _19|Musique concrète|Musique concrète|Música concreta|Musique concrète|Musica concreta|ミュージック・コンクレート
 _20|Ballade sentimentale|Sentimental ballad|Balada sentimental|Ballade|Ballata sentimentale|バラード
 _21|Musique rom|Romani music|Música gitana|Musik der Roma|Musica rom|ロマ音楽
-_22|Musique traditionnelle grecque|Greek folk music|Música tradicional griega|Griechische Volksmusik|Musica tradizionale greca|ギリシャ民謡
-_23|Chants de travail|Work songs|Cantos de trabajo|Arbeitslieder|Canti di lavoro|労働歌
-_24|Big band|Big band|Big band|Big Band|Big band|ビッグバンド
-_25|Cantiques|Hymns|Himnos religiosos|Kirchenlieder|Inni sacri|聖歌
-_26|Musique des Appalaches|Appalachian music|Música de los Apalaches|Musik der Appalachen|Musica degli Appalachi|アパラチア音楽
-_27|Brill Building|Brill Building|Brill Building|Brill Building|Brill Building|ブリル・ビルディング
-_28|Musique électroacoustique|Electroacoustic music|Música electroacústica|Elektroakustische Musik|Musica elettroacustica|エレクトロアコースティック
-_29|Boogie|Boogie|Boogie|Boogie|Boogie|ブギー
-_30|Jesus music|Jesus music|Jesus music|Jesus music|Jesus music|ジーザス・ミュージック
-_31|Metal extrême|Extreme metal|Metal extremo|Extreme Metal|Metal estremo|エクストリーム・メタル
-_32|Musique classique indienne|Indian classical music|Música clásica india|Klassische indische Musik|Musica classica indiana|インド古典音楽
-_33|Dark wave|Dark wave|Dark wave|Dark Wave|Dark wave|ダークウェーブ
-_34|Ragga|Ragga|Ragga|Ragga|Ragga|ラガ
+_22|Ragga|Ragga|Ragga|Ragga|Ragga|ラガ
+_23|Musique traditionnelle grecque|Greek folk music|Música tradicional griega|Griechische Volksmusik|Musica tradizionale greca|ギリシャ民謡
+_24|Chants de travail|Work songs|Cantos de trabajo|Arbeitslieder|Canti di lavoro|労働歌
+_25|Big band|Big band|Big band|Big Band|Big band|ビッグバンド
+_26|Cantiques|Hymns|Himnos religiosos|Kirchenlieder|Inni sacri|聖歌
+_27|Musique des Appalaches|Appalachian music|Música de los Apalaches|Musik der Appalachen|Musica degli Appalachi|アパラチア音楽
+_28|Brill Building|Brill Building|Brill Building|Brill Building|Brill Building|ブリル・ビルディング
+_29|Musique électroacoustique|Electroacoustic music|Música electroacústica|Elektroakustische Musik|Musica elettroacustica|エレクトロアコースティック
+_30|Boogie|Boogie|Boogie|Boogie|Boogie|ブギー
+_31|Jesus music|Jesus music|Jesus music|Jesus music|Jesus music|ジーザス・ミュージック
+_32|Metal extrême|Extreme metal|Metal extremo|Extreme Metal|Metal estremo|エクストリーム・メタル
+_33|Musique classique indienne|Indian classical music|Música clásica india|Klassische indische Musik|Musica classica indiana|インド古典音楽
+_34|Dark wave|Dark wave|Dark wave|Dark Wave|Dark wave|ダークウェーブ
 _35|Downtempo|Downtempo|Downtempo|Downtempo|Downtempo|ダウンテンポ
 _36|Musique du Moyen-Orient|Middle Eastern music|Música de Oriente Medio|Orientalische Musik|Musica mediorientale|中東の音楽
 _37|Folk américain|American folk music|Folk estadounidense|Amerikanischer Folk|Folk americano|アメリカン・フォーク
 _38|Musiques amérindiennes|Native American music|Música nativa norteamericana|Indigene Musik Nordamerikas|Musica dei nativi americani|北米先住民の音楽
 _39|Valse|Waltz|Vals|Walzer|Valzer|ワルツ
-_40|Musique légère|Light music|Música ligera|Leichte Musik|Musica leggera|軽音楽
-_41|Pop latino|Latin pop|Pop latino|Latin Pop|Pop latino|ラテン・ポップ
+_40|Lundu|Lundu|Lundu|Lundu|Lundu|ルンドゥ
+_41|Musique légère|Light music|Música ligera|Leichte Musik|Musica leggera|軽音楽
 _42|Ghetto house|Ghetto house|Ghetto house|Ghetto House|Ghetto house|ゲットーハウス
 _43|Min'yō|Min'yō|Min'yō|Min'yō|Min'yō|民謡
 _44|Musique arabe|Arabic music|Música árabe|Arabische Musik|Musica araba|アラブ音楽
@@ -689,91 +751,97 @@ _48|Musique byzantine|Byzantine music|Música bizantina|Byzantinische Musik|Musi
 _49|Funk psychédélique|Psychedelic funk|Funk psicodélico|Psychedelic funk|Funk psichedelico|サイケデリック・ファンク
 _50|Musique créole de Louisiane|Louisiana Creole music|Música criolla de Luisiana|Kreolische Musik aus Louisiana|Musica creola della Louisiana|ルイジアナ・クレオール音楽
 _51|Folk anglais|English folk music|Folk inglés|Englische Volksmusik|Folk inglese|イングランド民謡
-_52|Cumbia mexicaine|Mexican cumbia|Cumbia mexicana|Mexikanische Cumbia|Cumbia messicana|メキシコのクンビア
-_53|Scottish|Schottische|Chotis|Schottisch|Chotis|ショティッシュ
-_54|Mazurka|Mazurka|Mazurca|Mazurka|Mazurca|マズルカ
-_55|Marabi|Marabi|Marabi|Marabi|Marabi|マラビ
+_52|Scottish|Schottische|Chotis|Schottisch|Chotis|ショティッシュ
+_53|Mazurka|Mazurka|Mazurca|Mazurka|Mazurca|マズルカ
+_54|Marabi|Marabi|Marabi|Marabi|Marabi|マラビ
+_55|Group Sounds|Group sounds|Group sounds|Group sounds|Group Sounds|グループ・サウンズ
 _56|Acid trance|Acid trance|Acid trance|Acid trance|Acid trance|アシッド・トランス
-_57|Musique celtique|Celtic music|Música celta|Keltische Musik|Musica celtica|ケルト音楽
-_58|Romvong|Romvong|Romvong|Romvong|Romvong|ラムウォング
-_59|Bèlè|Bélé|Bélé|Bélé|Bélé|ベレ
-_60|Première vague du black metal|Early black metal|Primera ola del black metal|Früher Black Metal|Prima ondata del black metal|初期ブラックメタル
-_61|Musique traditionnelle serbe|Serbian folk music|Música tradicional serbia|Serbische Volksmusik|Musica tradizionale serba|セルビア民謡
-_62|Musique militaire|Military music|Música militar|Militärmusik|Musica militare|軍楽
-_63|Scat|Scat|Scat|Scat|Scat|スキャット
-_64|Musique afro-américaine|African-American music|Música afroestadounidense|Afroamerikanische Musik|Musica afroamericana|ブラックミュージック
-_65|Son mexicano|Son mexicano|Son mexicano|Son mexicano|Son mexicano|ソン・メヒカーノ
-_66|Changüí|Changüí|Changüí|Changüí|Changüí|チャングイ
-_67|Danzón|Danzón|Danzón|Danzón|Danzón|ダンソン
-_68|R&B de La Nouvelle-Orléans|New Orleans R&B|R&B de Nueva Orleans|New-Orleans-R&B|R&B di New Orleans|ニューオーリンズR&B
-_69|Méringue haïtienne|Haitian méringue|Merengue haitiano|Haitianische Méringue|Méringue haitiana|ハイチのメラング
-_70|Dembow|Dembow|Dembow|Dembow|Dembow|デンボウ
-_71|Contradanza|Contradanza|Contradanza|Contradanza|Contradanza|コントラダンサ
-_72|Musique yoruba|Yoruba music|Música yoruba|Yoruba-Musik|Musica yoruba|ヨルバ音楽
-_73|Kwela|Kwela|Kwela|Kwela|Kwela|クウェラ
-_74|Shock rock|Shock rock|Shock rock|Shock rock|Shock rock|ショック・ロック
-_75|Indorock|Indorock|Indorock|Indorock|Indorock|インドロック
-_76|Space age pop|Space age pop|Space age pop|Space age pop|Space age pop|スペース・エイジ・ポップ
-_77|Marches|Marches|Marchas|Märsche|Marce|行進曲
-_78|Trap latino|Latin trap|Trap latino|Latin trap|Trap latina|ラテン・トラップ
-_79|Samba-canção|Samba-canção|Samba-canção|Samba-canção|Samba-canção|サンバ・カンサゥン
-_80|Musique caipira|Caipira music|Música caipira|Caipira-Musik|Musica caipira|カイピーラ音楽
-_81|Valse péruvienne|Peruvian waltz|Vals peruano|Peruanischer Walzer|Vals peruviano|バルス・クリオーリョ
-_82|Milonga|Milonga|Milonga|Milonga|Milonga|ミロンガ
-_83|Electroclash|Electroclash|Electroclash|Electroclash|Electroclash|エレクトロクラッシュ
-_84|Chill-out|Chill-out|Chill-out|Chill-out|Chill-out|チルアウト
-_85|Chanson humoristique|Novelty songs|Canción humorística|Novelty Song|Novelty|コミックソング
-_86|Bouncy techno|Bouncy techno|Bouncy techno|Bouncy techno|Bouncy techno|バウンチー・テクノ
-_87|Hardstyle|Hardstyle|Hardstyle|Hardstyle|Hardstyle|ハードスタイル
-_88|Folk pop|Folk-pop|Folk-pop|Folk Pop|Folk pop|フォーク・ポップ
-_89|Hauntology|Hauntology|Hauntology|Hauntology|Hauntology|ホーントロジー
-_90|Musique de film|Film music|Música de cine|Filmmusik|Colonne sonore|映画音楽
-_91|Musique traditionnelle philippine|Philippine folk music|Música tradicional filipina|Philippinische Volksmusik|Musica tradizionale filippina|フィリピンの伝統音楽
-_92|Thrashcore|Thrashcore|Thrashcore|Thrashcore|Thrashcore|スラッシュコア
-_93|Musique improvisée|Free improvisation|Improvisación libre|Freie Improvisation|Improvvisazione libera|フリー・インプロヴィゼーション
-_94|Vaudeville américain|Vaudeville|Vodevil|Vaudeville|Vaudeville|ヴォードヴィル
-_95|Post-rock|Post-rock|Post-rock|Postrock|Post-rock|ポストロック
-_96|Marches américaines|American marches|Marchas estadounidenses|Amerikanische Märsche|Marce americane|アメリカの行進曲
-_97|Tough guy hardcore|Tough guy hardcore|Tough guy hardcore|Tough guy hardcore|Tough guy hardcore|タフガイ・ハードコア
-_98|Post-noise|Post-noise|Post-noise|Post-noise|Post-noise|ポスト・ノイズ
-_99|Biker metal|Biker metal|Biker metal|Biker metal|Biker metal|バイカー・メタル
-_100|Pop orchestrale|Orchestral pop|Pop orquestal|Orchestral pop|Pop orchestrale|オーケストラル・ポップ
-_101|Metal avant-gardiste|Avant-garde metal|Metal avant-garde|Avantgarde Metal|Avant-garde metal|アバンギャルドメタル
-_102|College rock|College rock|College rock|College rock|College rock|カレッジ・ロック
-_103|Rap du Midwest|Midwest hip-hop|Midwest hip hop|Midwest hip-hop|Midwest hip hop|ミッドウェスト・ヒップホップ
-_104|Cloud rap|Cloud rap|Cloud rap|Cloud Rap|Cloud rap|クラウド・ラップ
-_105|Chanson comique|Comedy music|Música cómica|Musik-Comedy|Musica comica|コメディ音楽
-_106|Chanson satirique|Satirical music|Música satírica|Satirische Musik|Musica satirica|風刺音楽
-_107|Chanson engagée|Protest songs|Canción de protesta|Protestlieder|Canzone di protesta|プロテストソング
-_108|Phleng Thai sakon|Phleng Thai sakon|Phleng Thai sakon|Phleng Thai sakon|Phleng Thai sakon|プレーン・タイ・サコン
-_109|Piyyout|Piyyut|Piyyut|Pijjut|Piyyut|ピーユート
-_110|Nouba andalouse|Andalusi nubah|Nuba andalusí|Andalusische Nuba|Nuba andalusa|ヌーバ
-_111|Makam turc|Turkish makam|Makam turco|Türkischer Makam|Makam turco|トルコのマカーム
-_112|Maqâm arabe|Arabic maqam|Maqam árabe|Arabischer Maqam|Maqam arabo|アラブのマカーム
-_113|Son jalisciense|Son jalisciense|Son jalisciense|Son jalisciense|Son jalisciense|ソン・ハリスィエンス
-_114|Cante jondo|Cante jondo|Cante jondo|Cante jondo|Cante jondo|カンテ・ホンド
-_115|Batucada|Batucada|Batucada|Batucada|Batucada|バトゥカーダ
-_116|Lundu|Lundu|Lundu|Lundu|Lundu|ルンドゥ
-_117|Batuque|Batuque|Batuque|Batuque|Batuque|バトゥーケ
-_118|Musique bédouine|Bedouin music|Música beduina|Beduinenmusik|Musica beduina|ベドウィンの音楽
-_119|Melhoun|Malhun|Malhun|Malhun|Malhun|マルフーン
-_120|Romance|Romance|Romanza|Romanze|Romanza|ロマンス
-_121|Chanson de barde russe|Russian bard song|Canción de bardo rusa|Russisches Bardenlied|Canzone d'autore russa|ロシアの吟遊歌
-_122|Junkanoo|Junkanoo|Junkanoo|Junkanoo|Junkanoo|ジョンカヌー
-_123|Kumina|Kumina|Kumina|Kumina|Kumina|クミナ
-_124|Quadrille|Quadrille|Cuadrilla|Quadrille|Quadriglia|カドリーユ
-_125|Zamacueca|Zamacueca|Zamacueca|Zamacueca|Zamacueca|サマクエカ
-_126|Musique régionale mexicaine|Regional Mexican music|Música regional mexicana|Regionale mexikanische Musik|Musica regionale messicana|メキシコ地方音楽
-_127|Guajira|Guajira|Guajira|Guajira|Guajira|グアヒーラ
-_128|Musique afro-péruvienne|Afro-Peruvian music|Música afroperuana|Afroperuanische Musik|Musica afroperuviana|アフロ・ペルー音楽
-_129|Cake-walk|Cakewalk|Cakewalk|Cakewalk|Cakewalk|ケークウォーク
-_130|Minstrel show|Minstrel show|Minstrel|Minstrel Show|Minstrel show|ミンストレル・ショー
-_131|Cris des champs|Field hollers|Gritos de campo|Field Hollers|Field hollers|フィールドハラー
-_132|Chants de griots|Griot songs|Cantos de griots|Griot-Gesänge|Canti dei griot|グリオの歌
-_133|Opéra|Opera|Ópera|Oper|Opera lirica|オペラ
-_134|A cappella|A cappella|A capela|A cappella|A cappella|ア・カペラ`,I=O,se=Object.fromEntries(oe.map(e=>[e.c,e.name])),L=new Map,R=new Map,z=new Map,B=(e,t,n)=>{let r=e.get(t);r?r.push(n):e.set(t,[n])};for(let e of P.split(`
-`)){let[t,n]=e.split(`<`);for(let e of n.split(`,`)){if(e[0]===`_`){B(z,t,e);continue}let n=e.endsWith(`*`),r=n?e.slice(0,-1):e;B(L,t,{id:r,sure:n}),B(R,r,{id:t,sure:n})}}var ce=new Map(F.split(`
-`).map(e=>{let[t,...n]=e.split(`|`);return[t,n]}));function V(e){let t=I.get(e),n=t?void 0:j.get(e),r=t||n;return r?{id:e,nom:r.nom,ville:t?t.lieu.split(` · `)[0]:n.ville,pays:i(r.pays,se[r.pays]||r.pays),annees:r.annees,color:M(t?S[e]:n.fam)?.[2]||r.acc}:null}var H=e=>I.has(e)||j.has(e),U=e=>!!D(e),W=e=>(e||[]).filter(e=>H(e.id)).sort((e,t)=>Number(t.sure)-Number(e.sure)||N(t.id)-N(e.id)),le=e=>W(L.get(e)),G=e=>[...R.get(e)||[]].filter(e=>H(e.id)).sort((e,t)=>N(t.id)-N(e.id)),K=e=>{let t=Math.max(0,d.findIndex(e=>e[0]===s()));return(z.get(e)||[]).map(e=>ce.get(e)?.[t]||``).filter(Boolean)},q=e=>L.has(e)||R.has(e),J=()=>[...new Set([...L.keys(),...R.keys()])].filter(H),ue=e=>(L.get(e)?.length||0)+(R.get(e)?.length||0),Y=e=>(U(e)?0:2.5)+(ue(e)>50?1.1:ue(e)>25?.5:0);function X(e,t,n){let r=new Map,i=new Map,a=[],o=e=>{let t=e.id+(e.dir||``);if((r.get(t)??1/0)<=e.d)return;r.set(t,e.d);let n=0,i=a.length;for(;n<i;){let t=n+i>>1;a[t].d>e.d?n=t+1:i=t}a.splice(n,0,e)};for(e.forEach(e=>o({id:e,dir:null,d:0,from:null}));a.length;){let e=a.pop();if(e.d>n)break;if(r.get(e.id+(e.dir||``))<e.d)continue;if(i.has(e.id)||i.set(e.id,e),e.id===t)break;let s=(n,r)=>{H(n.id)&&o({id:n.id,dir:r,d:e.d+1+(n.sure?0:.35)+(e.dir===`down`&&r===`up`?2.4:e.dir===`up`&&r===`down`?.5:0)+(n.id===t?0:Y(n.id)),from:e})};L.get(e.id)?.forEach(e=>s(e,`up`)),R.get(e.id)?.forEach(e=>s(e,`down`))}return i}function Z(e,t){if(e===t||!q(e)||!q(t))return null;let n=X([e],t,1/0).get(t)||null;if(!n)return null;let r=[];for(;n;n=n.from)r.unshift({id:n.id,via:n.dir});return r}function de(e){let t=null,n=-1/0,r=new Map([[e,0]]),i=[e];for(let e of i){let a=r.get(e);if(a){let r=(U(e)?40:-60)+(L.has(e)?0:60)+N(e)*.5+(a<2?-80:a<=5?a*8:0);r>n&&(n=r,t=e)}if(a<6)for(let t of L.get(e)||[])H(t.id)&&!r.has(t.id)&&(r.set(t.id,a+1),i.push(t.id))}return t}function fe(e=Math.random){let t=J().filter(e=>U(e)).sort((e,t)=>N(t)-N(e)).slice(0,220),n=()=>t[Math.floor(e()*t.length)];for(let e=0;e<60;e++){let e=n(),t=n(),r=Z(e,t);if(r&&r.length>=4&&r.length<=7&&r.every(e=>U(e.id)))return[e,t]}return[`bossa`,`techno`]}var pe=new Map(`aboriginal|1641080304|Yothu Yindi|Garma|2000|Music112/v4/28/51/69/28516947-7faa-7a88-b89c-cb28ee93e762/22UMGIM28581.rgb.jpg|
+_57|Bouncy techno|Bouncy techno|Bouncy techno|Bouncy techno|Bouncy techno|バウンチー・テクノ
+_58|Musique celtique|Celtic music|Música celta|Keltische Musik|Musica celtica|ケルト音楽
+_59|Pop latino|Latin pop|Pop latino|Latin Pop|Pop latino|ラテン・ポップ
+_60|Romvong|Romvong|Romvong|Romvong|Romvong|ラムウォング
+_61|Bèlè|Bélé|Bélé|Bélé|Bélé|ベレ
+_62|Première vague du black metal|Early black metal|Primera ola del black metal|Früher Black Metal|Prima ondata del black metal|初期ブラックメタル
+_63|Musique traditionnelle serbe|Serbian folk music|Música tradicional serbia|Serbische Volksmusik|Musica tradizionale serba|セルビア民謡
+_64|Musique militaire|Military music|Música militar|Militärmusik|Musica militare|軍楽
+_65|Scat|Scat|Scat|Scat|Scat|スキャット
+_66|Musique afro-américaine|African-American music|Música afroestadounidense|Afroamerikanische Musik|Musica afroamericana|ブラックミュージック
+_67|Cumbia mexicaine|Mexican cumbia|Cumbia mexicana|Mexikanische Cumbia|Cumbia messicana|メキシコのクンビア
+_68|Son mexicano|Son mexicano|Son mexicano|Son mexicano|Son mexicano|ソン・メヒカーノ
+_69|Changüí|Changüí|Changüí|Changüí|Changüí|チャングイ
+_70|R&B de La Nouvelle-Orléans|New Orleans R&B|R&B de Nueva Orleans|New-Orleans-R&B|R&B di New Orleans|ニューオーリンズR&B
+_71|Méringue haïtienne|Haitian méringue|Merengue haitiano|Haitianische Méringue|Méringue haitiana|ハイチのメラング
+_72|Dembow|Dembow|Dembow|Dembow|Dembow|デンボウ
+_73|Contradanza|Contradanza|Contradanza|Contradanza|Contradanza|コントラダンサ
+_74|Musique yoruba|Yoruba music|Música yoruba|Yoruba-Musik|Musica yoruba|ヨルバ音楽
+_75|Kwela|Kwela|Kwela|Kwela|Kwela|クウェラ
+_76|Shock rock|Shock rock|Shock rock|Shock rock|Shock rock|ショック・ロック
+_77|Indorock|Indorock|Indorock|Indorock|Indorock|インドロック
+_78|Space age pop|Space age pop|Space age pop|Space age pop|Space age pop|スペース・エイジ・ポップ
+_79|Marches|Marches|Marchas|Märsche|Marce|行進曲
+_80|Trap latino|Latin trap|Trap latino|Latin trap|Trap latina|ラテン・トラップ
+_81|Samba-canção|Samba-canção|Samba-canção|Samba-canção|Samba-canção|サンバ・カンサゥン
+_82|Musique caipira|Caipira music|Música caipira|Caipira-Musik|Musica caipira|カイピーラ音楽
+_83|Valse péruvienne|Peruvian waltz|Vals peruano|Peruanischer Walzer|Vals peruviano|バルス・クリオーリョ
+_84|Milonga|Milonga|Milonga|Milonga|Milonga|ミロンガ
+_85|Electroclash|Electroclash|Electroclash|Electroclash|Electroclash|エレクトロクラッシュ
+_86|Chill-out|Chill-out|Chill-out|Chill-out|Chill-out|チルアウト
+_87|Chanson humoristique|Novelty songs|Canción humorística|Novelty Song|Novelty|コミックソング
+_88|Hardstyle|Hardstyle|Hardstyle|Hardstyle|Hardstyle|ハードスタイル
+_89|Folk pop|Folk-pop|Folk-pop|Folk Pop|Folk pop|フォーク・ポップ
+_90|Hauntology|Hauntology|Hauntology|Hauntology|Hauntology|ホーントロジー
+_91|Musique de film|Film music|Música de cine|Filmmusik|Colonne sonore|映画音楽
+_92|Musique traditionnelle philippine|Philippine folk music|Música tradicional filipina|Philippinische Volksmusik|Musica tradizionale filippina|フィリピンの伝統音楽
+_93|Thrashcore|Thrashcore|Thrashcore|Thrashcore|Thrashcore|スラッシュコア
+_94|Musique improvisée|Free improvisation|Improvisación libre|Freie Improvisation|Improvvisazione libera|フリー・インプロヴィゼーション
+_95|Vaudeville américain|Vaudeville|Vodevil|Vaudeville|Vaudeville|ヴォードヴィル
+_96|Post-rock|Post-rock|Post-rock|Postrock|Post-rock|ポストロック
+_97|Marches américaines|American marches|Marchas estadounidenses|Amerikanische Märsche|Marce americane|アメリカの行進曲
+_98|Tough guy hardcore|Tough guy hardcore|Tough guy hardcore|Tough guy hardcore|Tough guy hardcore|タフガイ・ハードコア
+_99|Post-noise|Post-noise|Post-noise|Post-noise|Post-noise|ポスト・ノイズ
+_100|Biker metal|Biker metal|Biker metal|Biker metal|Biker metal|バイカー・メタル
+_101|Pop orchestrale|Orchestral pop|Pop orquestal|Orchestral pop|Pop orchestrale|オーケストラル・ポップ
+_102|Metal avant-gardiste|Avant-garde metal|Metal avant-garde|Avantgarde Metal|Avant-garde metal|アバンギャルドメタル
+_103|College rock|College rock|College rock|College rock|College rock|カレッジ・ロック
+_104|Rap du Midwest|Midwest hip-hop|Midwest hip hop|Midwest hip-hop|Midwest hip hop|ミッドウェスト・ヒップホップ
+_105|Cloud rap|Cloud rap|Cloud rap|Cloud Rap|Cloud rap|クラウド・ラップ
+_106|Chanson comique|Comedy music|Música cómica|Musik-Comedy|Musica comica|コメディ音楽
+_107|Chanson satirique|Satirical music|Música satírica|Satirische Musik|Musica satirica|風刺音楽
+_108|Chanson engagée|Protest songs|Canción de protesta|Protestlieder|Canzone di protesta|プロテストソング
+_109|Blues français|French blues|Blues francés|French blues|French blues|French blues
+_110|Phleng Thai sakon|Phleng Thai sakon|Phleng Thai sakon|Phleng Thai sakon|Phleng Thai sakon|プレーン・タイ・サコン
+_111|Piyyout|Piyyut|Piyyut|Pijjut|Piyyut|ピーユート
+_112|Nouba andalouse|Andalusi nubah|Nuba andalusí|Andalusische Nuba|Nuba andalusa|ヌーバ
+_113|Makam turc|Turkish makam|Makam turco|Türkischer Makam|Makam turco|トルコのマカーム
+_114|Maqâm arabe|Arabic maqam|Maqam árabe|Arabischer Maqam|Maqam arabo|アラブのマカーム
+_115|Son jalisciense|Son jalisciense|Son jalisciense|Son jalisciense|Son jalisciense|ソン・ハリスィエンス
+_116|Cante jondo|Cante jondo|Cante jondo|Cante jondo|Cante jondo|カンテ・ホンド
+_117|Batucada|Batucada|Batucada|Batucada|Batucada|バトゥカーダ
+_118|Batuque|Batuque|Batuque|Batuque|Batuque|バトゥーケ
+_119|Kpanlogo|Kpanlogo|Kpanlogo|Kpanlogo|Kpanlogo|Kpanlogo
+_120|Musique bédouine|Bedouin music|Música beduina|Beduinenmusik|Musica beduina|ベドウィンの音楽
+_121|Melhoun|Malhun|Malhun|Malhun|Malhun|マルフーン
+_122|Romance|Romance|Romanza|Romanze|Romanza|ロマンス
+_123|Chanson de barde russe|Russian bard song|Canción de bardo rusa|Russisches Bardenlied|Canzone d'autore russa|ロシアの吟遊歌
+_124|Junkanoo|Junkanoo|Junkanoo|Junkanoo|Junkanoo|ジョンカヌー
+_125|Kumina|Kumina|Kumina|Kumina|Kumina|クミナ
+_126|Quadrille|Quadrille|Cuadrilla|Quadrille|Quadriglia|カドリーユ
+_127|Zamacueca|Zamacueca|Zamacueca|Zamacueca|Zamacueca|サマクエカ
+_128|Musique régionale mexicaine|Regional Mexican music|Música regional mexicana|Regionale mexikanische Musik|Musica regionale messicana|メキシコ地方音楽
+_129|Guajira|Guajira|Guajira|Guajira|Guajira|グアヒーラ
+_130|Musique afro-péruvienne|Afro-Peruvian music|Música afroperuana|Afroperuanische Musik|Musica afroperuviana|アフロ・ペルー音楽
+_131|Cake-walk|Cakewalk|Cakewalk|Cakewalk|Cakewalk|ケークウォーク
+_132|Minstrel show|Minstrel show|Minstrel|Minstrel Show|Minstrel show|ミンストレル・ショー
+_133|Cris des champs|Field hollers|Gritos de campo|Field Hollers|Field hollers|フィールドハラー
+_134|Chants de griots|Griot songs|Cantos de griots|Griot-Gesänge|Canti dei griot|グリオの歌
+_135|Opéra|Opera|Ópera|Oper|Opera lirica|オペラ
+_136|A cappella|A cappella|A capela|A cappella|A cappella|ア・カペラ
+_137|Rebita|Rebita|Masemba|Rebita|Rebita|Rebita
+_138|Musique traditionnelle|Traditional folk music|Música tradicional|Volksmusik|Musica tradizionale|民俗音楽
+_139|Batuque|Batuque|Batuque|Batuque|Batuque|Batuque
+_140|Modinha|Modinha|Modinha|Modinha|Modinha|モディーニャ`,F=k,I=Object.fromEntries(N.map(e=>[e.c,e.name])),L=new Map,R=new Map,z=new Map,B=(e,t,n)=>{let r=e.get(t);r?r.push(n):e.set(t,[n])};for(let e of oe.split(`
+`)){let[t,n]=e.split(`<`);for(let e of n.split(`,`)){if(e[0]===`_`){B(z,t,e);continue}let n=e.endsWith(`*`),r=n?e.slice(0,-1):e;B(L,t,{id:r,sure:n}),B(R,r,{id:t,sure:n})}}var ce=new Map(se.split(`
+`).map(e=>{let[t,...n]=e.split(`|`);return[t,n]}));function V(e){let t=F.get(e),n=t?void 0:j.get(e),r=t||n;return r?{id:e,nom:r.nom,ville:t?t.lieu.split(` · `)[0]:n.ville,pays:H(r.pays),annees:r.annees,color:ae(t?S[e]:n.fam)?.[2]||r.acc}:null}var H=e=>i(e,I[e]||e),U=e=>F.has(e)||j.has(e),W=e=>!!O(e),G=e=>(e||[]).filter(e=>U(e.id)).sort((e,t)=>Number(t.sure)-Number(e.sure)||M(t.id)-M(e.id)),le=e=>G(L.get(e)),K=e=>[...R.get(e)||[]].filter(e=>U(e.id)).sort((e,t)=>M(t.id)-M(e.id)),ue=e=>{let t=Math.max(0,d.findIndex(e=>e[0]===s()));return(z.get(e)||[]).map(e=>ce.get(e)?.[t]||``).filter(Boolean)},q=e=>L.has(e)||R.has(e),J=()=>[...new Set([...L.keys(),...R.keys()])].filter(U),Y=e=>(L.get(e)?.length||0)+(R.get(e)?.length||0),de=e=>(W(e)?0:2.5)+(Y(e)>50?1.1:Y(e)>25?.5:0);function X(e,t,n){let r=new Map,i=new Map,a=[],o=e=>{let t=e.id+(e.dir||``);if((r.get(t)??1/0)<=e.d)return;r.set(t,e.d);let n=0,i=a.length;for(;n<i;){let t=n+i>>1;a[t].d>e.d?n=t+1:i=t}a.splice(n,0,e)};for(e.forEach(e=>o({id:e,dir:null,d:0,from:null}));a.length;){let e=a.pop();if(e.d>n)break;if(r.get(e.id+(e.dir||``))<e.d)continue;if(i.has(e.id)||i.set(e.id,e),e.id===t)break;let s=(n,r)=>{U(n.id)&&o({id:n.id,dir:r,d:e.d+1+(n.sure?0:.35)+(e.dir===`down`&&r===`up`?2.4:e.dir===`up`&&r===`down`?.5:0)+(n.id===t?0:de(n.id)),from:e})};L.get(e.id)?.forEach(e=>s(e,`up`)),R.get(e.id)?.forEach(e=>s(e,`down`))}return i}function fe(e,t){if(e===t||!q(e)||!q(t))return null;let n=X([e],t,1/0).get(t)||null;if(!n)return null;let r=[];for(;n;n=n.from)r.unshift({id:n.id,via:n.dir});return r}function pe(e){let t=null,n=-1/0,r=new Map([[e,0]]),i=[e];for(let e of i){let a=r.get(e);if(a){let r=(W(e)?40:-60)+(L.has(e)?0:60)+M(e)*.5+(a<2?-80:a<=5?a*8:0);r>n&&(n=r,t=e)}if(a<6)for(let t of L.get(e)||[])U(t.id)&&!r.has(t.id)&&(r.set(t.id,a+1),i.push(t.id))}return t}function me(e,t=9){let n=new Map;for(let[r,i]of X(e.filter(q),null,t)){let e=i;for(;e.from;)e=e.from;n.set(r,{d:i.d,src:e.id,prev:i.from?.id||null,via:i.dir})}return n}function he(e=Math.random){let t=J().filter(e=>W(e)).sort((e,t)=>M(t)-M(e)).slice(0,220),n=()=>t[Math.floor(e()*t.length)];for(let e=0;e<60;e++){let e=n(),t=n(),r=fe(e,t);if(r&&r.length>=4&&r.length<=7&&r.every(e=>W(e.id)))return[e,t]}return[`bossa`,`techno`]}var ge=new Map(`aboriginal|1641080304|Yothu Yindi|Garma|2000|Music112/v4/28/51/69/28516947-7faa-7a88-b89c-cb28ee93e762/22UMGIM28581.rgb.jpg|
 acidhouse|1437584545|Phuture|Rise from Your Grave|1992|Music128/v4/86/21/8d/86218db1-10f4-4ff5-4de7-33ba0054264d/0732183207364.jpg|
 acidrock|343563687|Jimi Hendrix|Band of Gypsys|1970|Music5/v4/35/05/e7/3505e7c4-7dff-c669-ccf7-aec108b5cf02/dj.etzvfakm.jpg|
 afghan|1093876942|Ustad Mohammad Omar|Robab - The Soul of Sound|1970|Music69/v4/a4/23/46/a4234652-45c1-284a-a20b-149881ab67bd/cover.jpg|
@@ -1414,7 +1482,6 @@ rnbus|273996754|Aaliyah|Age Ain't Nothing But a Number|1994|Features114/v4/a4/83
 rockabilly|671019373|Elvis Presley|Elvis Presley|1956|Music211/v4/c5/83/f0/c583f039-b1b2-cad8-c3e6-1c40026bb4d8/886444095242.jpg|
 rockandroll|1425230909|Chuck Berry|Berry Is On Top|1959|Music116/v4/74/86/9f/74869f4f-c52b-289b-31a7-9ac9fec31e2d/06UMGIM70785.rgb.jpg|
 rockarg|321729832|Sui Generis|Confesiones de Invierno|1973|Music/e4/5c/75/mzi.wpsyknon.jpg|
-rockidentitairefra|1214402876|In Memoriam|Paris - Belgrade|2012|Music124/v4/89/3a/0b/893a0b61-75d2-8fa5-31a1-9ec76b65cf4e/3610151115682_cover.jpg|
 rockmx|36401122|Café Tacvba|Re|1994|Music115/v4/2d/95/95/2d959591-9063-f01e-da83-b02d8d6a8651/s06.bsbqejds.jpg|
 rocksteady|1781062549|The Paragons|On The Beach|1967|Music221/v4/f1/71/85/f17185c7-2586-d43b-67c9-0b42b75ff2e5/198846891354.jpg|
 romanianfolkmusic|1790978348|Gheorghe Zamfir|Années 70|1970|Music211/v4/f5/c0/98/f5c0981d-4619-b4b1-5893-03168b9e0934/1963622866890_cover.jpg|
@@ -1594,4 +1661,4 @@ zamrock|1862786333|WITCH|In The Past|1974|Music221/v4/2d/6b/8b/2d6b8b7f-82ed-105
 zeuhl|1534549783|Magma|Mekanik destruktiw kommandoh (2017 Remastered Version)|1973|Music122/v4/73/22/89/73228992-ddf8-b630-eb62-91aab514b254/cover.jpg|
 zimbabweanhiphop|6788112511|Tryt|NewEra (feat. 17 Flamez & Style Mates Entertainment)|2021|Music211/v4/5f/f1/dd/5ff1dd3d-cff4-c433-b5fa-471e421df905/8447721736078.jpg|
 zouk|1676617781|Kassav'|Vini Pou|1987|Music221/v4/70/f8/5b/70f85b86-f317-e921-dcda-53df0de5001a/0859381162131.jpg|`.split(`
-`).map(e=>{let[t,...n]=e.split(`|`);return[t,n]})),me=new Map;function Q(e){if(me.has(e))return me.get(e);let t=pe.get(e),n=t&&D(e),r=null;if(t&&n){let i=k([+t[0],t[2],+t[3]||null,t[4],t[5],``,t[1]],t[1]);r=i&&{...i,sc:e,cc2:n.pays}}return me.set(e,r),r}var he=(e,t)=>(e?.cover||``).replace(/\/\d+x\d+bb\./,`/${t}x${t}bb.`);function $(e,t,n=``){let r=h(`i`,`ra-d`+(n?` `+n:``)),i=Q(e);if(r.setAttribute(`aria-hidden`,`true`),r.style.setProperty(`--a`,V(e)?.color||`#888`),i){let e=new Image;e.alt=``,e.decoding=`async`,e.referrerPolicy=`no-referrer`,e.draggable=!1,e.onload=()=>e.classList.add(`ok`),e.onerror=()=>e.remove(),e.src=he(i,t),r.appendChild(e)}return r}function ge(e){let t=V(e);if(!t)return``;let n=t.ville.toLowerCase().includes(t.pays.toLowerCase());return[t.ville===t.pays?``:t.ville,n&&t.ville!==t.pays?``:t.pays,/\d/.test(t.annees)?t.annees.replace(/\s/g,``):``].filter(Boolean).join(` · `)}var _e=`https://en.wikipedia.org/wiki/Category:Music_genres`,ve=()=>matchMedia(`(prefers-reduced-motion: reduce)`).matches;function ye(e,t,n,r=!1){let i=t.x-e.x,a=t.y-e.y,o=Math.hypot(i,a)||1,s=r?-t.r:t.r,c=Math.atan2(a,i),l=Math.acos(Math.max(-1,Math.min(1,(e.r-s)/o))),u=c+l,d=c-l,f=Math.cos(u)<Math.cos(d)==n<0?u:d;return{from:f,to:r?f+Math.PI:f,a:{x:e.x+e.r*Math.cos(f),y:e.y+e.r*Math.sin(f)},b:{x:t.x+s*Math.cos(f),y:t.y+s*Math.sin(f)}}}function be(e,t,n,r,i,a=!1){let o=ye(e,t,n,a),s=[],c=a?-n:n,l=Math.max(4,Math.ceil(e.r*r/5)),u=Math.max(4,Math.ceil(t.r*i/5));for(let t=0;t<l;t++){let i=t/l,a=o.from-n*r*(1-i);s.push({x:e.x+e.r*Math.cos(a),y:e.y+e.r*Math.sin(a),a:i**1.4})}let d=Math.hypot(o.b.x-o.a.x,o.b.y-o.a.y),f=Math.max(1,Math.ceil(d/9));for(let e=0;e<=f;e++){let t=e/f;s.push({x:o.a.x+(o.b.x-o.a.x)*t,y:o.a.y+(o.b.y-o.a.y)*t,a:1})}for(let e=1;e<=u;e++){let n=e/u,r=o.to+c*i*n;s.push({x:t.x+t.r*Math.cos(r),y:t.y+t.r*Math.sin(r),a:(1-n)**1.2})}return s}function xe(e,t,n,r,i=0){let a=e.map((e,t)=>({x:e,i:t})).filter(e=>e.x<t-.5).sort((e,t)=>e.x-t.x),o=e.map((e,t)=>({x:e,i:t})).filter(e=>e.x>=t-.5).sort((e,t)=>t.x-e.x),s=[];if(o.length>a.length+1){let e=o.pop();a.push(e)}let c=(e,t)=>e.forEach((a,o)=>{let c=Math.max(3,e.length);s[a.i]={side:t,r:r-(r-n)*(o+.25+i*.5)/c}});return c(a,-1),c(o,1),s}function Se(e){let t=[],n=[],r=[],i=Math.PI*2,a=0;return e.forEach((o,s)=>{let c=e[s+1],l=e[s-1],u=(c?c.x>o.x:!l||l.x>o.x)?-1:1,d=c?ye(o,c,u,!0):null;r.push(t.length);let f=l?a:d.from-u*2.7,p=d?((d.from-f)*u%i+i)%i:2.7,m=Math.max(4,Math.ceil(o.r*p/5));for(let e=0;e<=m;e++){let r=e/m,i=f+u*p*r;t.push({x:o.x+o.r*Math.cos(i),y:o.y+o.r*Math.sin(i),a:l?c?1:(1-r)**1.2:r**1.3}),n.push(s)}if(!d)return;let h=Math.max(2,Math.ceil(Math.hypot(d.b.x-d.a.x,d.b.y-d.a.y)/8));for(let e=1;e<h;e++){let r=e/h;t.push({x:d.a.x+(d.b.x-d.a.x)*r,y:d.a.y+(d.b.y-d.a.y)*r,a:1}),n.push(s+r)}a=d.to}),r.push(t.length-1),{pts:t,mix:n,legs:r}}function Ce(e,t,n){let r=e=>{let t=/^#?([0-9a-f]{6})$/i.exec(e.trim()),n=t?parseInt(t[1],16):0x999999;return[n>>16,n>>8&255,n&255]},i=r(e),a=r(t);return`rgb(`+i.map((e,t)=>Math.round(e+(a[t]-e)*n)).join(` `)+`)`}function we(e,t,n,r){let i=Math.min(t.length-1,Math.ceil(n)),a=``,o=!1;for(let s=0;s<i;s++){let i=t[s],c=t[s+1],[l,u]=r(s),d=Math.round((i.a+c.a)/2*u*16)/16,f=d?l+d:``,p=Math.min(1,n-s);f!==a&&(o&&e.stroke(),o=!!f,a=f,f&&(e.beginPath(),e.strokeStyle=l,e.globalAlpha=d,e.moveTo(i.x,i.y))),f&&e.lineTo(i.x+(c.x-i.x)*p,i.y+(c.y-i.y)*p)}o&&e.stroke()}function Te(e,t,n,r){e.lineCap=`butt`,e.lineJoin=`round`;for(let i of t){let t=i.pts.length-1;if(e.lineWidth=i.sure?2.1:1.4,we(e,i.pts,n*t,()=>[i.color,(i.sure?.95:.62)*i.near]),r==null)continue;let a=(r+i.at)%1*(t+24)-12;e.lineWidth=2.4,we(e,i.pts,n*t,e=>{let t=Math.abs(e-a);return[`#fff`,t<9?(1-t/9)**1.6*.9*i.near:0]})}e.globalAlpha=1}function Ee(e,t,n,r,i){if(e.lineCap=`butt`,e.lineJoin=`round`,e.lineWidth=2.4,we(e,t,r*(t.length-1),e=>[n[e],i==null||e<=i?1:.3]),i!=null&&i<t.length-1){let n=Math.floor(i),r=i-n,a=t[n],o=t[n+1],s=a.x+(o.x-a.x)*r,c=a.y+(o.y-a.y)*r;e.fillStyle=`#fff`,e.globalAlpha=.28,e.beginPath(),e.arc(s,c,8,0,7),e.fill(),e.globalAlpha=1,e.beginPath(),e.arc(s,c,3.6,0,7),e.fill()}e.globalAlpha=1}function De(e){let t=e.clientWidth,n=e.clientHeight,r=Math.min(2,window.devicePixelRatio||1);if(!t||!n)return null;(e.width!==Math.round(t*r)||e.height!==Math.round(n*r))&&(e.width=Math.round(t*r),e.height=Math.round(n*r));let i=e.getContext(`2d`);return i?(i.setTransform(r,0,0,r,0,0),i.clearRect(0,0,t,n),i):null}var Oe=40;function ke(e,t){let i=h(`div`,`sh-pad ra-pick`),a=h(`div`,`stick`),o=h(`input`,`gs-in`),s=h(`div`,`gs-res`);o.type=`search`,o.placeholder=n(`Un genre, un pays, un artiste…`),o.enterKeyHint=`search`,o.autocapitalize=`none`,o.autocomplete=`off`,o.spellcheck=!1,o.setAttribute(`aria-label`,e),a.appendChild(o),i.append(h(`h2`,`sh-h`,e),a,s);let d=J().sort((e,t)=>N(t)-N(e)).slice(0,Oe),f=()=>{let e=o.value.trim(),i=e?C(e).map(e=>e.id).filter(q).slice(0,Oe):d;s.textContent=``,i.forEach(e=>{let n=u(`gs-row`,null,()=>{r(),t(e)}),i=h(`div`);i.append(h(`b`,``,V(e).nom),h(`span`,``,ge(e))),n.append($(e,160),i),s.appendChild(n)}),i.length||s.appendChild(h(`p`,`empty sm`,n(`Aucun genre trouvé.`)))};o.addEventListener(`input`,f),o.addEventListener(`keydown`,e=>{e.key===`Enter`&&s.querySelector(`.gs-row`)?.click()}),f(),l(i,{tall:!0,find:!0,closeButton:!0}),matchMedia(`(hover: hover) and (pointer: fine)`).matches&&c(o)}function Ae(e,n=[],r=!0){let i=new Set(n),a=e.filter(e=>D(e.id)).map(e=>({...e,st:null})),o=0,s={sc:D(a[0]?.id||``)||D(`bossa`),dec:null,adv:0,seenOk:r,done:!a.length,give(){}};return s.next=async(e=1)=>{let n=[];for(;n.length<e&&o<a.length;){let e=a[o];if(e.n<=0){o++;continue}let s=null,c=e.face?Q(e.id):null;if(e.face=!1,c&&!i.has(t(c)))s=c;else if(e.st=e.st||E({sc:e.id,strict:!0,seenOk:r,exclude:[...i]}),[s=null]=await e.st.next(1),!s){e.st.done?o++:e.n-=.25;continue}i.has(t(s))||(i.add(t(s)),e.n--,n.push({...s,why:e.why}))}return(o>=a.length||a.slice(o).every(e=>e.n<=0))&&(s.done=!0),n},s}var je=(e,t)=>location.origin+location.pathname.replace(/[^/]*$/,``)+`#chemin=`+e+`,`+t,Me=()=>[`playing`,`starting`,`loading`,`flip`].includes(y.state),Ne=4,Pe=1100;function Fe(e,t,r,i){let s=()=>{},c=(e,t)=>{s(),s=l(e,t)};return s=l(t,r),()=>s();function l(t,r){i([t,r]);let s=V(t),l=V(r),d=Z(t,r)||[],x=d.map(e=>e.id),S=`fil:`+t+`,`+r,C={kind:`trail`,key:S,label:s.nom+` → `+l.nom},ne=()=>V(t).nom+` → `+V(r).nom,T=x.map(Q),E=T.filter(e=>!!e),D=[],O=0,k=!1;e.body.className=`ra-body in-fil`,e.body.scrollTop=0;let j=a(`ib`,f.share,n(`Partager`),async()=>{let e=je(t,r),i=n(`De {0} à {1} en {2} disques`,{0:s.nom,1:l.nom,2:x.length});try{if(navigator.share){await navigator.share({title:i,text:i,url:e});return}}catch(e){if(e?.name===`AbortError`)return}try{await navigator.clipboard.writeText(e),g(n(`Lien copié`))}catch{prompt(n(`Copie ce lien :`),e)}});j.disabled=!x.length,e.top.replaceChildren(...e.lead(),h(`span`,`ra-gap`),u(`pill`,n(`Au hasard`),()=>c(...fe())),j);let M=h(`h1`,`ra-ends`),N=(e,t,n)=>{let r=u(`ra-end`,null,()=>ke(t,n));return r.appendChild(h(`span`,``,e)),r.insertAdjacentHTML(`beforeend`,f.down),r};M.append(N(s.nom,n(`Départ`),e=>{e!==r&&c(e,r)}),N(l.nom,n(`Arrivée`),e=>{e!==t&&c(t,e)})),M.tabIndex=-1;let oe=new Set(x.map(e=>V(e).pays)).size;if(!x.length)return e.body.replaceChildren(M,h(`p`,`ra-none`,n(`Aucun lien connu entre ces deux genres.`))),e.foot.replaceChildren(),e.foot.className=`ra-foot off`,e.glow(null),()=>{};let P=h(`div`,`ra-chain`),F=h(`canvas`);F.setAttribute(`aria-hidden`,`true`),P.appendChild(F);let I=e=>{let t=T.slice(e).filter(e=>!!e);t.length&&te(S,{al:t[0],ctx:C,queue:t.slice(1)})},se=d.map((t,r)=>{let i=V(t.id),a=h(`div`,`ra-step `+(r%2?`r`:`l`)),o=T[r],s=u(`ra-sd`,null,()=>{o&&y.al===o&&Me()?B.click():I(r)}),c=u(`ra-st`,null,()=>e.see(t.id));s.appendChild($(t.id,300)),s.setAttribute(`aria-label`,o?n(`Écouter`)+` : `+o.t+`, `+o.a:i.nom),s.disabled=!o,t.via&&c.appendChild(h(`small`,``,t.via===`down`?n(`a donné`):n(`vient de`)));let l=h(`b`),d=i.nom.search(/[^\s-]+$/),p=i.nom.length-d>12?i.nom.length-2:d,m=h(`span`,`nw`,i.nom.slice(p));return m.insertAdjacentHTML(`beforeend`,f.right),l.append(i.nom.slice(0,p),m),c.append(l,h(`span`,``,ge(t.id))),a.append(s,c),P.appendChild(a),a});e.body.replaceChildren(M,h(`p`,`ra-sum`,[o(x.length,`{n} disque`,`{n} disques`),o(oe,`un seul pays`,`{n} pays`)].join(` · `)),P,m(`ra-src`,n(`D'après Wikipédia`)+` · CC BY-SA`,_e)),e.foot.className=`ra-foot`;let L=u(`ra-cov`,null,()=>{let e=H()||E[0];e&&w(e,{ctx:C})}),R=h(`div`,`ra-tx`),z=h(`i`),B=u(`ra-play cop`,null);B.appendChild(z),ie(B,S,ne(),()=>E[0]?{al:E[0],ctx:C,queue:E.slice(1)}:null,z),B.disabled=!E.length,e.foot.replaceChildren(L,R,a(`ib`,f.crate,n(`Remplir le bac`),()=>{re({label:ne,kick:()=>o(x.length,`{n} genre`,`{n} genres`),stream:e=>Ae(x.map(e=>({id:e,n:Ne,face:!0,why:V(e).nom+` · `+ge(e)})),e)}),b.go(`bac`)}),B);let ce=()=>y.ctx?.key===S,H=()=>ce()&&y.al&&y.state!==`end`&&T[T.indexOf(y.al)]||null,U=null,W=-1,le=-1e5,G=()=>{let t=H()||E[0];if(!t)return;let r=ce()&&Me()&&y.al===t;t!==U&&(U=t,L.replaceChildren(p(t)),L.setAttribute(`aria-label`,n(`Fiche du disque`)+` : `+t.t),e.glow(t.cover||null),ee(t)),R.replaceChildren(h(`b`,``,t.t),h(`span`,``,r?n(`Extrait 30 s`)+` · `+t.a:t.a+(t.year?` · `+t.year:``)),m(``,n(`Écouter sur Apple Music`)+` ↗`,A(ae(t))));let i=ce()&&y.state!==`end`&&y.al?T.indexOf(y.al):-1;if(se.forEach((e,t)=>e.classList.toggle(`on`,t===i)),P.classList.toggle(`live`,i>=0),i!==W&&(W=i,i>0&&performance.now()-le>4e3)){let t=se[i].offsetTop+P.offsetTop-e.body.clientHeight*.34;e.body.scrollTo({top:t,behavior:ve()?`auto`:`smooth`})}de()},K=[],q=[],J=[],ue=performance.now(),Y=x.map(e=>V(e).color),X=()=>{let e=P.getBoundingClientRect(),t=e.width?P.offsetWidth/e.width:1,n=se.map(n=>{let r=n.querySelector(`.ra-d`).getBoundingClientRect();return{x:(r.left+r.width/2-e.left)*t,y:(r.top+r.height/2-e.top)*t,r:r.width/2*t*.87}});if(!n[0]?.r)return;let r=Se(n);K=r.pts,q=r.legs,J=r.mix.map(e=>{let t=Math.min(Y.length-1,Math.floor(e));return Ce(Y[t],Y[Math.min(Y.length-1,t+1)],e-t)})},de=()=>{!O&&!k&&(O=requestAnimationFrame(pe))},pe=e=>{O=0;let t=ve()?1:Math.min(1,Math.max(0,(e-ue-60)/Pe)),n=De(F),r=W;if(!n||!K.length)return;let i=null;if(r>=0){let e=_(),t=e.d>0&&y.started?Math.min(1,e.t/e.d):0,n=q[r];i=n+((q[r+1]??K.length-1)-n)*t}Ee(n,K,J,1-(1-t)**3,i),(t<1||r>=0&&y.state===`playing`)&&de()},me=typeof ResizeObserver==`function`?new ResizeObserver(()=>{X(),de()}):null;me?.observe(P),X(),G(),de();let he=()=>{le=performance.now()};return[`pointerdown`,`wheel`,`touchmove`].forEach(t=>e.body.addEventListener(t,he,{passive:!0})),D.push(()=>[`pointerdown`,`wheel`,`touchmove`].forEach(t=>e.body.removeEventListener(t,he))),D.push(v(`state`,G),v(`load`,G),v(`track`,G),()=>me?.disconnect()),M.focus({preventScroll:!0}),()=>{k=!0,cancelAnimationFrame(O),D.forEach(e=>e())}}}var Ie=24,Le=640,Re=520,ze=null,Be=()=>[`playing`,`starting`,`loading`,`flip`].includes(y.state),Ve=e=>({kind:D(e)?.world?`world`:`scene`,label:V(e)?.nom||``}),He=e=>{let t=[];return e.forEach((e,n)=>{n%2?t.push(e):t.unshift(e)}),t};function Ue(t,i){let s=[t,y.al?.sc,e.lastSc].find(e=>!!e&&q(e)&&!!V(e))||`soul`;if(ze){r(),i?ze.tie(...i):ze.go(s);return}let c=[],d=()=>{},g=``,_=null,S=()=>{let e=c.pop();return e?.(),!!e},C=T(`ra`,n(`Racines`),{back:S,closed:()=>{d(),M.forEach(e=>e()),ze=null}}),re=C.w,E=x(re,`racines`),D=h(`header`,`ra-top`),O=h(`div`,`ra-body`),k=h(`footer`,`ra-foot`);re.append(D,O,k);let j=()=>re.classList.toggle(`playing`,y.state===`playing`),M=[v(`state`,j),v(`load`,j)];j();let N=()=>{let e=[a(`ib`,f.x,n(`Fermer`),()=>C.close())];return c.length&&e.push(a(`ib`,f.left,n(`Retour`),()=>{S()})),e},oe=e=>{let t=Q(e),r=V(e);if(k.className=`ra-foot`,k.replaceChildren(),_&&(_.onclick=null),!t)return k.append(h(`p`,`ra-none`,n(`Pas encore de disque vérifié pour ce genre.`)),u(`pill`,n(`Voir la fiche`),()=>ne(e))),()=>{};let i=u(`ra-cov`,null,()=>w(t,{ctx:Ve(e)}));i.appendChild(p(t)),i.setAttribute(`aria-label`,n(`Fiche du disque`)+` : `+t.t);let o=h(`div`,`ra-tx`),s=h(`span`);o.append(h(`b`,``,t.t),s,m(``,n(`Écouter sur Apple Music`)+` ↗`,A(ae(t))));let c=h(`i`),l=u(`ra-play cop`,null);l.appendChild(c),ie(l,`ra:`+e,t.t,()=>({al:t,ctx:Ve(e)}),c),k.append(i,o,a(`ib`,f.crate,n(`Remplir le bac`)+` : `+r.nom,()=>b.bac(e,null)),l),_&&(_.onclick=()=>l.click());let d=()=>{_?.classList.toggle(`mine`,y.al===t),s.textContent=y.al===t&&Be()?n(`Extrait 30 s`)+` · `+t.a:t.a+(t.year?` · `+t.year:``)};d(),ee(t);let g=v(`state`,d),x=v(`load`,d);return()=>{g(),x()}},P=(e,t=null)=>{d();let r=g,i=_?.isConnected?_.firstElementChild.getBoundingClientRect():null,s=V(e);g=e,O.className=`ra-body in-tree`;let c=u(`pill ra-tie`,null,()=>{let t=de(e);F(()=>L(t||e,t?e:G(e)[0]?.id||`techno`))});c.innerHTML=f.thread,c.appendChild(h(`span`,``,n(`Relier deux genres`))),c.setAttribute(`aria-label`,n(`Relier deux genres`)),D.replaceChildren(...N(),h(`span`,`ra-gap`),c,a(`ib`,f.search,n(`Chercher un genre`),()=>ke(n(`Racines`),e=>I(e))));let l=h(`h1`,`ra-h`,s.nom),p=u(`ra-where`,ge(e),()=>ne(e));l.tabIndex=-1,p.insertAdjacentHTML(`beforeend`,f.right),p.setAttribute(`aria-label`,n(`Voir la fiche`)+` : `+s.nom);let ee=h(`div`,`ra-head`),b=h(`div`,`ra-map`),x=h(`canvas`),te=h(`div`,`ra-mid`);ee.append(l,p),x.setAttribute(`aria-hidden`,`true`);let S=le(e),C=K(e),w=G(e),re=[...w.filter(e=>e.id===r),...w.filter(e=>e.id!==r)].slice(0,Ie),T=e=>{let t=u(`ra-g`,null,()=>I(e.id,t));return t.append(h(`b`,``,V(e.id).nom),$(e.id,160)),t.dataset.id=e.id,e.sure&&(t.dataset.sure=`1`),t},ie=(e,t)=>{let n=h(`div`,`ra-row `+e);return n.append(...He(t)),n},ae=e=>{let t=h(`span`,`ra-g old`);return t.append(h(`b`,``,e),h(`i`,`ra-d none`)),t},k=ie(`up`,[...[...S.filter(e=>e.id===r),...S.filter(e=>e.id!==r)].map(T),...C.map(ae)]),A=ie(`down`,re.map(T)),j=h(`section`,`ra-sec up`),M=h(`section`,`ra-sec down`);j.append(h(`h2`,``,S.length||C.length?n(`Vient de`):n(`Tout commence ici`)),k);let P=w.length?u(`ra-all`,o(w.length,`A donné {n} genre`,`A donné {n} genres`),()=>se(e)):h(`h2`,``,n(`Rien après, pour l'instant`));w.length&&P.insertAdjacentHTML(`beforeend`,f.right),M.append(P,A);let R=u(`ra-rec`,null);_=R,R.appendChild($(e,480));let z=Q(e),B=R.firstElementChild.querySelector(`img`);if(B){let t=$(e,160).querySelector(`img`);B.before(t)}R.setAttribute(`aria-label`,z?n(`Écouter`)+` : `+z.t:s.nom),z||(R.disabled=!0),te.appendChild(R);let ce=m(`ra-src`,n(`D'après Wikipédia`)+` · CC BY-SA`,_e);b.append(x,j,te,M),O.replaceChildren(ee,b,ce);let H=oe(e);E(z?.cover||null),O.scrollTop=0;let U=()=>{let e=b.clientHeight-j.offsetHeight-M.offsetHeight;b.style.setProperty(`--rec`,Math.round(Math.max(104,Math.min(b.clientWidth*.56,e*.74,270)))+`px`)},W=e=>{let t=e.children[Math.ceil((e.children.length-1)/2)];t&&(e.scrollLeft=t.offsetLeft+t.offsetWidth/2-e.clientWidth/2)},q=[],J=0,ue=0,Y=performance.now(),X=()=>{let e=b.getBoundingClientRect(),t=e.width?b.offsetWidth/e.width:1,n=(n,r)=>{let i=n.getBoundingClientRect();return{x:(i.left+i.width/2-e.left)*t,y:(i.top+i.height/2-e.top)*t,r:i.width/2*t*r}},r=n(R.firstElementChild,1),i=r.r,a=e.width*t;if(q=[],i)for(let[e,t]of[[k,!0],[A,!1]]){let o=[...e.children].map(e=>({g:e,...n(e.querySelector(`.ra-d`),.86)})).filter(e=>e.x>-e.r*.4&&e.x<a+e.r*.4),s=xe(o.map(e=>e.x),r.x,i*.755,i*.985,+!t);o.forEach((e,n)=>{let i={x:r.x,y:r.y,r:s[n].r},o=e.g.dataset.id||``,c=o?V(o).color:`rgb(255 255 255 / .8)`;q.push({near:.3+.7*Math.max(0,Math.min(1,(Math.min(e.x,a-e.x)+e.r*.4)/(e.r*1.8))),pts:t?be(e,i,s[n].side,1.5,2.5):be(i,e,s[n].side,2.2,1.5),color:c,sure:!!e.g.dataset.sure,at:n*.23+(t?0:.45)})})}},Z=()=>{J||(J=requestAnimationFrame(fe))},fe=e=>{J=0;let t=ve()?1:Math.min(1,Math.max(0,(e-Y-60)/Le)),n=y.state===`playing`&&!ve()&&y.al===z;if(t>=1&&n&&e-ue<30){Z();return}ue=e;let r=De(x);r&&Te(r,q,1-(1-t)**3,n?e/2900:null),(t<1||n)&&Z()},pe=()=>{X(),Z()},me=()=>{U(),X(),Z()};U(),W(k),W(A),X(),Z(),k.addEventListener(`scroll`,pe,{passive:!0}),A.addEventListener(`scroll`,pe,{passive:!0});let he=typeof ResizeObserver==`function`?new ResizeObserver(me):null;he?.observe(b);let ye=v(`state`,Z);if(d=()=>{cancelAnimationFrame(J),J=1,he?.disconnect(),ye(),H()},r&&r!==e&&!ve()){let e=[...k.children,...A.children].find(e=>e.dataset.id===r)?.querySelector(`.ra-d`);t&&We(b,t,R.firstElementChild),e&&i&&We(b,i,e)}O.classList.toggle(`fresh`,!ve()),l.focus({preventScroll:!0})},F=e=>{let t=g;c.push(()=>P(t)),c.length>60&&c.shift(),e()},I=(e,t)=>{if(e===g&&O.classList.contains(`in-tree`))return;let n=t?.querySelector(`.ra-d`)?.getBoundingClientRect()||null,r=Q(e),i=!!g&&Be()&&!!y.al&&y.al===Q(g),a=()=>P(e,n);g?F(a):a(),i&&r&&te(`ra:`+e,{al:r,ctx:Ve(e)})},se=e=>{let t=h(`div`,`sh-pad ra-pick`),i=G(e),a=h(`div`,`gs-res`);t.append(h(`h2`,`sh-h`,o(i.length,`{0} a donné {n} genre`,`{0} a donné {n} genres`,{0:V(e).nom})),a),i.forEach(e=>{let t=u(`gs-row`,null,()=>{r(),I(e.id)}),n=h(`div`);n.append(h(`b`,``,V(e.id).nom),h(`span`,``,ge(e.id))),t.append($(e.id,160),n),a.appendChild(t)}),t.appendChild(m(`src`,n(`D'après Wikipédia`)+` · CC BY-SA ↗`,_e)),l(t,{tall:!0,closeButton:!0})},L=(e,t)=>{d(),_=null,d=Fe({top:D,body:O,foot:k,lead:N,glow:E,see:e=>{c.push(()=>L(...z())),B(e)}},e,t,e=>{R=e})},R=[``,``],z=()=>R,B=e=>{g=``,P(e)};ze={go:e=>I(e),tie:(e,t)=>{g?F(()=>L(e,t)):L(e,t)}},i?L(...i):P(s)}function We(e,t,n){let r=e.getBoundingClientRect(),i=n.getBoundingClientRect();if(!i.width||i.right<r.left-40||i.left>r.right+40)return;let a=n.cloneNode(!0);a.classList.add(`fly`),Object.assign(a.style,{left:i.left-r.left+`px`,top:i.top-r.top+`px`,width:i.width+`px`}),e.appendChild(a),n.style.visibility=`hidden`,a.animate([{transform:`translate(${t.left+t.width/2-i.left-i.width/2}px,${t.top+t.height/2-i.top-i.height/2}px) scale(${t.width/i.width})`},{transform:`none`}],{duration:Re,easing:`cubic-bezier(.32,.72,0,1)`}),setTimeout(()=>{a.remove(),n.style.visibility=``},Re)}function Ge(e){if(!q(e))return null;let t=le(e),i=G(e),a=t.length+K(e).length;if(!a&&!i.length)return null;let s=u(`ra-line`,null,()=>{r(),Ue(e)}),c=h(`i`,`ra-stack`),l=h(`div`);return[...t,...i].filter(e=>Q(e.id)).slice(0,3).forEach(e=>c.appendChild($(e.id,160))),l.append(h(`b`,``,n(`Racines`)),h(`span`,``,[a?o(a,`{n} origine`,`{n} origines`):``,i.length?o(i.length,`{n} descendant`,`{n} descendants`):``].filter(Boolean).join(` · `))),s.append(c,l),s.insertAdjacentHTML(`beforeend`,f.right),s}export{Ue as openRacines,Ge as rootsRow};
+`).map(e=>{let[t,...n]=e.split(`|`);return[t,n]})),_e=new Map;function Z(e){if(_e.has(e))return _e.get(e);let t=ge.get(e),n=t&&O(e),r=null;if(t&&n){let i=A([+t[0],t[2],+t[3]||null,t[4],t[5],``,t[1]],t[1]);r=i&&{...i,sc:e,cc2:n.pays}}return _e.set(e,r),r}var ve=(e,t)=>(e?.cover||``).replace(/\/\d+x\d+bb\./,`/${t}x${t}bb.`);function Q(e,t,n=``){let r=h(`i`,`ra-d`+(n?` `+n:``)),i=Z(e);if(r.setAttribute(`aria-hidden`,`true`),r.style.setProperty(`--a`,V(e)?.color||`#888`),i){let e=new Image;e.alt=``,e.decoding=`async`,e.referrerPolicy=`no-referrer`,e.draggable=!1,e.onload=()=>e.classList.add(`ok`),e.onerror=()=>e.remove(),e.src=ve(i,t),r.appendChild(e)}return r}var ye=e=>V(e)?.pays||``;function be(e){let t=V(e);if(!t)return``;let n=t.ville.toLowerCase().includes(t.pays.toLowerCase());return[t.ville===t.pays?``:t.ville,n&&t.ville!==t.pays?``:t.pays,/\d/.test(t.annees)?t.annees.replace(/\s/g,``):``].filter(Boolean).join(` · `)}function xe(e){let t=m(``,``,P(E(e)));return t.append(h(`i`,`ra-long`,n(`Écouter sur Apple Music`)+` ↗`),h(`i`,`ra-short`,`Apple Music ↗`)),t}function Se(e){requestAnimationFrame(()=>{let t=[...e.querySelectorAll(`.ra-g b`)];for(let e of[`tight`,`tighter`]){let n=t.filter(e=>e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1);if(n.forEach(t=>t.classList.add(e)),!n.length)return}})}var Ce=`https://en.wikipedia.org/wiki/Category:Music_genres`,$=()=>matchMedia(`(prefers-reduced-motion: reduce)`).matches;function we(e,t,n,r=!1){let i=t.x-e.x,a=t.y-e.y,o=Math.hypot(i,a)||1,s=r?-t.r:t.r,c=Math.atan2(a,i),l=Math.acos(Math.max(-1,Math.min(1,(e.r-s)/o))),u=c+l,d=c-l,f=Math.cos(u)<Math.cos(d)==n<0?u:d;return{from:f,to:r?f+Math.PI:f,a:{x:e.x+e.r*Math.cos(f),y:e.y+e.r*Math.sin(f)},b:{x:t.x+s*Math.cos(f),y:t.y+s*Math.sin(f)}}}function Te(e,t,n,r,i,a=!1){let o=we(e,t,n,a),s=[],c=a?-n:n,l=Math.max(4,Math.ceil(e.r*r/5)),u=Math.max(4,Math.ceil(t.r*i/5));for(let t=0;t<l;t++){let i=t/l,a=o.from-n*r*(1-i);s.push({x:e.x+e.r*Math.cos(a),y:e.y+e.r*Math.sin(a),a:i**1.4})}let d=Math.hypot(o.b.x-o.a.x,o.b.y-o.a.y),f=Math.max(1,Math.ceil(d/9));for(let e=0;e<=f;e++){let t=e/f;s.push({x:o.a.x+(o.b.x-o.a.x)*t,y:o.a.y+(o.b.y-o.a.y)*t,a:1})}for(let e=1;e<=u;e++){let n=e/u,r=o.to+c*i*n;s.push({x:t.x+t.r*Math.cos(r),y:t.y+t.r*Math.sin(r),a:(1-n)**1.2})}return s}function Ee(e,t,n,r,i=0){let a=e.map((e,t)=>({x:e,i:t})).filter(e=>e.x<t-.5).sort((e,t)=>e.x-t.x),o=e.map((e,t)=>({x:e,i:t})).filter(e=>e.x>=t-.5).sort((e,t)=>t.x-e.x),s=[];if(o.length>a.length+1){let e=o.pop();a.push(e)}let c=(e,t)=>e.forEach((a,o)=>{let c=Math.max(3,e.length);s[a.i]={side:t,r:r-(r-n)*(o+.25+i*.5)/c}});return c(a,-1),c(o,1),s}function De(e){let t=[],n=[],r=[],i=Math.PI*2,a=0;return e.forEach((o,s)=>{let c=e[s+1],l=e[s-1],u=(c?c.x>o.x:!l||l.x>o.x)?-1:1,d=c?we(o,c,u,!0):null;r.push(t.length);let f=l?a:d.from-u*2.7,p=d?((d.from-f)*u%i+i)%i:2.7,m=Math.max(4,Math.ceil(o.r*p/5));for(let e=0;e<=m;e++){let r=e/m,i=f+u*p*r;t.push({x:o.x+o.r*Math.cos(i),y:o.y+o.r*Math.sin(i),a:l?c?1:(1-r)**1.2:r**1.3}),n.push(s)}if(!d)return;let h=Math.max(2,Math.ceil(Math.hypot(d.b.x-d.a.x,d.b.y-d.a.y)/8));for(let e=1;e<h;e++){let r=e/h;t.push({x:d.a.x+(d.b.x-d.a.x)*r,y:d.a.y+(d.b.y-d.a.y)*r,a:1}),n.push(s+r)}a=d.to}),r.push(t.length-1),{pts:t,mix:n,legs:r}}function Oe(e,t,n){let r=e=>{let t=/^#?([0-9a-f]{6})$/i.exec(e.trim()),n=t?parseInt(t[1],16):0x999999;return[n>>16,n>>8&255,n&255]},i=r(e),a=r(t);return`rgb(`+i.map((e,t)=>Math.round(e+(a[t]-e)*n)).join(` `)+`)`}function ke(e,t,n,r){let i=Math.min(t.length-1,Math.ceil(n)),a=``,o=!1;for(let s=0;s<i;s++){let i=t[s],c=t[s+1],[l,u]=r(s),d=Math.round((i.a+c.a)/2*u*16)/16,f=d?l+d:``,p=Math.min(1,n-s);f!==a&&(o&&e.stroke(),o=!!f,a=f,f&&(e.beginPath(),e.strokeStyle=l,e.globalAlpha=d,e.moveTo(i.x,i.y))),f&&e.lineTo(i.x+(c.x-i.x)*p,i.y+(c.y-i.y)*p)}o&&e.stroke()}function Ae(e,t,n,r){e.lineCap=`butt`,e.lineJoin=`round`;for(let i of t){let t=i.pts.length-1;if(e.lineWidth=i.sure?2.1:1.4,ke(e,i.pts,n*t,()=>[i.color,(i.sure?.95:.62)*i.near]),r==null)continue;let a=(r+i.at)%1*(t+24)-12;e.lineWidth=2.4,ke(e,i.pts,n*t,e=>{let t=Math.abs(e-a);return[`#fff`,t<9?(1-t/9)**1.6*.9*i.near:0]})}e.globalAlpha=1}function je(e,t,n,r,i){if(e.lineCap=`butt`,e.lineJoin=`round`,e.lineWidth=2.4,ke(e,t,r*(t.length-1),e=>[n[e],i==null||e<=i?1:.3]),i!=null&&i<t.length-1){let n=Math.floor(i),r=i-n,a=t[n],o=t[n+1],s=a.x+(o.x-a.x)*r,c=a.y+(o.y-a.y)*r;e.fillStyle=`#fff`,e.globalAlpha=.28,e.beginPath(),e.arc(s,c,8,0,7),e.fill(),e.globalAlpha=1,e.beginPath(),e.arc(s,c,3.6,0,7),e.fill()}e.globalAlpha=1}function Me(e){let t=e.clientWidth,n=e.clientHeight,r=Math.min(2,window.devicePixelRatio||1);if(!t||!n)return null;(e.width!==Math.round(t*r)||e.height!==Math.round(n*r))&&(e.width=Math.round(t*r),e.height=Math.round(n*r));let i=e.getContext(`2d`);return i?(i.setTransform(r,0,0,r,0,0),i.clearRect(0,0,t,n),i):null}function Ne(e,n=[],r=!0){let i=new Set(n),a=e.filter(e=>O(e.id)).map(e=>({...e,st:null})),o=0,s={sc:O(a[0]?.id||``)||O(`bossa`),dec:null,adv:0,seenOk:r,done:!a.length,give(){}};return s.next=async(e=1)=>{let n=[];for(;n.length<e&&o<a.length;){let e=a[o];if(e.n<=0){o++;continue}let s=null,c=e.face?Z(e.id):null;if(e.face=!1,c&&!i.has(t(c)))s=c;else if(e.st=e.st||D({sc:e.id,strict:!0,seenOk:r,exclude:[...i]}),[s=null]=await e.st.next(1),!s){e.st.done?o++:e.n-=.25;continue}i.has(t(s))||(i.add(t(s)),e.n--,n.push({...s,why:e.why}))}return(o>=a.length||a.slice(o).every(e=>e.n<=0))&&(s.done=!0),n},s}var Pe=40;function Fe(e,t,i=null){let a=h(`div`,`sh-pad ra-pick`),o=h(`div`,`stick`),s=h(`input`,`gs-in`),d=h(`div`,`gs-res`);s.type=`search`,s.placeholder=n(`Un genre, un pays, un artiste…`),s.enterKeyHint=`search`,s.autocapitalize=`none`,s.autocomplete=`off`,s.spellcheck=!1,s.setAttribute(`aria-label`,e),o.appendChild(s),a.append(h(`h2`,`sh-h`,e),o,d);let f=J().sort((e,t)=>M(t)-M(e)).slice(0,Pe),p=()=>{let e=s.value.trim(),a=e?C(e).map(e=>e.id).filter(q).slice(0,Pe):f;if(d.textContent=``,i&&!e){let e=u(`gs-row`,null,()=>{r(),i.act()}),t=h(`div`);t.append(h(`b`,``,i.name),h(`span`,``,i.sub)),e.append(Q(i.id,160),t),d.appendChild(e)}a.forEach(e=>{let n=u(`gs-row`,null,()=>{r(),t(e)}),i=h(`div`);i.append(h(`b`,``,V(e).nom),h(`span`,``,be(e))),n.append(Q(e,160),i),d.appendChild(n)}),a.length||d.appendChild(h(`p`,`empty sm`,n(`Aucun genre trouvé.`)))};s.addEventListener(`input`,p),s.addEventListener(`keydown`,e=>{e.key===`Enter`&&d.querySelector(`.gs-row`)?.click()}),p(),l(a,{tall:!0,find:!0,closeButton:!0}),matchMedia(`(hover: hover) and (pointer: fine)`).matches&&c(s)}var Ie=(e,t)=>location.origin+location.pathname.replace(/[^/]*$/,``)+`#chemin=`+e+`,`+t,Le=()=>[`playing`,`starting`,`loading`,`flip`].includes(y.state),Re=4,ze=1100;function Be(e,t,r,i){let s=()=>{},c=(e,t)=>{s(),s=l(e,t)};return s=l(t,r),()=>s();function l(t,r){i([t,r]);let s=V(t),l=V(r),d=fe(t,r)||[],x=d.map(e=>e.id),S=`fil:`+t+`,`+r,C={kind:`trail`,key:S,label:s.nom+` → `+l.nom},ne=()=>V(t).nom+` → `+V(r).nom,T=x.map(Z),E=T.filter(e=>!!e),D=[],O=0,k=!1;e.body.className=`ra-body in-fil`,e.body.scrollTop=0;let A=a(`ib`,f.share,n(`Partager`),async()=>{let e=Ie(t,r),i=n(`De {0} à {1} en {2} disques`,{0:s.nom,1:l.nom,2:x.length});try{if(navigator.share){await navigator.share({title:i,text:i,url:e});return}}catch(e){if(e?.name===`AbortError`)return}try{await navigator.clipboard.writeText(e),g(n(`Lien copié`))}catch{prompt(n(`Copie ce lien :`),e)}});A.disabled=!x.length,e.top.replaceChildren(...e.lead(),h(`span`,`ra-gap`),u(`pill`,n(`Au hasard`),()=>c(...he())),A);let j=h(`h1`,`ra-ends`),ae=(e,t,n)=>{let r=u(`ra-end`,null,()=>Fe(t,n));return r.appendChild(h(`span`,``,e)),r.insertAdjacentHTML(`beforeend`,f.down),r};j.append(ae(s.nom,n(`Départ`),e=>{e!==r&&c(e,r)}),ae(l.nom,n(`Arrivée`),e=>{e!==t&&c(t,e)})),j.tabIndex=-1;let M=new Set(x.map(e=>V(e).pays)).size;if(!x.length)return e.body.replaceChildren(j,h(`p`,`ra-none`,n(`Aucun lien connu entre ces deux genres.`))),e.foot.replaceChildren(),e.foot.className=`ra-foot off`,e.glow(null),()=>{};let N=h(`div`,`ra-chain`),P=h(`canvas`);P.setAttribute(`aria-hidden`,`true`),N.appendChild(P);let oe=e=>{let t=T.slice(e).filter(e=>!!e);t.length&&te(S,{al:t[0],ctx:C,queue:t.slice(1)})},se=d.map((t,r)=>{let i=V(t.id),a=h(`div`,`ra-step `+(r%2?`r`:`l`)),o=T[r],s=u(`ra-sd`,null,()=>{o&&y.al===o&&Le()?R.click():oe(r)}),c=u(`ra-st`,null,()=>e.see(t.id));s.appendChild(Q(t.id,300)),s.setAttribute(`aria-label`,o?n(`Écouter`)+` : `+o.t+`, `+o.a:i.nom),s.disabled=!o,t.via&&c.appendChild(h(`small`,``,t.via===`down`?n(`a donné`):n(`vient de`)));let l=h(`b`),d=i.nom.search(/[^\s-]+$/),p=i.nom.length-d>12?i.nom.length-2:d,m=h(`span`,`nw`,i.nom.slice(p));return m.insertAdjacentHTML(`beforeend`,f.right),l.append(i.nom.slice(0,p),m),c.append(l,h(`span`,``,be(t.id))),a.append(s,c),N.appendChild(a),a});e.body.replaceChildren(j,h(`p`,`ra-sum`,[o(x.length,`{n} disque`,`{n} disques`),o(M,`un seul pays`,`{n} pays`)].join(` · `)),N,m(`ra-src`,n(`D'après Wikipédia`)+` · CC BY-SA`,Ce)),e.foot.className=`ra-foot`;let F=u(`ra-cov`,null,()=>{let e=B()||E[0];e&&w(e,{ctx:C})}),I=h(`div`,`ra-tx`),L=h(`i`),R=u(`ra-play cop`,null);R.appendChild(L),ie(R,S,ne(),()=>E[0]?{al:E[0],ctx:C,queue:E.slice(1)}:null,L),R.disabled=!E.length,e.foot.replaceChildren(F,I,a(`ib`,f.crate,n(`Remplir le bac`),()=>{re({label:ne,kick:()=>o(x.length,`{n} genre`,`{n} genres`),stream:e=>Ne(x.map(e=>({id:e,n:Re,face:!0,why:V(e).nom+` · `+be(e)})),e)}),b.go(`bac`)}),R);let z=()=>y.ctx?.key===S,B=()=>z()&&y.al&&y.state!==`end`&&T[T.indexOf(y.al)]||null,ce=null,H=-1,U=-1e5,W=()=>{let t=B()||E[0];if(!t)return;let r=z()&&Le()&&y.al===t;t!==ce&&(ce=t,F.replaceChildren(p(t)),F.setAttribute(`aria-label`,n(`Fiche du disque`)+` : `+t.t),e.glow(t.cover||null),ee(t)),I.replaceChildren(h(`b`,``,t.t),h(`span`,``,r?n(`Extrait 30 s`)+` · `+t.a:t.a+(t.year?` · `+t.year:``)),xe(t));let i=z()&&y.state!==`end`&&y.al?T.indexOf(y.al):-1;if(se.forEach((e,t)=>e.classList.toggle(`on`,t===i)),N.classList.toggle(`live`,i>=0),i!==H&&(H=i,i>0&&performance.now()-U>4e3)){let t=se[i].offsetTop+N.offsetTop-e.body.clientHeight*.34;e.body.scrollTo({top:t,behavior:$()?`auto`:`smooth`})}Y()},G=[],le=[],K=[],ue=performance.now(),q=x.map(e=>V(e).color),J=()=>{let e=N.getBoundingClientRect(),t=e.width?N.offsetWidth/e.width:1,n=se.map(n=>{let r=n.querySelector(`.ra-d`).getBoundingClientRect();return{x:(r.left+r.width/2-e.left)*t,y:(r.top+r.height/2-e.top)*t,r:r.width/2*t*.87}});if(!n[0]?.r)return;let r=De(n);G=r.pts,le=r.legs,K=r.mix.map(e=>{let t=Math.min(q.length-1,Math.floor(e));return Oe(q[t],q[Math.min(q.length-1,t+1)],e-t)})},Y=()=>{!O&&!k&&(O=requestAnimationFrame(de))},de=e=>{O=0;let t=$()?1:Math.min(1,Math.max(0,(e-ue-60)/ze)),n=Me(P),r=H;if(!n||!G.length)return;let i=null;if(r>=0){let e=_(),t=e.d>0&&y.started?Math.min(1,e.t/e.d):0,n=le[r];i=n+((le[r+1]??G.length-1)-n)*t}je(n,G,K,1-(1-t)**3,i),(t<1||r>=0&&y.state===`playing`)&&Y()},X=typeof ResizeObserver==`function`?new ResizeObserver(()=>{J(),Y()}):null;X?.observe(N),J(),W(),Y();let pe=()=>{U=performance.now()};return[`pointerdown`,`wheel`,`touchmove`].forEach(t=>e.body.addEventListener(t,pe,{passive:!0})),D.push(()=>[`pointerdown`,`wheel`,`touchmove`].forEach(t=>e.body.removeEventListener(t,pe))),D.push(v(`state`,W),v(`load`,W),v(`track`,W),()=>X?.disconnect()),j.focus({preventScroll:!0}),()=>{k=!0,cancelAnimationFrame(O),D.forEach(e=>e())}}}var Ve=24,He=640,Ue=520,We=null,Ge=()=>[`playing`,`starting`,`loading`,`flip`].includes(y.state),Ke=e=>({kind:O(e)?.world?`world`:`scene`,label:V(e)?.nom||``}),qe=e=>{let t=[];return e.forEach((e,n)=>{n%2?t.push(e):t.unshift(e)}),t};function Je(t,i){let s=[t,y.al?.sc,e.lastSc].find(e=>!!e&&q(e)&&!!V(e))||`soul`;if(We){r(),i?We.tie(...i):We.go(s);return}let c=[],d=()=>{},g=``,_=null,S=()=>{let e=c.pop();return e?.(),!!e},C=T(`ra`,n(`Racines`),{back:S,closed:()=>{d(),j.forEach(e=>e()),We=null}}),re=C.w,E=x(re,`racines`),D=h(`header`,`ra-top`),O=h(`div`,`ra-body`),k=h(`footer`,`ra-foot`);re.append(D,O,k);let A=()=>re.classList.toggle(`playing`,y.state===`playing`),j=[v(`state`,A),v(`load`,A)];A();let ae=()=>{let e=[a(`ib`,f.x,n(`Fermer`),()=>C.close())];return c.length&&e.push(a(`ib`,f.left,n(`Retour`),()=>{S()})),e},M=e=>{let t=Z(e),r=V(e);if(k.className=`ra-foot`,k.replaceChildren(),_&&(_.onclick=null),!t)return k.append(h(`p`,`ra-none`,n(`Pas encore de disque vérifié pour ce genre.`)),u(`pill`,n(`Voir la fiche`),()=>ne(e))),()=>{};let i=u(`ra-cov`,null,()=>w(t,{ctx:Ke(e)}));i.appendChild(p(t)),i.setAttribute(`aria-label`,n(`Fiche du disque`)+` : `+t.t);let o=h(`div`,`ra-tx`),s=h(`span`);o.append(h(`b`,``,t.t),s,xe(t));let c=h(`i`),l=u(`ra-play cop`,null);l.appendChild(c),ie(l,`ra:`+e,t.t,()=>({al:t,ctx:Ke(e)}),c),k.append(i,o,a(`ib`,f.crate,n(`Remplir le bac`)+` : `+r.nom,()=>b.bac(e,null)),l),_&&(_.onclick=()=>l.click());let d=()=>{_?.classList.toggle(`mine`,y.al===t),s.textContent=y.al===t&&Ge()?n(`Extrait 30 s`)+` · `+t.a:t.a+(t.year?` · `+t.year:``)};d(),ee(t);let m=v(`state`,d),g=v(`load`,d);return()=>{m(),g()}},N=(e,t=null)=>{d();let r=g,i=_?.isConnected?_.firstElementChild.getBoundingClientRect():null,s=V(e);g=e,O.className=`ra-body in-tree`;let c=u(`pill ra-tie`,null,()=>{let t=pe(e);P(()=>F(t||e,t?e:K(e)[0]?.id||`techno`))});c.innerHTML=f.thread,c.appendChild(h(`span`,``,n(`Relier deux genres`))),c.setAttribute(`aria-label`,n(`Relier deux genres`)),D.replaceChildren(...ae(),h(`span`,`ra-gap`),c,a(`ib`,f.search,n(`Chercher un genre`),()=>Fe(n(`Racines`),e=>oe(e))));let l=h(`h1`,`ra-h`,s.nom),p=u(`ra-where`,be(e),()=>ne(e));l.tabIndex=-1,p.insertAdjacentHTML(`beforeend`,f.right),p.setAttribute(`aria-label`,n(`Voir la fiche`)+` : `+s.nom);let ee=h(`div`,`ra-head`),b=h(`div`,`ra-map`),x=h(`canvas`),te=h(`div`,`ra-mid`);ee.append(l,p),x.setAttribute(`aria-hidden`,`true`);let S=le(e),C=ue(e),w=K(e),re=[...w.filter(e=>e.id===r),...w.filter(e=>e.id!==r)].slice(0,Ve),T=e=>{let t=u(`ra-g`,null,()=>oe(e.id,t));return t.append(h(`b`,``,V(e.id).nom),Q(e.id,160)),t.dataset.id=e.id,e.sure&&(t.dataset.sure=`1`),t},ie=(e,t)=>{let n=h(`div`,`ra-row `+e);return n.append(...qe(t)),Se(n),n},k=e=>{let t=h(`span`,`ra-g old`);return t.append(h(`b`,``,e),h(`i`,`ra-d none`)),t},A=ie(`up`,[...[...S.filter(e=>e.id===r),...S.filter(e=>e.id!==r)].map(T),...C.map(k)]),j=ie(`down`,re.map(T)),N=h(`section`,`ra-sec up`),I=h(`section`,`ra-sec down`);N.append(h(`h2`,``,S.length||C.length?n(`Vient de`):n(`Tout commence ici`)),A);let L=w.length?u(`ra-all`,o(w.length,`A donné {n} genre`,`A donné {n} genres`),()=>se(e)):h(`h2`,``,n(`Rien après, pour l'instant`));w.length&&L.insertAdjacentHTML(`beforeend`,f.right),I.append(L,j);let R=u(`ra-rec`,null);_=R,R.appendChild(Q(e,480));let z=Z(e),B=R.firstElementChild.querySelector(`img`);if(B){let t=Q(e,160).querySelector(`img`);B.before(t)}R.setAttribute(`aria-label`,z?n(`Écouter`)+` : `+z.t:s.nom),z||(R.disabled=!0),te.appendChild(R);let ce=m(`ra-src`,n(`D'après Wikipédia`)+` · CC BY-SA`,Ce);b.append(x,N,te,I),O.replaceChildren(ee,b,ce);let H=M(e);E(z?.cover||null),O.scrollTop=0;let U=()=>{let e=b.clientHeight-N.offsetHeight-I.offsetHeight;b.style.setProperty(`--rec`,Math.round(Math.max(104,Math.min(b.clientWidth*.56,e*.74,270)))+`px`)},W=e=>{let t=e.children[Math.ceil((e.children.length-1)/2)];t&&(e.scrollLeft=t.offsetLeft+t.offsetWidth/2-e.clientWidth/2)},G=[],q=0,J=0,Y=performance.now(),de=()=>{let e=b.getBoundingClientRect(),t=e.width?b.offsetWidth/e.width:1,n=(n,r)=>{let i=n.getBoundingClientRect();return{x:(i.left+i.width/2-e.left)*t,y:(i.top+i.height/2-e.top)*t,r:i.width/2*t*r}},r=n(R.firstElementChild,1),i=r.r,a=e.width*t;if(G=[],i)for(let[e,t]of[[A,!0],[j,!1]]){let o=[...e.children].map(e=>({g:e,...n(e.querySelector(`.ra-d`),.86)})).filter(e=>e.x>-e.r*.4&&e.x<a+e.r*.4),s=Ee(o.map(e=>e.x),r.x,i*.755,i*.985,+!t);o.forEach((e,n)=>{let i={x:r.x,y:r.y,r:s[n].r},o=e.g.dataset.id||``,c=o?V(o).color:`rgb(255 255 255 / .8)`;G.push({near:.3+.7*Math.max(0,Math.min(1,(Math.min(e.x,a-e.x)+e.r*.4)/(e.r*1.8))),pts:t?Te(e,i,s[n].side,1.5,2.5):Te(i,e,s[n].side,2.2,1.5),color:c,sure:!!e.g.dataset.sure,at:n*.23+(t?0:.45)})})}},X=()=>{q||(q=requestAnimationFrame(fe))},fe=e=>{q=0;let t=$()?1:Math.min(1,Math.max(0,(e-Y-60)/He)),n=y.state===`playing`&&!$()&&y.al===z;if(t>=1&&n&&e-J<30){X();return}J=e;let r=Me(x);r&&Ae(r,G,1-(1-t)**3,n?e/2900:null),(t<1||n)&&X()},me=()=>{de(),X()},he=()=>{U(),de(),X()};U(),W(A),W(j),de(),X(),A.addEventListener(`scroll`,me,{passive:!0}),j.addEventListener(`scroll`,me,{passive:!0});let ge=typeof ResizeObserver==`function`?new ResizeObserver(he):null;ge?.observe(b);let _e=v(`state`,X);if(d=()=>{cancelAnimationFrame(q),q=1,ge?.disconnect(),_e(),H()},r&&r!==e&&!$()){let e=[...A.children,...j.children].find(e=>e.dataset.id===r)?.querySelector(`.ra-d`);t&&Ye(b,t,R.firstElementChild),e&&i&&Ye(b,i,e)}O.classList.toggle(`fresh`,!$()),l.focus({preventScroll:!0})},P=e=>{let t=g;c.push(()=>N(t)),c.length>60&&c.shift(),e()},oe=(e,t)=>{if(e===g&&O.classList.contains(`in-tree`))return;let n=t?.querySelector(`.ra-d`)?.getBoundingClientRect()||null,r=Z(e),i=!!g&&Ge()&&!!y.al&&y.al===Z(g),a=()=>N(e,n);g?P(a):a(),i&&r&&te(`ra:`+e,{al:r,ctx:Ke(e)})},se=e=>{let t=h(`div`,`sh-pad ra-pick`),i=K(e),a=h(`div`,`gs-res`);t.append(h(`h2`,`sh-h`,o(i.length,`{0} a donné {n} genre`,`{0} a donné {n} genres`,{0:V(e).nom})),a),i.forEach(e=>{let t=u(`gs-row`,null,()=>{r(),oe(e.id)}),n=h(`div`);n.append(h(`b`,``,V(e.id).nom),h(`span`,``,be(e.id))),t.append(Q(e.id,160),n),a.appendChild(t)}),t.appendChild(m(`src`,n(`D'après Wikipédia`)+` · CC BY-SA ↗`,Ce)),l(t,{tall:!0,closeButton:!0})},F=(e,t)=>{d(),_=null,d=Be({top:D,body:O,foot:k,lead:ae,glow:E,see:e=>{c.push(()=>F(...L())),R(e)}},e,t,e=>{I=e})},I=[``,``],L=()=>I,R=e=>{g=``,N(e)};We={go:e=>oe(e),tie:(e,t)=>{g?P(()=>F(e,t)):F(e,t)}},i?F(...i):N(s)}function Ye(e,t,n){let r=e.getBoundingClientRect(),i=n.getBoundingClientRect();if(!i.width||i.right<r.left-40||i.left>r.right+40)return;let a=n.cloneNode(!0);a.classList.add(`fly`),Object.assign(a.style,{left:i.left-r.left+`px`,top:i.top-r.top+`px`,width:i.width+`px`}),e.appendChild(a),n.style.visibility=`hidden`,a.animate([{transform:`translate(${t.left+t.width/2-i.left-i.width/2}px,${t.top+t.height/2-i.top-i.height/2}px) scale(${t.width/i.width})`},{transform:`none`}],{duration:Ue,easing:`cubic-bezier(.32,.72,0,1)`}),setTimeout(()=>{a.remove(),n.style.visibility=``},Ue)}function Xe(e){if(!q(e))return null;let t=le(e),i=K(e),a=t.length+ue(e).length;if(!a&&!i.length)return null;let s=u(`ra-line`,null,()=>{r(),Je(e)}),c=h(`i`,`ra-stack`),l=h(`div`);return[...t,...i].filter(e=>Z(e.id)).slice(0,3).forEach(e=>c.appendChild(Q(e.id,160))),l.append(h(`b`,``,n(`Racines`)),h(`span`,``,[a?o(a,`{n} origine`,`{n} origines`):``,i.length?o(i.length,`{n} descendant`,`{n} descendants`):``].filter(Boolean).join(` · `))),s.append(c,l),s.insertAdjacentHTML(`beforeend`,f.right),s}export{$ as a,ye as c,J as d,me as f,W as g,Ke as genreCtx,q as h,xe as i,be as l,H as m,Ne as n,Q as o,Je as openRacines,V as p,Me as r,Xe as rootsRow,Se as s,Fe as t,Z as u};
