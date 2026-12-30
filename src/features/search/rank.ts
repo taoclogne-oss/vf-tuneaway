@@ -5,7 +5,7 @@ import {t as T} from "../../i18n/i18n";
 import {FAMILIES} from "../../data/mondial";
 import type {CatArtist, CatHits, SearchHit} from "../atlas/ui-atlas";
 
-const words = (s: string) => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+export const words = (s: string) => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 /** 5 = le nom entier · 4 = il commence par ces mots · 3 = il commence ainsi (mot pas fini) · 2 = ces mots sont dedans · 1 = un autre de ses mots commence ainsi · 0 = rien */
 export function likeness(name: string, q: string): number {
   const k = ukey(q), n = ukey(name); if (!k || !n) return 0; if (n === k) return 5;
@@ -16,10 +16,12 @@ export function likeness(name: string, q: string): number {
   }
   return best;
 }
+/** un genre se cherche par son nom affiché ou par son nom d'origine : « fado » trouve ファド */
+export const genreLike = (g: {nom: string; nom0?: string}, q: string) => Math.max(likeness(g.nom, q), g.nom0 && g.nom0 !== g.nom ? likeness(g.nom0, q) : 0);
 /** à ressemblance proche, le plus connu gagne ; un nom complet passe devant presque tout */
 const BONUS = [0, 0, 3, 3, 6, 11];
-export const artistScore = (a: CatArtist, q: string) => a.f + BONUS[likeness(a.n, q)];
-export const genreScore = (g: SearchHit, q: string, pop: (id: string) => number) => { const l = likeness(g.nom, q); return (l ? 0 : -30) + (g.kind === "scene" ? 85 : pop(g.id)) / 4.5 + BONUS[l] + (l === 5 ? 20 : 0); };
+export const artistScore = (a: Pick<CatArtist, "n" | "f">, q: string) => a.f + BONUS[likeness(a.n, q)];
+export const genreScore = (g: Pick<SearchHit, "id" | "nom" | "nom0">, q: string, pop: (id: string) => number) => { const l = genreLike(g, q); return (l ? 0 : -30) + pop(g.id) / 4.5 + BONUS[l] + (l === 5 ? 20 : 0); };
 /** le mot tapé est celui d'une famille entière (« jazz », « rock », « rap ») */
 const ALIAS: Record<string, string> = {rap: "hiphop", latino: "latin", latina: "latin", classique: "art", classical: "art", klassik: "art", classica: "art", clasica: "art", africa: "afro", afrika: "afro"};
 export function familyFor(q: string): string | null {
@@ -35,7 +37,7 @@ export function rank(hits: CatHits, q: string, pop: (id: string) => number, fam:
   const artists = sorted(hits.artists, a => artistScore(a, q)); let genres = sorted(hits.genres, g => genreScore(g, q, pop));
   /* un genre trouvé seulement par un de ses fondateurs : la ligne de l'artiste y mène déjà, et « Ska » sous « prince » ne s'explique pas */
   if (artists.length > 3) genres = genres.filter(g => !g.who);
-  const a = artists[0], g = genres[0], la = a ? likeness(a.n, q) : 0, lg = g ? likeness(g.nom, q) : 0, L = hits.countries.find(c => likeness(c.name, q) === 5), F = fam ? null : familyFor(q); let best: Best | null = null;
+  const a = artists[0], g = genres[0], la = a ? likeness(a.n, q) : 0, lg = g ? genreLike(g, q) : 0, L = hits.countries.find(c => likeness(c.name, q) === 5), F = fam ? null : familyFor(q); let best: Best | null = null;
   if (lg === 5 && !(la === 5 && a.f > 17)) best = {k: "gen", x: g, sure: true};
   else if (L) best = {k: "cty", x: L, sure: true};
   else if (la === 5) best = {k: "art", x: a, sure: a.f > 11};
@@ -44,7 +46,7 @@ export function rank(hits: CatHits, q: string, pop: (id: string) => number, fam:
   else if (a) best = {k: "art", x: a, sure: false};
   else if (g && lg) best = {k: "gen", x: g, sure: false};
   /* un artiste trouvé à coup sûr : ses genres et ceux qui portent ce nom, pas ceux d'une ville qui commence pareil */
-  if (best?.k === "art" && best.sure) { const mine = new Set(best.x.at.map(x => x.id)); genres = genres.filter(g => likeness(g.nom, q) || mine.has(g.id)); }
+  if (best?.k === "art" && best.sure) { const mine = new Set(best.x.at.map(x => x.id)); genres = genres.filter(g => genreLike(g, q) || mine.has(g.id)); }
   const genresFirst = best?.k === "fam" || best?.k === "gen" || best?.k === "cty";
   return {best, artists: best?.k === "art" ? artists.filter(x => x !== (best as {x: CatArtist}).x) : artists, genres: best?.k === "gen" ? genres.filter(x => x !== (best as {x: SearchHit}).x) : genres, genresFirst};
 }

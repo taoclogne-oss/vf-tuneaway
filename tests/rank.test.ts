@@ -1,5 +1,5 @@
 import {describe, it, expect} from "vitest";
-import {familyFor, likeness, rank, webBeats} from "../src/features/search/rank";
+import {familyFor, genreLike, likeness, rank, webBeats} from "../src/features/search/rank";
 import type {CatArtist, CatHits, SearchHit} from "../src/features/atlas/ui-atlas";
 
 const art = (n: string, f: number, ...at: string[]): CatArtist => ({n, f, at: at.map(id => ({kind: "world" as const, id, nom: id}))});
@@ -14,6 +14,9 @@ describe("recherche : le bon résultat d'abord", () => {
   });
   it("à nom semblable, le plus connu ; l'alphabet ne décide plus", () => {
     const R = rank(hits({artists: [art("David Arkenstone", 13), art("David Bowie", 21), art("David Coverdale", 14)]}), "david", pop); expect(R.best).toMatchObject({k: "art", x: {n: "David Bowie"}}); expect(R.artists.map(a => a.n)).toEqual(["David Coverdale", "David Arkenstone"]);
+  });
+  it("appli dans une autre langue : le nom d'origine du genre trouve aussi", () => {
+    const fado = {...gen("moyen", "ファド"), nom0: "Fado"}; expect(rank(hits({artists: [art("Fadoul", 8)], genres: [fado]}), "fado", pop).best).toMatchObject({k: "gen", sure: true}); expect(genreLike(fado, "ファド")).toBe(5); expect(genreLike(gen("rare", "Morna"), "fado")).toBe(0);
   });
   it("une famille, un genre ou un pays nommé en entier passe avant un artiste qui porte ce mot", () => {
     expect(familyFor("jazz")).toBe("jazz"); expect(familyFor("Rock")).toBe("rock"); expect(familyFor("rap")).toBe("hiphop"); expect(familyFor("ja")).toBeNull(); expect(familyFor("queen")).toBeNull();

@@ -12,7 +12,7 @@ export const WORLD_ARTISTS = new Map<string, WorldArtist[]>();
 export const WORLD_LINKS = new Map<string, WorldLink>();
 /** artiste d'une des scènes signées (ukey) → son numéro Apple */
 export const SCENE_AM = new Map<string, number>();
-/** … → sa notoriété, de 0 à 25 (log2 de ses fans), quand il n'est pas dans WORLD_ARTISTS */
+/** … → sa notoriété, de 0 à 25 (log2 de ses fans) */
 export const SCENE_F = new Map<string, number>();
 let pop: (id: string) => number = () => 0;
 export const popularite = (id: string) => pop(id);
