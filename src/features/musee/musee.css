@@ -56,72 +56,118 @@
 .mu-src{font-size:var(--fs-xs);line-height:1.45;color:var(--ink-2)}
 .mu-src a{text-decoration-color:rgb(var(--lum) / .3);text-underline-offset:3px;text-decoration-thickness:1px}
 
-/* ---------- le hall : une affiche par genre, la première en grand ---------- */
-.in-hall>.mu-h1{max-width:1080px;margin:0 auto 18px;padding:0 var(--gut)}
+/* ---------- le hall : le titre et le compte, le rangement, l'étagère, la légende du disque tiré, puis une salle par casier ---------- */
+.mu-body.in-hall{padding-top:calc(var(--st) + 62px)}
+.mu-hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;max-width:1080px;margin:0 auto 12px;padding:0 var(--gut)}
+.mu-hd .mu-h1{font-size:clamp(38px,11vw,54px)}
+.mu-all{flex:none;font-size:var(--fs-sm);font-weight:560;color:var(--ink-soft)}
 .mu-find{max-width:1080px;margin:0 auto;padding:0 var(--gut) 14px}
+.mu-find[hidden]{display:none}
 .mu-find .gs-in{margin-top:0}
-.mu-tabs{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:10px;padding:3px;border-radius:var(--r-pill);background:var(--fill-1)}
-.mu-tabs[hidden]{display:none}
-.mu-tab{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:42px;padding:0 10px;border-radius:var(--r-pill);font-size:var(--fs-sm);line-height:1.15;color:var(--ink-soft);transition:background-color .2s,color .2s}
-.mu-tab b{min-width:0;overflow:hidden;white-space:nowrap;font-weight:600}
-.mu-tab.fit3{padding-top:4px;padding-bottom:5px}.mu-tab.fit3 b{white-space:normal;text-wrap:balance;text-align:center}
-.mu-tab i{font-size:var(--fs-xs);color:var(--ink-2)}
-.mu-tab.on{color:var(--ink);background:var(--lens);box-shadow:var(--lens-rim)}
-.mu-zones{max-width:1080px;margin:0 auto 18px}
-.mu-chips{display:flex;gap:7px;padding:0 var(--gut);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
-.mu-chips::-webkit-scrollbar{display:none}
-.mu-chips .chip{flex:none;min-height:38px;padding:0 15px;font-size:var(--fs-sm);font-weight:560;white-space:nowrap}
-.mu-chips .chip.on{background:var(--ink);color:var(--bg);font-weight:640}
-.mu-chips .chip:disabled{opacity:.36}
-.mu-hall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px;max-width:1080px;margin:0 auto;padding:0 12px}
-.mu-card{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:232px;border-radius:30px;overflow:hidden;background:var(--fill-1);color:#fff;text-align:left;transition:transform var(--dur-fast) var(--ease-out),opacity .2s}
-.mu-card:active,.mu-wdoor:active,.mu-go:active{transform:scale(.98)}
+.mu-top .mu-seek{margin-left:auto}
+.seg.mu-sort{max-width:calc(1080px - 2 * var(--gut));margin-bottom:8px}
+@media (min-width:1080px){.seg.mu-sort{margin-left:auto;margin-right:auto}}
+.mu-sort button{flex:1 1 0}
+.et{position:relative;max-width:calc(1080px - 2 * var(--gut));margin:0 var(--gut);touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media (min-width:1080px){.et{margin:0 auto}}
+.et-cv{position:absolute;left:0;top:0;pointer-events:none}
+.et-bin{position:absolute;display:flex;align-items:flex-end;padding:0 0 0 6.500px;text-align:left}
+.et-bin span{height:21px;font-size:11.500px;font-weight:600;line-height:14px;white-space:nowrap;color:var(--ink-soft);transition:color .15s}
+.et-bin:active span{color:var(--ink)}
+/* le disque tiré : son image, son nom, et on l'ouvre */
+.et-cap{display:flex;align-items:center;gap:12px;width:calc(100% - 2 * var(--gut));max-width:calc(1080px - 2 * var(--gut));min-height:60px;margin:6px var(--gut) 0;padding:7px 14px 7px 7px;border-radius:18px;background:var(--fill-1);text-align:left;transition:transform var(--dur-press) var(--ease-out),background-color .2s,opacity .15s}
+@media (min-width:1080px){.et-cap{margin-left:auto;margin-right:auto}}
+.et-cap:active{transform:scale(.985);background:var(--fill-2)}
+.et-cap.wait{opacity:.55}
+.et-pic{position:relative;flex:none;width:46px;height:46px;border-radius:11px;overflow:hidden;background:var(--f,var(--fill-3))}
+.et-pic .mu-pic{width:100%;height:100%;aspect-ratio:1!important;background:none}
+.et-pic .mu-none{display:none}
+.et-pic .mu-pic img,.mu-tp .mu-pic img{object-fit:cover;object-position:50% 20%}
+.et-tx{flex:1;min-width:0}
+.et-tx b{display:block;font-weight:680;line-height:1.2;letter-spacing:-.018em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.et-tx i{display:block;margin-top:2px;font-size:var(--fs-meta);line-height:1.25;color:var(--ink-2);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.et-cap>.mu-ic{color:var(--ink-soft)}
+.et-cap>.mu-ic svg{width:20px;height:20px}
+/* reprendre, ou par où commencer : des pochettes carrées */
+.mu-next0{max-width:1080px;margin:24px auto 0}
+.mu-next0 h2,.mu-rh h2{font:740 var(--fs-h2)/1.05 var(--disp);font-stretch:var(--semi);letter-spacing:-.045em}
+.mu-next0 h2{padding:0 var(--gut)}
+.mu-again{display:flex;gap:10px;margin-top:12px;padding:0 var(--gut);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding:0 var(--gut)}
+.mu-again::-webkit-scrollbar{display:none}
+.mu-tile{flex:none;width:128px;text-align:left;scroll-snap-align:start;transition:transform var(--dur-press) var(--ease-out),opacity .2s}
+.mu-tile:active{transform:scale(.965)}
+.mu-tile.wait{opacity:.55}
+.mu-tp{display:block;border-radius:16px;overflow:hidden}
+.mu-tp .mu-pic{aspect-ratio:1!important}
+.mu-tile b{display:block;margin-top:8px;font-weight:660;line-height:1.15;letter-spacing:-.018em;overflow-wrap:anywhere}
+.mu-tile .mu-prog{margin-top:7px}
+/* une salle : son nom, ce qu'on y a lu, ses parcours, puis ses histoires en rangées de trois qu'on pousse du doigt */
+.mu-room{max-width:1080px;margin:0 auto;padding-top:36px}
+.mu-rh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:0 var(--gut)}
+.mu-rn{flex:none;font-size:var(--fs-sm);font-weight:560;color:var(--ink-2)}
+.mu-hall{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:14px;padding:0 var(--gut)}
+.mu-card{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-width:0;min-height:146px;border-radius:22px;overflow:hidden;background:var(--fill-1);color:#fff;text-align:left;transition:transform var(--dur-fast) var(--ease-out),opacity .2s}
+.mu-card.wide{grid-column:span 2;min-height:188px}
+.mu-card:active,.mu-wdoor:active,.mu-go:active{transform:scale(.975)}
 .mu-card.wait,.mu-row.wait,.mu-go.wait{opacity:.55}
 .mu-card .mu-stage{position:absolute;inset:0;z-index:-1}
 .mu-card .mu-frame{height:100%;border-radius:0}
 .mu-card .mu-pic{height:100%;aspect-ratio:auto!important}
 .mu-card .mu-pic img{object-fit:cover;object-position:50% 20%}
-.mu-card .mu-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0 / .04),rgb(0 0 0 / .30) 34%,rgb(0 0 0 / .84) 88%)}
-.mu-card::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 .5px 0 rgb(255 255 255 / .34),inset 0 0 0 .5px rgb(255 255 255 / .14);pointer-events:none}
+.mu-card .mu-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0 / 0) 30%,rgb(0 0 0 / .46) 58%,rgb(0 0 0 / .86))}
+/* la grande carte porte une phrase : l'ombre monte plus haut */
+.mu-card.wide .mu-stage::after{background:linear-gradient(rgb(0 0 0 / 0) 8%,rgb(0 0 0 / .52) 46%,rgb(0 0 0 / .9))}
+.mu-card::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 .5px rgb(255 255 255 / .16);pointer-events:none}
 .mu-ct{display:flex;flex-direction:column;min-width:0;width:100%}
-.mu-card .mu-ct{padding:20px 20px 19px}
-.mu-card .mu-when{color:rgb(255 255 255 / .84);font-size:var(--fs-xs)}
-.mu-name{margin-top:2px;font:780 38px/.96 var(--disp);font-stretch:var(--wide);letter-spacing:-.058em;overflow-wrap:break-word;hyphens:auto;text-wrap:balance}
-.mu-prom{max-width:34em;margin-top:8px;font-size:15px;line-height:1.36;color:rgb(255 255 255 / .9);text-wrap:pretty}
-.mu-card .mu-meta{margin-top:7px;font-size:var(--fs-2xs);color:rgb(255 255 255 / .72)}
-.mu-prog{display:block;height:3.5px;margin-top:12px;border-radius:2px;overflow:hidden;background:rgb(255 255 255 / .28)}
+.mu-card .mu-ct{padding:12px 14px 13px}
+.mu-name{font:740 clamp(17px,5.100vw,20px)/1.02 var(--disp);font-stretch:var(--semi);letter-spacing:-.036em;overflow-wrap:break-word;hyphens:auto;text-wrap:balance}
+.wide .mu-name{font-size:30px;font-stretch:var(--wide);font-weight:770;letter-spacing:-.052em}
+.mu-prom{max-width:34em;margin-top:5px;font-size:var(--fs-sm);line-height:1.34;color:rgb(255 255 255 / .9);text-wrap:pretty}
+.mu-card .mu-meta{margin-top:4px;font-size:var(--fs-2xs);line-height:1.3;color:rgb(255 255 255 / .8)}
+.wide .mu-meta{margin-top:6px}
+.mu-prog{display:block;height:3.500px;margin-top:9px;border-radius:2px;overflow:hidden;background:rgb(255 255 255 / .28)}
 .mu-prog i{display:block;height:100%;border-radius:2px;background:var(--cop);transform-origin:0 50%}
-.mu-st{margin-top:6px;font-size:var(--fs-xs);font-weight:620}
-/* rien de commencé : la barre et la phrase restent pour les lecteurs d'écran seulement */
-.mu-card:not(.begun) :is(.mu-prog,.mu-st){position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
-@media (max-width:759px){
-  .mu-hall>.mu-card:first-child{min-height:min(112vw,58dvh)}
-  .mu-hall>.mu-card:first-child .mu-name{font-size:clamp(44px,15.4vw,78px);margin:0 0 2px -2px}
-}
+.mu-card .mu-ok{position:absolute;right:10px;top:10px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--cop);color:var(--on-cop)}
+.mu-card .mu-ok svg{width:16px;height:16px}
 .mu-void{padding-top:12px;color:var(--ink-2)}
-
-/* les histoires courtes : des lignes, l'image carrée devant */
-.mu-rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:2px 28px;max-width:1080px;margin:0 auto;padding:0 var(--gut)}
-.mu-hall+.mu-rows{padding-top:22px}
-.mu-row{display:flex;align-items:center;gap:15px;min-width:0;min-height:98px;padding:8px 0;text-align:left;transition:opacity .15s}
+.mu-rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 22px;margin-top:10px;padding:0 var(--gut)}
+.mu-rows.slide:not(.open){grid-template-columns:none;grid-template-rows:repeat(3,auto);grid-auto-flow:column;grid-auto-columns:min(84%,340px);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 var(--gut)}
+.mu-rows.slide::-webkit-scrollbar{display:none}
+.mu-rows.slide:not(.open) .mu-row{scroll-snap-align:start}
+.mu-more{margin-left:var(--gut)}
+.mu-hits>.mu-rows{margin-top:18px}
+/* une histoire courte : l'image carrée, le nom, le titre */
+.mu-row{position:relative;display:flex;align-items:center;gap:13px;min-width:0;min-height:74px;padding:6px 0;text-align:left;transition:opacity .15s}
 .mu-row:active{opacity:.55}
-.mu-row-pic{flex:none;width:82px;height:82px;border-radius:16px;overflow:hidden}
+.mu-row-pic{flex:none;width:60px;height:60px;border-radius:13px;overflow:hidden}
 .mu-row-pic .mu-pic{width:100%;height:100%}
 .mu-row-pic .mu-pic img,.mu-same-pic .mu-pic img{object-fit:cover;object-position:50% 20%}
-.mu-row-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.mu-row-tx b{font:700 var(--fs-lg)/1.12 var(--disp);font-stretch:var(--semi);letter-spacing:-.03em;overflow-wrap:anywhere}
-.mu-row-tx span{font-size:var(--fs-sm);line-height:1.32;color:var(--ink-soft)}
-.mu-row-tx i{font-size:var(--fs-xs);line-height:1.35;color:var(--ink-2)}
+.mu-row-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.mu-row-tx b{font-weight:680;line-height:1.18;letter-spacing:-.018em;overflow-wrap:anywhere}
+.mu-row-tx span{font-size:var(--fs-meta);line-height:1.28;color:var(--ink-soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mu-row-tx i{font-size:var(--fs-2xs);line-height:1.3;color:var(--ink-2);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+/* les salles, dans la barre du haut, dès que l'étagère n'est plus à l'écran */
+.mu-ix{flex:1;min-width:0;display:flex;align-items:center;gap:0;height:44px;padding:0 5px;border-radius:22px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;background:var(--glass-pic);-webkit-backdrop-filter:var(--blur-pic);backdrop-filter:var(--blur-pic);box-shadow:inset 0 .5px 0 rgb(var(--lum) / .42),inset 0 0 0 .5px rgb(var(--lum) / .15);opacity:0;transform:translateY(-10px);pointer-events:none!important;transition:opacity .2s,transform .28s var(--ease-out)}
+.mu-ix.in{opacity:1;transform:none;pointer-events:auto!important}
+.mu-ix::-webkit-scrollbar{display:none}
+.mu-ix button{flex:none;height:34px;padding:0 12px;border-radius:17px;font-size:var(--fs-sm);font-weight:600;color:var(--ink-soft);white-space:nowrap;transition:background-color .2s,color .2s}
+.mu-ix button.on{background:var(--cop);color:var(--on-cop)}
 
 /* ---------- la page d'un genre ---------- */
 .mu-body:has(>.mu-hero:first-child),.mu-body:has(>.mu-book>.mu-open:first-child){padding-top:0}
-.mu-hero{position:relative;display:flex;align-items:flex-end;height:min(122vw,66dvh,640px);color:#fff}
-.mu-hero .mu-pic{position:absolute;inset:0;width:auto;aspect-ratio:auto!important;border-radius:0;background:none;-webkit-mask:linear-gradient(#000 48%,rgb(0 0 0 / .32) 80%,transparent);mask:linear-gradient(#000 48%,rgb(0 0 0 / .32) 80%,transparent)}
+/* l'image tient en bandeau : le nom, le bouton et les premiers chapitres sont là sans faire défiler */
+.mu-hero{position:relative;display:flex;align-items:flex-end;height:calc(var(--st) + min(27dvh,232px));color:#fff}
+.mu-hero .mu-pic{position:absolute;inset:0;width:auto;aspect-ratio:auto!important;border-radius:0;background:none;-webkit-mask:linear-gradient(#000 40%,rgb(0 0 0 / .34) 76%,transparent);mask:linear-gradient(#000 40%,rgb(0 0 0 / .34) 76%,transparent)}
 .mu-hero .mu-pic::after{box-shadow:none}
 .mu-hero .mu-pic img{object-fit:cover;object-position:50% 20%}
 .mu-hero>div{position:relative;width:100%;max-width:calc(620px + 2 * var(--gut));margin:0 auto;padding:0 var(--gut)}
-.mu-hero .mu-h1{margin:4px 0 0 -3px;font-size:clamp(50px,16.6vw,104px)}
-.mu-lead{margin-top:18px;font-size:calc(var(--fs-md) + 4px);line-height:1.46;letter-spacing:-.012em;text-wrap:pretty}
+.mu-hero .mu-h1{margin:0 0 7px -2px;font-size:clamp(38px,11.6vw,72px)}
+.mu-start{margin-top:16px}
+.mu-start .mu-res{margin:0 0 12px}
+.musee .mu-start .big{margin-top:0}
+.mu-lead{margin-top:18px;font-size:calc(var(--fs-md) + 1px);line-height:1.5;letter-spacing:-.006em;text-wrap:pretty}
+.mu-know h3{margin-top:44px}
+.mu-door.mu-tour{margin-top:22px}
 .mu-lang{margin:14px 0 0;font-size:var(--fs-meta);color:var(--ink-2)}
 .mu-intro h3{margin-top:36px}
 .mu-learn{list-style:none;margin-top:6px}
@@ -143,6 +189,17 @@
 .mu-no{flex:none;width:36px;text-align:center;font:740 21px/1 var(--disp);font-stretch:var(--semi);letter-spacing:-.03em;color:var(--ink-2)}
 .mu-toc .read .mu-no{color:var(--ink)}
 .mu-toc span:nth-child(2){flex:1;min-width:0}
+/* le chemin du parcours : une station par chapitre */
+.mu-toc.mu-path{margin-top:0;border-radius:0;overflow:visible;background:none}
+.mu-path li+li::before{display:none}
+.mu-path li:not(:last-child)::after{content:"";position:absolute;left:16px;top:50%;width:2px;height:100%;background:rgb(var(--lum) / .2)}
+.mu-path li.read:not(:last-child)::after{background:var(--cop)}
+.mu-path button{gap:15px;min-height:64px;padding:8px 0}
+.mu-path button:active{background:none;opacity:.6}
+.mu-path .mu-no{position:relative;z-index:1;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--fill-2);color:var(--ink);font-size:15px;letter-spacing:0}
+.mu-path .read .mu-no{background:var(--cop);color:var(--on-cop)}
+.mu-path .mu-ok,.mu-path .mu-ok svg{width:18px;height:18px;color:inherit}
+.mu-path .here .mu-no{box-shadow:0 0 0 2.5px var(--bg),0 0 0 5px var(--cop)}
 .mu-toc i{display:block;font-size:var(--fs-xs);line-height:1.35;color:var(--ink-2)}
 .mu-toc b{display:block;font-weight:600;line-height:1.28;letter-spacing:-.014em}
 /* la promenade : six archives en mosaïque, le titre posé dessus */
@@ -292,6 +349,11 @@
 .mu-steps p{grid-column:1/-1;margin-top:14px;font-size:calc(var(--fs-md) + 1px);line-height:1.58;color:var(--ink-soft);text-wrap:pretty}
 
 /* ---------- la promenade libre ---------- */
+.mu-chips{display:flex;gap:7px;padding:0 var(--gut);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.mu-chips::-webkit-scrollbar{display:none}
+.mu-chips .chip{flex:none;min-height:38px;padding:0 15px;font-size:var(--fs-sm);font-weight:560;white-space:nowrap}
+.mu-chips .chip.on{background:var(--ink);color:var(--bg);font-weight:640}
+.mu-chips .chip:disabled{opacity:.36}
 .in-walk>.mu-h1{max-width:1100px;margin:0 auto 18px;padding:0 var(--gut);font-size:clamp(38px,11vw,64px)}
 .in-walk>.mu-when{max-width:1100px;margin:0 auto 4px;padding:0 var(--gut)}
 .mu-filters{display:flex;flex-direction:column;gap:8px;max-width:1100px;margin:0 auto}
@@ -374,18 +436,19 @@
   .mu-top{padding-left:max(14px,calc((100vw - 1080px) / 2));padding-right:max(14px,calc((100vw - 1080px) / 2))}
   .mu-top .mu-tt{max-width:560px;margin:0 auto}
   .mu-foot{padding-left:max(20px,calc((100vw - 620px) / 2));padding-right:max(20px,calc((100vw - 620px) / 2))}
-  .mu-hall>.mu-card:first-child{grid-column:1/-1;min-height:min(46vh,440px)}
-  .mu-hall>.mu-card:first-child .mu-name{font-size:84px}
-  .mu-hall,.mu-wall{padding:0 var(--gut)}
-  .mu-card{min-height:270px}
+  .mu-hall{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));padding:0 var(--gut)}
+  .mu-wall{padding:0 var(--gut)}
+  .mu-card,.mu-card.wide{min-height:190px}
+  .mu-name{font-size:24px}
+  .mu-tile{width:160px}
   .mu-fig{margin-left:-40px;margin-right:-40px}
   .mu-fig .mu-cartel{padding-left:40px;padding-right:40px}
   .mu-book>.mu-open:first-child{margin:0 calc((min(100vw,1080px) - 100%) / -2)}
   .mu-book>.mu-open:first-child .mu-cartel{padding:6px calc((min(100vw,1080px) - 620px) / 2) 0}
-  .mu-hero{height:min(62dvh,620px)}
+  .mu-hero{height:min(40dvh,380px)}
 }
 /* grand écran : l'image du chapitre sort de l'ombre sur les côtés aussi, au lieu d'être coupée net */
 @media (min-width:1100px){.mu-book>.mu-open:first-child .mu-pic{-webkit-mask-image:linear-gradient(#000 82%,rgb(0 0 0 / .28) 97%,transparent),linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(#000 82%,rgb(0 0 0 / .28) 97%,transparent),linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent);mask-composite:intersect}}
-@media (max-width:350px){.mu-name{font-size:32px}.mu-dates li{grid-template-columns:70px minmax(0,1fr)}.mu-dates b{font-size:18px}.mu-steps li{grid-template-columns:92px minmax(0,1fr)}}
+@media (max-width:350px){.mu-dates li{grid-template-columns:70px minmax(0,1fr)}.mu-dates b{font-size:18px}.mu-steps li{grid-template-columns:92px minmax(0,1fr)}}
 @media (hover:hover) and (pointer:fine){.mu-act:not(.on):hover,.mu-sq:not(:disabled):hover,.mu-opt:not(:disabled):not(.ok):hover,.mu-toc button:hover,.mu-go:not(.mu-rc):hover,.mu-crate:hover{background:var(--fill-3)}.mu-card .mu-pic img{transition:opacity .5s,transform .8s var(--ease-out)}.mu-card:hover .mu-pic img{transform:scale(1.035)}.mu-row:hover b,.mu-piece:hover b{color:var(--ink)}}
 @media (prefers-reduced-motion:reduce){.mu-zi,.mu-why{animation-name:viewin}.mu-card .mu-pic img{transform:none!important}}

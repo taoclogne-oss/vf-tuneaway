@@ -8,9 +8,9 @@ Ce document dit comment l'appli se dessine, pour que chaque ajout reste dans la 
 Une pièce d'écoute la nuit. La seule lampe, c'est le disque.
 
 - Le fond est noir. La pochette qui compte à cet instant (devant dans le bac, posée sur la platine, avis sous les yeux) éclaire doucement la pièce de sa propre couleur.
-- L'interface n'a presque pas de couleur : du blanc plus ou moins fort. Les couleurs viennent des pochettes.
+- Les surfaces (cartes, réglages, boutons) sont **pleines** et portent un peu de la couleur du disque (30/12, retour de Tao : « tout est blanc / transparent, tout se ressemble »). Rien n'est gris neutre quand un disque éclaire.
 - L'accent (orange, ou la couleur choisie dans les Réglages) ne sert qu'à deux choses : **l'action principale** et **ce qui est allumé**. Jamais pour décorer.
-- Le verre ne sert qu'à **ce qui flotte** : barre d'onglets, mini-lecteur, boutons posés sur une image, petits menus, messages. Le contenu, lui, n'est jamais en verre.
+- Le verre ne sert qu'à **ce qui flotte** : barre d'onglets, mini-lecteur, boutons posés sur une image, petits menus, messages. Le contenu et les boutons d'action, eux, ne sont **jamais** en verre : l'action principale est une pilule orange pleine, avec du relief (`--raise-cop`).
 
 ## Les fichiers
 
@@ -29,6 +29,7 @@ Une pièce d'écoute la nuit. La seule lampe, c'est le disque.
 
 ## Matière
 
+- **Trois surfaces pleines** : `--fill-1` (carte, ligne), `--fill-2` (bouton, champ), `--fill-3` (ce qui est choisi, la lentille). `aura.ts` (`surfaces`, `dress`) les teinte avec la couleur du disque en gardant leur contraste (testé). Un bouton qu'on peut enfoncer a son relief : `--raise`.
 - **Verre** : `--glass`, `--glass-2`, `--glass-3` + `--blur-1/2/3`. Un liseré lumineux en haut (`inset 0 .5px 0`), un trait à peine visible autour. Jamais un verre clair posé sur un autre verre clair.
 - **Le verre réagit** : la barre regarde ce qui passe dessous (`feel()` dans `dock.ts`). Du sombre : elle reste claire et prend la couleur. Une pochette claire ou un bouton plein : elle s'assombrit (`--dim`, 0 à 1), et ses noms restent lisibles. Recette : flou, puis couleur poussée (`saturate`), puis lumière baissée (`brightness`), dans cet ordre.
 - **Verre posé sur une pochette** (note, bouton lecture) : `--glass-pic` + `--blur-pic`, plus sombre que les autres.
@@ -61,7 +62,9 @@ Une seule famille, **Mona Sans** (hébergée avec l'appli) : elle change de larg
 - `.seg` (et les décennies de l'Atlas) : choix côte à côte, avec la lentille. Trop large, la rangée défile et s'éteint au bord (`.roll`, posé par `lens.ts`) : jamais un mot coupé net. `.dchip` : filtres, **le choisi est blanc**, pas orange.
 - `.lrow`, `.srow`, `.gs-row` : lignes. `.acard` + `.cov` : disque. `.es` : état vide (une icône fine, un titre, une phrase, une action).
 - Un bouton posé sur une liste qui défile (`.bac-pick-go`, `.imp-go`) a un fondu derrière lui. Un champ de recherche collé en haut (`.stick`) aussi.
-- Une fiche qui s'ouvre sur une photo (genre, artiste) : la photo va jusqu'au bord de la fiche, sans bande au-dessus.
+- **La fiche d'un genre** (30/12) : en-tête court (petite photo, nom, lieu et dates), puis TOUT DE SUITE « Sortir un disque » (orange) et « Remplir le bac », puis les disques en deux colonnes avec leur bouton lecture. L'histoire, la photo entière et les genres voisins viennent après. Règle testée par un robot : au moins deux pochettes entières et les deux gestes visibles sans faire défiler (`genre-disques`).
+- Une fiche qui s'ouvre sur une photo (artiste) : la photo va jusqu'au bord de la fiche, sans bande au-dessus.
+- **Le Musée** (30/12) : l'étagère montre les 240 histoires d'un coup d'œil (une tranche par histoire, un coffret plus épais par grand parcours, la couleur du courant). Lue = la tranche dépasse et s'allume ; commencée = elle se remplit par le bas. Trois rangements (Époque, Courant, Région), les disques volent d'un casier à l'autre.
 - `lamp(boîte, écran)` éclaire un plein écran ou une fiche avec une pochette.
 
 ## Règles qui ne se discutent pas
