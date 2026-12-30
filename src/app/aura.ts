@@ -11,8 +11,8 @@ type RGB = [number, number, number];
 type Grid = RGB[];                       // 4 × 4 couleurs, en lumière linéaire
 const N = 4, W = 96, H = 208;
 
-/** plafond de clarté (luminance relative) du fond : garde le texte secondaire (blanc à 66 %) au-dessus de 4,5:1 */
-export const LIGHT_MAX = .062;
+/** plafond de clarté (luminance relative) du fond : garde le texte secondaire (blanc à 72 %) au-dessus de 4,5:1 */
+export const LIGHT_MAX = .08;
 const lin = (v: number) => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4;
 const srgb = (v: number) => 255 * (v <= .0031308 ? v * 12.92 : 1.055 * Math.max(0, v) ** (1 / 2.4) - .055);
 const lum = (c: RGB) => .2126 * c[0] + .7152 * c[1] + .0722 * c[2];
@@ -33,7 +33,7 @@ export function gridOf(px: ArrayLike<number>, w: number, h: number): Grid {
 }
 /** couleur poussée (saturation), ramenée entre un plancher et le plafond de clarté */
 export function bound(c: RGB, max = LIGHT_MAX): RGB {
-  const L = lum(c); let o = c.map(v => Math.max(0, L + (v - L) * 1.35)) as RGB;
+  const L = lum(c); let o = c.map(v => Math.max(0, L + (v - L) * 1.6)) as RGB;
   const l = lum(o) || 1e-4, to = Math.min(max, Math.max(l, Math.min(.016, l * 5)));
   o = o.map(v => v * to / l) as RGB; const top = Math.max(...o);
   return top > .34 ? o.map(v => v * .34 / top) as RGB : o;      // un bleu ou un rouge pur ne devient pas fluo
@@ -87,6 +87,23 @@ function readGrid(url: string): Promise<Grid | null> {
 /** sans pochette lisible : une lumière neutre, froide et faible */
 const NEUTRAL: Grid = Array.from({length: N * N}, (_, i) => { const k = .010 + .008 * ((i * 7) % 5) / 5; return [k * .92, k * .96, k * 1.12] as RGB; });
 
+/* ---------- les surfaces prennent la teinte du disque ----------
+   Trois couleurs pleines, de clarté fixe : seule la teinte change, le texte blanc garde donc toujours le même contraste. */
+const SURF = [.013, .052, .098];
+export function surfaces(g: Grid): string[] {
+  /* la teinte : la couleur la plus vive de la pochette l'emporte sur la moyenne, qui finit toujours marron */
+  const m: RGB = [0, 0, 0]; let k = 0;
+  for (const c of g) { const mx = Math.max(...c), s = mx ? (mx - Math.min(...c)) / mx : 0, q = .02 + s ** 3 * mx; for (let z = 0; z < 3; z++) m[z] += c[z] * q; k += q; }
+  const c = m.map(v => v / k) as RGB, L = lum(c) || 1e-4;
+  return SURF.map(to => { const o = c.map(v => (v / L * .62 + .38) * to) as RGB, l = lum(o); return "rgb(" + o.map(v => Math.round(srgb(Math.min(1, v * to / l)))).join(" ") + ")"; });
+}
+/** les surfaces de tout l'écran, ou d'une seule fiche, à la teinte de ces couleurs */
+function dress(g: Grid | null, r: HTMLElement = document.documentElement) {
+  if (document.documentElement.dataset.pal) return;
+  if (!g) { [1, 2, 3].forEach(i => r.style.removeProperty("--fill-" + i)); return; }
+  surfaces(g).forEach((c, i) => r.style.setProperty("--fill-" + (i + 1), c));
+}
+
 /* ---------- ce qui éclaire chaque écran ---------- */
 type Source = string | null;
 const src: Record<string, Source> = {}; let now = "", shown = "", wait: ReturnType<typeof setTimeout> | undefined, last = 0;
@@ -95,7 +112,7 @@ export function light(view: string, by: Pick<Album, "cover"> | string | null | u
   const u = (typeof by === "string" ? by : by && by.cover) || null; if (src[view] === u && view in src) return; src[view] = u; if (view === now) ask();
 }
 /** écran ouvert */
-export function showLight(view: string) { if (view === now) return; now = view; ask(true); }
+export function showLight(view: string) { if (view === now) return; now = view; if (view === "atlas") { dress(null); shown = ""; } ask(true); }
 /** l'écran est éclairé par la pochette la plus proche du regard pendant qu'on fait défiler ; renvoie de quoi regarder tout de suite */
 export function followLight(view: string, box: HTMLElement, sel: string): () => void {
   let t: ReturnType<typeof setTimeout> | undefined;
@@ -117,7 +134,7 @@ async function paint() {
   const box = document.getElementById("aura"); if (!box || now === "atlas") return;
   const view = now, u = sourceOf(view), key = view + "|" + (u || ""); if (key === shown) return;
   const g = (u && await readGrid(u)) || NEUTRAL; if (view !== now || u !== sourceOf(view)) return;
-  if (lay(box, g, view)) { shown = key; last = Date.now(); }
+  dress(g === NEUTRAL ? null : g); if (lay(box, g, view)) { shown = key; last = Date.now(); }
 }
 /** peint la toile cachée, puis fond l'une dans l'autre */
 function lay(box: HTMLElement, g: Grid, view: string) {
@@ -135,5 +152,5 @@ export async function paintLight(c: CanvasRenderingContext2D, w: number, h: numb
 export function lamp(box: HTMLElement, view: string): (by?: string | null) => void {
   const d = document.createElement("div"); d.className = "roomlight"; d.setAttribute("aria-hidden", "true"); d.append(document.createElement("canvas"), document.createElement("canvas")); box.prepend(d);
   let want: string | null = null;
-  return by => { const u = by || ""; if (want === u) return; want = u; void (u ? readGrid(u) : Promise.resolve(null)).then(g => { if (want === u && d.isConnected) lay(d, g || NEUTRAL, view); }); };
+  return by => { const u = by || ""; if (want === u) return; want = u; void (u ? readGrid(u) : Promise.resolve(null)).then(g => { if (want === u && d.isConnected) { dress(g, box); lay(d, g || NEUTRAL, view); } }); };
 }

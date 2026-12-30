@@ -16,7 +16,7 @@
 /* ---------- le bilan, en plein écran ---------- */
 .rc-top{flex:none;display:flex;align-items:center;gap:14px;padding:calc(var(--st) + 8px) var(--gut) 0}
 .rc-top .qz-bar{flex:1}
-.rc-top .ib{margin-right:-8px;background:none}
+.rc-top .ib{margin-right:-8px;background:none;box-shadow:none}
 .rc-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;cursor:pointer}
 .rc-body::-webkit-scrollbar{display:none}
 .rc-page{max-width:680px;margin:0 auto;padding:14px var(--gut) 28px;animation:rcin .42s var(--ease-out)}

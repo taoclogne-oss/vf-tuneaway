@@ -16,8 +16,8 @@
 .bac-title i::before{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-6.3px 0 0 -4px;border:solid currentColor;border-width:0 1.900px 1.900px 0;transform:rotate(45deg)}
 .bac-title{transition:opacity .15s}.bac-title:active{opacity:.55}
 .bac-head .kick{margin-top:-2px}
-/* le disque du jour : sa pochette, dans un bouton de verre */
-.daybadge{position:relative;flex:none;display:flex;align-items:center;gap:9px;height:46px;padding:0 16px 0 5px;border-radius:23px;font-size:var(--fs-sm);font-weight:620;background:var(--glass);-webkit-backdrop-filter:var(--blur-1);backdrop-filter:var(--blur-1);box-shadow:inset 0 .5px 0 rgb(var(--lum) / .40),inset 0 0 0 .5px rgb(var(--lum) / .13),var(--lift-1);transition:transform var(--dur-fast) var(--spring-2)}
+/* le disque du jour : sa pochette, dans son bouton */
+.daybadge{position:relative;flex:none;display:flex;align-items:center;gap:9px;height:46px;padding:0 16px 0 5px;border-radius:23px;font-size:var(--fs-sm);font-weight:620;background:var(--fill-2);box-shadow:var(--raise);transition:transform var(--dur-fast) var(--spring-2)}
 .daybadge:active{transform:scale(.95)}
 .db-art,.db-art .cov{width:36px;height:36px;flex:none;border-radius:50%;overflow:hidden}
 /* en attendant la pochette : le disque lui-même, étiquette à la couleur de sa scène */
@@ -56,8 +56,8 @@
 .bend{flex:none;display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px;padding:0 20px}
 .crow{position:relative;z-index:1;flex:none;display:flex;align-items:center;gap:10px;padding:12px 16px 16px}
 .crow .big{flex:1;width:auto;min-width:0;min-height:58px;margin:0;padding:0 14px;font-size:17px}
-.crow .rb{width:58px;height:58px;background:var(--glass);-webkit-backdrop-filter:var(--blur-1);backdrop-filter:var(--blur-1);box-shadow:inset 0 .5px 0 rgb(var(--lum) / .40),inset 0 0 0 .5px rgb(var(--lum) / .13)}
-.crow .rb.keep.on{background:var(--ink);color:var(--bg)}
+.crow .rb{width:58px;height:58px;background:var(--fill-2)}
+.crow .rb.keep.on{color:var(--copt)}
 
 /* ---------- disque du jour : fiche complète, et platine vide ---------- */
 .daycard{display:flex;gap:18px;margin:0 var(--gut)}

@@ -71,7 +71,7 @@ body.hasmini #mini{height:var(--play)}
 #mini .mp svg{width:27px;height:27px;fill:currentColor}
 /* la progression est la couture entre les deux étages */
 #mini .mbar{position:absolute;left:18px;right:18px;bottom:0;height:2px;border-radius:2px;overflow:hidden;background:rgb(var(--lum) / .16)}
-#mini .mbar i{display:block;height:100%;width:0;border-radius:2px;background:var(--ink)}
+#mini .mbar i{display:block;height:100%;width:0;border-radius:2px;background:var(--cop)}
 /* clavier ouvert : la barre laisse la place */
 body.typing #dock{visibility:hidden}
 
@@ -84,7 +84,8 @@ body.typing #dock{visibility:hidden}
 #sheet::-webkit-scrollbar{display:none}
 #sheet.on{transform:none;visibility:visible;transition:transform var(--dur-spring) var(--spring),max-height .4s var(--ease-drawer),left .4s var(--ease-drawer),right .4s var(--ease-drawer),bottom .4s var(--ease-drawer),border-radius .4s var(--ease-drawer)}
 #sheet.drag{transition:none}
-#sheet.half{max-height:62%}
+/* à demi ouverte : la moitié de l’écran, mais jamais moins que ce qu’il faut pour montrer une rangée de disques (petits téléphones) */
+#sheet.half{max-height:max(62%,min(540px,100% - var(--st) - 12px))}
 #sheet.tall,#sheet.find{--m:0px;border-radius:34px 34px 0 0;background:linear-gradient(180deg,rgb(var(--lum) / .05),rgb(var(--lum) / 0) 220px),var(--solid);-webkit-backdrop-filter:none;backdrop-filter:none;padding-bottom:calc(var(--sb) + 28px)}
 #sheet.tall{max-height:calc(100% - var(--st) - 12px)}
 /* recherche : pleine hauteur, champ collé en haut, au-dessus du clavier */

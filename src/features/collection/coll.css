@@ -70,7 +70,7 @@ i.hs-t{flex:none;font-size:var(--fs-meta);color:var(--ink-2)}
 .cbody>.togs{display:grid;grid-template-columns:1fr 1fr;max-width:440px;margin:20px auto 22px;padding:0 var(--gut)}
 .cbody>.togs .pill{height:48px;padding:0 14px}
 .cbody>.togs .pill.cop{grid-column:1/-1;height:52px;font-size:var(--fs-md)}
-.lrow>.ib{background:none;margin-right:-11px}
+.lrow>.ib{background:none;box-shadow:none;margin-right:-11px}
 .lrow>.ib svg{width:20px;height:20px;stroke:var(--ink-2)}
 
 /* =====================================================================

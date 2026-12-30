@@ -101,7 +101,7 @@
 .qz-lab{margin:28px 0 6px;font:720 var(--fs-lg)/1.2 var(--disp);font-stretch:var(--semi);letter-spacing:-.028em;color:var(--ink)}
 .fin>.qz-lab{margin:32px var(--gut) 6px}
 .qz-row{display:flex;align-items:center;gap:6px;margin:0 var(--gut)}
-.qz-row>.ib,.qz-row>.keep{background:none}
+.qz-row>.ib,.qz-row>.keep{background:none;box-shadow:none}
 .qz-rowb{flex:1;min-width:0;display:flex;align-items:center;gap:14px;padding:7px 0;text-align:left;transition:opacity .15s}
 .qz-rowb:active{opacity:.55}
 .qz-rowb .cov{flex:none;width:60px}

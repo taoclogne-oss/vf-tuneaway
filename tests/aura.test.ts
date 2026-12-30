@@ -16,7 +16,7 @@ const VIEWS = ["bac", "deck", "shop", "comm", "coll", "prof", "recap", "tq", "qu
 describe("la lumière du disque", () => {
   it.each(COVERS)("pochette %s : le texte secondaire garde 4,5:1 partout, sur tous les écrans", (_, px) => {
     const g = gridOf(px, 32, 32), out = new Uint8ClampedArray(W * H * 4);
-    for (const v of VIEWS) { field(g, out, W, H, v); let worst = 99; for (let i = 0; i < out.length; i += 4) worst = Math.min(worst, contrast([out[i], out[i + 1], out[i + 2]], .66)); expect(worst, v).toBeGreaterThanOrEqual(4.5); }
+    for (const v of VIEWS) { field(g, out, W, H, v); let worst = 99; for (let i = 0; i < out.length; i += 4) worst = Math.min(worst, contrast([out[i], out[i + 1], out[i + 2]], .72)); expect(worst, v).toBeGreaterThanOrEqual(4.5); }
   });
   it("la clarté est plafonnée, et un bleu pur ne devient pas fluo", () => {
     for (const c of [[1, 1, 1], [1, .9, 0], [0, 0, 1], [.02, .02, .02]] as [number, number, number][]) { const o = bound(c); expect(.2126 * o[0] + .7152 * o[1] + .0722 * o[2]).toBeLessThanOrEqual(LIGHT_MAX + 1e-9); expect(Math.max(...o)).toBeLessThanOrEqual(.34 + 1e-9); }

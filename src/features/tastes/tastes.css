@@ -12,7 +12,7 @@
 /* ---------- l'écran ---------- */
 .tq-top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:calc(var(--st) + 8px) var(--gut) 4px}
 .tq-top .kick{font-size:var(--fs-md);font-weight:600;color:var(--ink-soft)}
-.tq-top .ib{margin-right:-8px;background:none}
+.tq-top .ib{margin-right:-8px;background:none;box-shadow:none}
 .tq-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:12px var(--gut) 26px}
 .tq-body::-webkit-scrollbar{display:none}
 .tq-body h1{margin-left:-1px;font:770 clamp(33px,9.4vw,52px)/1 var(--disp);font-stretch:var(--wide);letter-spacing:-.052em;overflow-wrap:break-word;text-wrap:balance}
@@ -57,7 +57,7 @@
 .tq-row span:not(.kick):not(.tq-why){order:-1;margin-top:1px;font-size:var(--fs-sm);color:var(--ink-soft)}
 .tq-row .kick{margin-top:4px}
 .tq-row .tq-pic.sm{width:64px;height:64px}
-.tq-row .ib{margin-right:-11px;background:none}
+.tq-row .ib{margin-right:-11px;background:none;box-shadow:none}
 .tq-row .ib svg{width:20px;height:20px;stroke:var(--ink-2)}
 .tq-why{margin-top:6px;line-height:1.42;color:var(--ink-soft)}
 /* le bilan, fermé jusqu'au 31 décembre : un encadré, pas un bouton (choix de Tao) */

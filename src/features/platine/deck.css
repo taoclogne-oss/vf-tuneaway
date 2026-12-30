@@ -3,7 +3,7 @@
    ===================================================================== */
 .dk-head{align-items:center;padding:max(14px,calc(var(--st) + 5px)) 16px 7px 20px}
 .dk-acts{display:flex;gap:8px}
-.dk-acts .ib{width:46px;height:46px;background:var(--glass);-webkit-backdrop-filter:var(--blur-1);backdrop-filter:var(--blur-1);box-shadow:inset 0 .5px 0 rgb(var(--lum) / .40),inset 0 0 0 .5px rgb(var(--lum) / .13)}
+.dk-acts .ib{width:46px;height:46px;background:var(--fill-2)}
 .dk-stage{position:relative;margin:0 12px}
 /* un disque est posé : l'écran parle du disque, son nom à lui devient petit */
 #v-deck:has(.dk-now) .dk-head>div:first-child{gap:0}
@@ -28,9 +28,9 @@
 .dk-prog .tr{position:relative;height:36px;cursor:pointer;touch-action:pan-y;-webkit-user-select:none;user-select:none;overflow:visible}
 .dk-prog .tr::before,.dk-prog .tr i{content:"";position:absolute;left:0;top:15px;height:6px;border-radius:6px;transform-origin:50% 50%;transition:transform .22s var(--ease-out),background-color .2s}
 .dk-prog .tr::before{right:0;background:rgb(var(--lum) / .20)}
-.dk-prog .tr i{width:0;background:rgb(var(--lum) / .82)}
+.dk-prog .tr i{width:0;background:var(--cop)}
 .dk-prog .tr.drag::before,.dk-prog .tr.drag i,.dk-prog .tr:focus-visible::before,.dk-prog .tr:focus-visible i{transform:scaleY(2)}
-.dk-prog .tr.drag i{background:var(--ink)}
+.dk-prog .tr.drag i{background:var(--cop2)}
 .dk-prog .tm{display:flex;justify-content:space-between;gap:12px;margin-top:-4px;font-size:var(--fs-xs);color:var(--ink-2)}
 .dk-prog .tm span:not(.tt){min-width:32px}
 .dk-prog .tm span:last-child{text-align:right}
@@ -38,7 +38,7 @@
 
 /* ---------- commandes : des glyphes nus, une seule vraie touche ---------- */
 .dk-ctl{display:flex;align-items:center;justify-content:space-between;gap:4px;max-width:420px;margin:6px auto 0;padding:0 14px}
-.dk-ctl .rb{background:none}
+.dk-ctl .rb{background:none;box-shadow:none}
 .dk-ctl .rb svg{width:33px;height:33px}
 .dk-ctl .rb:active{background:var(--fill-2)}
 .dk-ctl .heart svg,.dk-ctl .keep svg{width:26px;height:26px;transition:fill .18s}
@@ -46,10 +46,9 @@
 .dk-ctl .heart.on svg{fill:currentColor}
 .dk-ctl .keep.on{color:var(--ink)}
 .dk-ctl .heart.pop svg{animation:pop var(--dur-spring) var(--spring-2)}
-.pp{flex:none;width:72px;height:72px;display:grid;place-items:center;border-radius:50%;background:var(--ink);color:var(--bg);transition:transform var(--dur-fast) var(--spring-2),background-color .25s,color .25s}
+.pp{flex:none;width:72px;height:72px;display:grid;place-items:center;border-radius:50%;background:var(--cop);color:var(--on-cop);box-shadow:var(--raise-cop);transition:transform var(--dur-fast) var(--spring-2),background-color .25s,color .25s}
 .pp:active{transform:scale(.92);transition-duration:var(--dur-press)}
 .pp svg{width:35px;height:35px;fill:currentColor}
-.pp.resume{background:var(--cop);color:var(--on-cop)}
 
 /* ---------- extrait ou morceau entier ---------- */
 .dk-listen{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin:16px var(--gut) 0;padding:4px;border-radius:24px;background:var(--fill-1)}
@@ -104,13 +103,13 @@ body.playing li.trk.cur .eq i:nth-child(3){animation-duration:1.1s;animation-del
 .dk-mine{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:28px var(--gut) 0}
 .dk-mine .tog{height:auto;min-height:58px;padding:10px 14px;border-radius:22px;font-size:15px;line-height:1.25;white-space:normal;text-align:center;text-wrap:balance}
 .dk-more{margin:12px var(--gut) 0;border-radius:var(--r-lg);background:var(--fill-1);overflow:hidden}
-.dk-more .tog{width:100%;height:58px;justify-content:flex-start;gap:15px;padding:0 18px;border-radius:0;background:none;color:var(--ink);font-size:var(--fs-md);font-weight:560;transition:background-color .2s}
+.dk-more .tog{width:100%;height:58px;justify-content:flex-start;gap:15px;padding:0 18px;border-radius:0;background:none;box-shadow:none;color:var(--ink);font-size:var(--fs-md);font-weight:560;transition:background-color .2s}
 .dk-more .tog svg{width:23px;height:23px;stroke-width:1.7}
 .dk-more .tog span{flex:1;text-align:left}
 .dk-more .tog+.tog::before{content:"";position:absolute;left:56px;right:0;top:0;height:.5px;background:rgb(var(--lum) / .16)}
 .dk-more .tog::after{inset:0}
 .dk-more .tog:active{transform:none;background:var(--fill-2)}
-.dk-more .tog.on{background:none;color:var(--ink)}
+.dk-more .tog.on{background:none;box-shadow:none;color:var(--ink)}
 .dk-more .sw{pointer-events:none}
 
 /* ---------- platine vide ---------- */

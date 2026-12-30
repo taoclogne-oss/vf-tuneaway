@@ -3,7 +3,8 @@
    Idée : « la lumière du disque ». Une salle d'écoute la nuit, éclairée par la pochette qu'on a devant soi.
    · L'interface n'a pas de couleur à elle : du blanc posé sur du noir, à différentes forces. La couleur vient des disques (app/aura.ts).
    · L'accent (orange, ou la couleur choisie) : l'action principale et ce qui est en marche. Rien d'autre.
-   · Le verre : réservé à ce qui flotte (barre, boutons ronds, fiches). Jamais de verre sur du verre, jamais pour le contenu.
+   · Le verre : réservé à ce qui FLOTTE au-dessus du contenu (barre du bas, fiches courtes, messages, outils posés sur le globe). Jamais un bouton de page.
+   · Trois niveaux pleins sous le verre : le creux (--fill-1), le relief (--fill-2, --raise), l'action (--cop).
    Le globe de l'Atlas (WebGL) n'utilise pas ces variables.
    ===================================================================== */
 @font-face{font-family:"Mona Sans Variable";font-style:normal;font-display:swap;font-weight:200 900;font-stretch:75% 125%;src:url("@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2") format("woff2");unicode-range:U+20-7E,U+A0-AC,U+AE-B4,U+B6-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212}
@@ -15,11 +16,14 @@
   --space:#020306;                      /* noir derrière le globe (inchangé) */
   --bg:#000000;
   --ink:#FFFFFF;
-  --ink-2:rgb(var(--lum) / .66);        /* détails : artiste, année, date */
+  --ink-2:rgb(var(--lum) / .72);        /* détails : artiste, année, date */
   --ink-3:rgb(var(--lum) / .40);        /* dessins au repos, jamais du texte à lire */
-  --fill-1:rgb(var(--lum) / .065);      /* groupes de réglages, cartes */
-  --fill-2:rgb(var(--lum) / .11);       /* champs, boutons secondaires */
-  --fill-3:rgb(var(--lum) / .19);       /* appui, choisi */
+  /* ---------- surfaces PLEINES, teintées par le disque (app/aura.ts recalcule les trois) : le contenu ne se voit jamais à travers ---------- */
+  --fill-1:#1b1b1f;                     /* en creux : groupes, champs, rails */
+  --fill-2:#34343a;                     /* en relief : boutons secondaires */
+  --fill-3:#4a4a52;                     /* appui, choisi */
+  --raise:inset 0 1px 0 rgb(255 255 255 / .15),0 1px 2px rgb(0 0 0 / .34),0 5px 14px rgb(0 0 0 / .20);          /* ce qui se touche dépasse */
+  --raise-cop:inset 0 1px 0 rgb(255 255 255 / .34),0 1px 2px rgb(0 0 0 / .36),0 8px 22px rgb(0 0 0 / .30);
   --hair:rgb(var(--lum) / .10);         /* filets */
   --solid:#121214;                      /* fiche pleine hauteur, bandes opaques */
 
@@ -49,10 +53,8 @@
   --lift-2:0 12px 40px rgb(0 0 0 / .42),0 2px 8px rgb(0 0 0 / .26);
   --lift-3:0 -2px 60px rgb(0 0 0 / .55);
   /* la lentille : ce qui est choisi dans une barre */
-  --lens:linear-gradient(180deg,rgb(var(--lum) / .24),rgb(var(--lum) / .13));
-  --lens-rim:inset 0 .5px 0 rgb(var(--lum) / .42),inset 0 0 0 .5px rgb(var(--lum) / .12),0 2px 8px rgb(0 0 0 / .20);
-  /* couleur du disque en cours d'affichage (posée par app/aura.ts) */
-  --tint:rgb(60 60 66);
+  --lens:var(--fill-3);
+  --lens-rim:var(--raise);
 
   /* ---------- texte : Mona Sans, une seule famille, dont on règle aussi la LARGEUR ----------
      titres larges et serrés (112 %), texte normal (100 %), petits libellés étroits (84 %). */
@@ -113,7 +115,7 @@
 html[data-pal=nuit]{
   --bg:#0B1036;--solid:#141B4D;--cop:#FF5A1F;--cop2:#FF7A45;--on-cop:#0B1036;--a:#FF5A1F;--heart:#FF5A1F}
 html[data-pal=galerie]{color-scheme:light;
-  --lum:0 0 0;--bg:#F4F4F5;--ink:#09090B;--solid:#FFFFFF;--ink-soft:#26262B;
+  --lum:0 0 0;--bg:#F4F4F5;--ink:#09090B;--solid:#FFFFFF;--ink-soft:#26262B;--fill-1:#E9E9EC;--fill-2:#FFFFFF;--fill-3:#D6D6DB;
   --glass:rgb(255 255 255 / .62);--glass-2:rgb(255 255 255 / .70);--glass-3:rgb(250 250 252 / .88);--lens:rgb(0 0 0 / .09);
   --rim:linear-gradient(150deg,#fff,rgb(255 255 255 / .4) 30%,rgb(0 0 0 / .06) 60%,rgb(255 255 255 / .8));
   --cop:#FF3B00;--cop2:#C42D00;--copt:#C42D00;--on-cop:#09090B;--a:#FF3B00;--heart:#FF3B00}
@@ -135,4 +137,4 @@ html[data-text="l"]{--fs-micro:11.5px;--fs-meta:15.5px;--fs-2xs:13.5px;--fs-xs:1
 html[data-text="xl"]{--fs-micro:12px;--fs-meta:17.5px;--fs-2xs:15px;--fs-xs:16.5px;--fs-sm:18px;--fs-md:20px;--fs-lg:22px;--fs-xl:27px;--fs-h2:32px;--fs-input:20px}
 /* réglages du téléphone : moins de transparence, plus de contraste */
 @media (prefers-reduced-transparency:reduce){:root{--glass:#2A2A2D;--glass-2:#1B1B1E;--glass-3:#141416;--blur-1:none;--blur-2:none;--blur-3:none;--blur-pic:none}}
-@media (prefers-contrast:more){:root{--ink-2:rgb(var(--lum) / .86);--fill-1:rgb(var(--lum) / .12);--fill-2:rgb(var(--lum) / .2);--hair:rgb(var(--lum) / .34);--glass:#242427;--glass-2:#161618;--glass-3:#0C0C0E}}
+@media (prefers-contrast:more){:root{--ink-2:rgb(var(--lum) / .86);--fill-1:#0e0e10!important;--fill-2:#3d3d44!important;--hair:rgb(var(--lum) / .34);--glass:#242427;--glass-2:#161618;--glass-3:#0C0C0E}}
