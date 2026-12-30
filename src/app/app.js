@@ -29,6 +29,7 @@ import {createDualEngine, createYoutubeEngine} from "../features/platine/youtube
 import {readQuizLink} from "../features/quiz/quiz";
 import {openResult} from "../features/quiz/ui-quiz";
 import {mountProf, showProf} from "../features/profile/ui-profile";
+import {refreshSettings} from "../features/settings/ui-settings";
 import {releaseCamera} from "../features/shop/scanner";
 import {light, showLight} from "./aura";
 import {initDock, dockAt, dockView} from "./dock";
@@ -68,7 +69,7 @@ NAV.shop = al => { go("shop"); showShop(al || null); };
 NAV.scene = (id, o) => { go("atlas"); openGenre(id, o || {}); };
 NAV.artist = (n, o) => openArtist(n, o);
 NAV.bac = (id, dec) => { bacSet(id, dec); go("bac"); };
-NAV.refresh = () => { if (view === "coll") showColl(); else if (view === "prof") showProf(); };
+NAV.refresh = () => { if (view === "coll") showColl(); else if (view === "prof") { showProf(); refreshSettings(); } };
 
 /* ---------- mini-lecteur (au-dessus des onglets, hors platine) ---------- */
 const M = $("mini");
@@ -111,7 +112,7 @@ function relabel() {
   M.setAttribute("aria-label", T("Ouvrir la platine"));
 }
 onLang(() => {
-  closeLayers();                       // un plein écran ouvert garde ses mots : on le referme
+  closeLayers(true);                   // un plein écran ouvert garde ses mots : on le referme (sauf les Réglages, qui se redisent)
   closeSheet(); relabel(); relabelAtlas(); refreshDeck(); refreshBac();
   if (view === "shop") showShop(); else if (view === "coll") showColl(); else if (view === "prof") showProf(); else if (view === "comm") showCommunity();
   M.__al = null; mini();

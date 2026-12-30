@@ -12,4 +12,6 @@
 .pr-num span{max-width:100%;font-size:var(--fs-meta);line-height:1.35;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pr-acts{margin-top:8px}
 #v-prof .write{margin-bottom:28px}
+.pr-set{flex:none;height:44px;gap:8px;padding:0 17px 0 13px}
+.pr-set svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
 @media (hover:hover) and (pointer:fine){.pr-num:hover{background:var(--fill-2)}}

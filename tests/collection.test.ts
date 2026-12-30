@@ -77,6 +77,9 @@ describe("progression : XP, grades, variété, tampons", () => {
   });
 });
 
+/** ouvre une page des Réglages depuis le Profil */
+const page = (prof: (t?: string) => void, p: string) => { prof("set"); const S = document.querySelector<HTMLElement>(".layer.stg")!; S.querySelector<HTMLButtonElement>(`[data-p="${p}"]`)!.click(); return S; };
+
 describe("écran Collection", () => {
   it("profil : pseudo, statut, bio enregistrés (le pseudo signe aussi les bacs) ; grade et XP affichés", async () => {
     const {prof, st, VP} = await freshColl();
@@ -168,9 +171,9 @@ describe("écran Collection", () => {
   });
 
   it("réglages : finition de la platine = matériau + couleur, avec aperçu ; « Noyer » seulement en bois ; appliquée tout de suite", async () => {
-    const {prof, st, VP} = await freshColl();
+    const {prof, st} = await freshColl();
     document.body.insertAdjacentHTML("beforeend", '<div class="rega" id="deckrega"></div>');   // la platine déjà affichée
-    prof("set");
+    const VP = page(prof, "platine");
     const rows = () => [...VP.querySelectorAll(".ttfinish:not(.vyset) .ttthemes")];
     const names = (r: Element) => [...r.querySelectorAll(".ttth span")].map(s => s.textContent);
     expect(VP.querySelector(".ttprev .rega")).not.toBeNull();                                   // aperçu de la platine
@@ -193,9 +196,9 @@ describe("écran Collection", () => {
   });
 
   it("réglages : le disque en grand sous la platine, puis Style et Couleur ; changé tout de suite et gardé ; suit le tiroir de la Platine", async () => {
-    const {prof, VP} = await freshColl();
+    const {prof} = await freshColl();
     const vs = await import("../src/features/platine/vinyl-style");
-    prof("set");
+    const VP = page(prof, "platine");
     const box = VP.querySelector<HTMLElement>(".vyset")!, lab = () => [...box.querySelectorAll(".ttlab")].map(p => p.textContent);
     const tap = (name: string) => [...box.querySelectorAll<HTMLButtonElement>(".ttth")].find(b => b.textContent === name)!.click();
     expect(box.querySelector(".vyprev .rg-disc .rg-label")).not.toBeNull();
@@ -215,11 +218,36 @@ describe("écran Collection", () => {
     expect(document.documentElement.dataset.vy).toBeUndefined();
   });
 
-  it("réglages : langue, logo, couleur, puis « Prise en main » (tuto d'installation, relancer la visite guidée)", async () => {
-    const {prof, VP, calls} = await freshColl();
-    prof("set");
-    expect([...VP.querySelectorAll(".sec h2")].slice(0, 4).map(h => h.textContent)).toEqual(["Langue", "Logo", "Couleur de l'appli", "Prise en main"]);
-    const rows = [...VP.querySelectorAll(".srow")];
+  it("réglages : un sommaire qui dit la valeur choisie, une page par sujet, le retour revient d'un pas", async () => {
+    vi.stubGlobal("matchMedia", (q: string) => ({matches: false, media: q, addEventListener() {}, removeEventListener() {}}));   // un téléphone
+    const {VP, prof} = await freshColl(); prof();
+    expect([...VP.querySelectorAll(".seg button")].map(b => b.textContent)).toEqual(["Passeport", "Avis"]);
+    VP.querySelector<HTMLButtonElement>(".pr-set")!.click();
+    const S = document.querySelector<HTMLElement>(".layer.stg")!, page = () => S.dataset.p, names = () => [...S.querySelectorAll(".stg-row b")].map(b => b.textContent);
+    expect(names()).toEqual(["Langue", "Écoute", "Découverte", "Sauvegarde", "Prise en main", "Sources & mentions", "Légal"]);
+    expect([...S.querySelectorAll(".stg-tile b")].map(b => b.textContent)).toEqual(["Platine et disque", "Couleur", "Logo", "Texte"]);
+    expect(S.querySelector('[data-p="langue"] i')!.textContent).toBe("Français");
+    S.querySelector<HTMLButtonElement>('[data-p="texte"]')!.click(); expect(page()).toBe("texte");
+    [...S.querySelectorAll<HTMLButtonElement>(".tsz")].at(-1)!.click(); expect(document.documentElement.dataset.text).toBe("xl");
+    S.querySelector<HTMLButtonElement>(".stg-back .ib")!.click(); expect(page()).toBe("");
+    expect(S.querySelector('[data-p="texte"] i')!.textContent).toBe("Très grand");      // le sommaire suit
+    S.querySelector<HTMLButtonElement>('[data-p="langue"]')!.click();
+    document.dispatchEvent(new KeyboardEvent("keydown", {key: "Escape", cancelable: true})); expect(page()).toBe("");   // Échap = un pas en arrière
+    document.dispatchEvent(new KeyboardEvent("keydown", {key: "Escape", cancelable: true})); expect(document.querySelector(".stg")).toBeNull();
+    delete document.documentElement.dataset.text;
+    /* ordinateur : le sommaire reste à gauche, la page à droite ; un réglage changé se lit aussitôt dans le sommaire */
+    vi.stubGlobal("matchMedia", (q: string) => ({matches: q.includes("min-width"), media: q, addEventListener() {}, removeEventListener() {}}));
+    prof("set"); const W = document.querySelector<HTMLElement>(".layer.stg")!; expect(W.dataset.p).not.toBe(""); expect(W.querySelector(".stg-r h1")).not.toBeNull();
+    W.querySelector<HTMLButtonElement>('[data-p="texte"]')!.click(); expect(document.activeElement).toBe(W.querySelector('.stg-l [data-p="texte"]'));
+    W.querySelectorAll<HTMLButtonElement>(".tsz")[1].click(); await new Promise(r => setTimeout(r, 5)); expect(W.querySelector('.stg-l [data-p="texte"] i')!.textContent).toBe("Grand");
+    document.dispatchEvent(new KeyboardEvent("keydown", {key: "Escape", cancelable: true})); expect(document.querySelector(".stg")).toBeNull();
+    delete document.documentElement.dataset.text; vi.unstubAllGlobals();
+  });
+
+  it("réglages › Prise en main : tuto d'installation, relancer la visite guidée", async () => {
+    const {prof, calls} = await freshColl();
+    prof("set"); const S = document.querySelector<HTMLElement>(".layer.stg")!; S.querySelector<HTMLButtonElement>('[data-p="aide"]')!.click();
+    const rows = [...S.querySelectorAll(".stg-body .srow")];
     const inst = rows.find(r => r.querySelector("b")!.textContent === "Installer l'app sur l'ordinateur")!;   // les tests tournent « sur ordinateur »
     inst.querySelector<HTMLButtonElement>("button")!.click();
     expect(document.getElementById("sheetin")!.textContent).toContain("Installer Tuneaway");

@@ -1,44 +1,27 @@
 /* =====================================================================
    ÉCRAN COLLECTION : tes disques (Bibliothèque, Playlists). Depuis le 29/12, « moi » a son écran : profile/ui-profile.ts,
-   qui se sert d'ici de la carte de profil, du Passeport et des Réglages.
+   qui se sert d'ici de la carte de profil et du Passeport ; les Réglages ont leur page (settings/ui-settings.ts).
    · Carte de profil : photo, pseudo (= signature des bacs partagés), bio, statut ; grade de collectionneur, XP, variété musicale.
    · Bibliothèque : coups de cœur · mis de côté (consultables hors ligne) · mes vinyles (« Je l'ai »).
    · Passeport Tuneaway : pays visités, genres découverts, tampons mérités ; passeport de la semaine (image à partager).
    · Bacs : tes sélections (créer, écouter, partager par lien, recevoir).
-   · Réglages : compte (lot 4), compte Discogs (lier, synchroniser), langue, prise en main, finition de la platine, craquement, mémoire des propositions,
-     sauvegarde (exporter / importer), mentions.
    ===================================================================== */
-import {drawLegal} from "../legal/legal";
 import "./coll.css";
 import {light} from "../../app/aura";
-import {el, btn, svgBtn, ICON, cover, openSheet, closeSheet, toast, sec, infoNote, emptyState, link} from "../../core/dom";
-import {supportUrl} from "../money/money";
-import {side, crates, newCrate, saveCrates, crateLink, toggleInCrate, weekStats, log, SET, saveSet, seenCount, clearSeen, onChange, akey,
-  owned, hearts, explore, profile, saveProfile, editionOf, exportData, hasUserData, checkBackup, importData, type Crate, type SharedCrate} from "../../core/store";
-import {resolveItem, probe} from "../../services/data";
+import {el, btn, svgBtn, ICON, cover, openSheet, closeSheet, toast, sec, infoNote, emptyState} from "../../core/dom";
+import {side, crates, newCrate, saveCrates, crateLink, toggleInCrate, weekStats, log, SET, saveSet, onChange, akey,
+  owned, hearts, explore, profile, saveProfile, editionOf, exportData, checkBackup, importData, type Crate, type SharedCrate} from "../../core/store";
+import {resolveItem} from "../../services/data";
 import {SC, decLabel} from "../discovery/curation";
 import {COUNTRIES} from "../../data/countries";
 import {worldById, familyOf} from "../../data/mondial";
 import {albumSheet, typoSleeve} from "../../shared/ui-common";
-import {setCrackle} from "../platine/player";
-import {listenWays} from "../platine/ui-deck";
-import {fullOn} from "../../data/youtube";
-import {finishPicker} from "../platine/finish-panel";
-import {accentPicker} from "../../app/accent";
-import {logoPicker, openIconSwap} from "./logo-picker";
-import {vinylPicker} from "../platine/vinyl-panel";
 import {drawHearts} from "../hearts/ui-hearts";
 import {myProgress, XP_RULES, GRADES, tierOf} from "./progress";
 import {NAV} from "../../app/nav";
 import type {Album} from "../../core/types";
 import {t as T, tk, tn, nb, lbl, countryName, fmtDate, locale} from "../../i18n/i18n";
-import {langPicker} from "../../i18n/lang-picker";
-import {textPicker} from "../../app/text-size";
-import {isStandalone, openInstall, onComputer, platform} from "../onboarding/install";
-import {startTour} from "../onboarding/tour";
-import {accountReady, accountUser} from "../account/account";
-import {drawAccount} from "../account/ui-account";
-import {drawDiscogs} from "./ui-discogs";
+import {accountUser} from "../account/account";
 import {recentRow, historySheet, logRow} from "./history";
 import {openEtagere, shelfStrip} from "../etagere/ui-etagere";
 import {newsStrip} from "../sorties/strip";
@@ -50,7 +33,6 @@ type Tab = "bib" | "crates";
 type Shelf = "hearts" | "side" | "vinyls";
 const TABS: [Tab, string][] = [["bib", tk("Bibliothèque")], ["crates", tk("Playlists")]];
 const resolve = resolveItem as unknown as (it: {a: string; t: string; y?: number | null}, prio?: number) => Promise<Album | null>;
-const probeNet = probe as unknown as () => Promise<[string, string, boolean][]>;
 const sceneName = (id: string) => { const s = (SC as unknown as Map<string, {nom: string}>).get(id); return s ? s.nom : worldById.get(id)?.nom || id; };
 const decName = decLabel as (d: number) => string;
 const CNAME: Record<string, string> = Object.fromEntries((COUNTRIES as unknown as {c: string; name: string}[]).map(c => [c.c, c.name]));
@@ -84,7 +66,7 @@ export function showColl(t?: string) {
 }
 
 /* ---------- profil : photo, pseudo, statut, grade, XP, variété ---------- */
-function avatar(cls = "avatar") {
+export function avatar(cls = "avatar") {
   const p = profile(), a = el("div", cls);
   if (p.photo) { const im = new Image(); im.alt = ""; im.src = p.photo; a.appendChild(im); }
   else a.textContent = (SET.name || "?").trim().slice(0, 1).toUpperCase() || "?";
@@ -380,82 +362,13 @@ export function importCrate(d: SharedCrate) {
 }
 
 /* ---------- réglages ---------- */
-export function drawSet(b: HTMLElement) {
-  const row = (title: string, sub: string, control: HTMLElement) => { const r = el("div", "srow"); const d = el("div"); d.append(el("b", "", title), el("span", "", sub)); r.append(d, control); if (control.classList.contains("sw")) control.setAttribute("aria-label", title); b.appendChild(r); };
-  const sw = (on: boolean, fn: (v: boolean) => void) => { const s = btn("sw" + (on ? " on" : ""), null, () => { const v = !s.classList.contains("on"); s.classList.toggle("on", v); s.setAttribute("aria-pressed", String(v)); fn(v); }); s.setAttribute("aria-pressed", String(on)); s.appendChild(el("i")); return s; };
-  drawAccount(b);                                     // compte en ligne (seulement s'il est configuré)
-  /* montrer ou cacher ma collection aux autres (compte seulement, et si la base est prête) */
-  if (accountUser()) { const s = el("div"); b.appendChild(s); void import("../community/ui-shared-coll").then(async x => { if (!await x.collReady()) return; const rows = el("div"); s.append(sec("", T("Collection")), rows); await x.shareRows(rows); }).catch(() => {}); }
-  drawDiscogs(b, () => NAV.refresh());   // compte Discogs (seulement si le relais existe)
-  b.appendChild(sec("", T("Langue")));
-  b.appendChild(langPicker());
-  /* le logo de l'app change tout de suite ; l'icône posée sur l'écran d'accueil d'un iPhone, elle, ne peut qu'être remplacée (guide) */
-  b.appendChild(sec("", T("Logo")));
-  b.appendChild(logoPicker({preview: true}));
-  if (platform() === "ios" && isStandalone()) row(T("Icône de l'écran d'accueil"), T("Mets ta couleur sur ton iPhone, sans rien perdre."), btn("pill", T("Changer"), () => openIconSwap({account: !!accountUser(), save: hasUserData() ? doExport : undefined})));
-  b.appendChild(sec("", T("Couleur de l'appli")));
-  b.appendChild(accentPicker());
-  /* prise en main : installer l'app, relancer la visite guidée */
-  b.appendChild(sec("", T("Prise en main")));
-  const pcI = onComputer(), instT = pcI ? T("Installer l'app sur l'ordinateur") : T("Installer l'app sur l'écran d'accueil");
-  if (isStandalone()) row(instT, pcI ? T("C'est fait : Tuneaway s'ouvre dans sa propre fenêtre.") : T("C'est fait : Tuneaway s'ouvre depuis ton écran d'accueil."), btn("pill ghost", T("Revoir le tuto"), () => openInstall({again: true})));   // déjà installée : le tuto reste accessible (le retester, aider quelqu'un)
-  else row(instT, pcI ? T("Sa propre fenêtre, comme un vrai logiciel.") : T("Plein écran, comme une vraie application."), btn("pill", T("Voir le tuto"), () => openInstall()));
-  row(T("Relancer la visite guidée"), T("Les écrans de Tuneaway en une minute, sur la vraie interface."), btn("pill ghost", T("Lancer"), () => startTour()));
-  b.appendChild(sec("", T("Platine")));
-  b.appendChild(finishPicker({preview: true, toast: true}));
-  b.appendChild(sec("", T("Style du disque")));
-  b.appendChild(vinylPicker());
-  row(T("Craquement du vinyle"), T("Un léger souffle superposé, jamais mélangé au son."), sw(!!SET.crackle, v => { SET.crackle = v; saveSet(); (setCrackle as (v: boolean) => void)(v); }));
-  b.appendChild(sec("", T("Taille du texte")));
-  b.appendChild(textPicker());
-  b.appendChild(sec("", T("Découverte")));
-  row(T("Revoir les disques déjà proposés"), T("{0} disques mémorisés · d'habitude, ils ne reviennent jamais.", {0: seenCount()}), sw(!!SET.showSeen, v => { SET.showSeen = v; saveSet(); }));
-  const clr = btn("pill ghost", T("Effacer"), () => { if (clr.dataset.a) { clearSeen(); toast(T("Mémoire des propositions effacée")); NAV.refresh(); } else { clr.dataset.a = "1"; clr.textContent = T("Confirmer"); } });
-  row(T("Mémoire des propositions"), T("Repartir de zéro : tout pourra être reproposé."), clr);
-  /* sauvegarde */
-  b.appendChild(sec("", T("Sauvegarde")));
-  if (accountUser()) b.appendChild(infoNote(T("Tes données sont dans ton compte."), T("Collection, playlists, coups de cœur, passeport, profil : tout est gardé dans ton compte, le même sur tous tes appareils. Le fichier exporté reste une sécurité de plus, rien qu'à toi.")));
-  else b.appendChild(infoNote(T("Tes données restent sur ce téléphone : pense à les exporter."), T("Tes données (collection, playlists, coups de cœur, passeport, profil…) vivent sur ce téléphone. Exporte-les de temps en temps : le fichier permet de tout retrouver sur un autre appareil ou après une réinstallation.")));
-  row(T("Exporter mes données"), T("Un fichier « .json » à garder (Fichiers, iCloud, mail…)."), btn("pill", T("Exporter"), () => doExport()));
-  const file = el("input"); file.type = "file"; file.accept = "application/json,.json"; file.hidden = true;
-  file.addEventListener("change", async () => { const f = file.files && file.files[0]; file.value = ""; if (f) askImport(await f.text()); });
-  row(T("Importer une sauvegarde"), T("Remplace les données de ce téléphone par celles du fichier."), btn("pill ghost", T("Importer"), () => file.click()));
-  b.appendChild(file);
-  /* écoute & mentions (v18) */
-  b.appendChild(sec("", T("Écoute")));
-  if (fullOn()) listenWays(b);
-  b.appendChild(infoNote(T("Extraits de 30 s fournis par Apple Music."), T("Apple autorise 30 secondes par morceau, sans compte.")));
-  const out = el("div", "diag");
-  const dg = btn("pill", T("Tester la connexion"), async () => { dg.disabled = true; out.textContent = T("Test…"); const r = await probeNet(); out.textContent = ""; r.forEach(([k, v, ok]) => out.appendChild(el("p", ok ? "ok" : "ko", (ok ? "✓ " : "✗ ") + k + " : " + v))); dg.disabled = false; });
-  b.append(dg, out);
-  b.appendChild(sec("", T("Sources & mentions")));
-  const M: [string, string][] = [
-    [tk("Écoute"), tk("Extraits et pochettes : Apple Music (iTunes Search API). Chaque disque renvoie vers sa page Apple Music.")],
-    [tk("Crédits, labels, pressages"), tk("MusicBrainz (données CC0), 1 requête par seconde maximum.")],
-    [tk("Histoires des disques et des genres"), tk("Wikipédia, texte sous licence CC BY-SA 4.0, avec lien vers l'article.")],
-    [tk("Genres et artistes de l'Atlas mondial"), tk("Wikidata (CC0), artistes vérifiés un par un.")],
-    [tk("Éditions et prix vinyle"), tk("Discogs. « This application uses Discogs' API but is not affiliated with, sponsored or endorsed by Discogs. 'Discogs' is a trademark of Zink Media, LLC. »")],
-    [tk("Lecture des codes-barres"), tk("ZXing (licence Apache 2.0), sur ton téléphone.")],
-    [tk("Images de la Terre"), tk("NASA Visible Earth : The Blue Marble et Earth's City Lights (domaine public). Contours : Natural Earth via world-atlas.")],
-    [tk("Photos des scènes"), tk("Unsplash (licence Unsplash).")],
-    [tk("Sélections"), tk("Sélection Tuneaway : albums de référence documentés pour chaque scène, puis accès au catalogue Apple Music.")],
-    accountReady() ? [tk("Vie privée"), tk("Sans compte, tout reste sur ton téléphone. Avec un compte, ton e-mail, tes réglages et une copie de tes données sont gardés en ligne chez Supabase, pour toi seul. Aucun pistage publicitaire.")]
-      : [tk("Vie privée"), tk("Aucun compte, aucun pistage publicitaire. Tout reste sur ton téléphone.")]];
-  M.forEach(([k, v]) => { const p = el("div", "mrow"); p.append(el("b", "", T(k)), el("span", "", T(v))); b.appendChild(p); });
-  /* dons : seulement quand la page de dons existe (money/config.ts) */
-  const don = supportUrl();
-  if (don) { b.appendChild(sec("", T("Soutenir Tuneaway"))); row(T("Faire un don"), T("Tuneaway est gratuit et sans pub. Un don aide à le garder ainsi ; il ne débloque rien de plus."), link("pill", T("Donner") + " ↗", don)); }
-  b.appendChild(sec("", T("Légal")));
-  drawLegal(row);
-  b.appendChild(el("p", "fine", T("Tuneaway · {0} écoutes enregistrées sur cet appareil.", {0: log().length})));
-}
-async function doExport() {
+export async function doExport() {
   const data = exportData(), n = Object.keys(data.data).length;
   const blob = new Blob([JSON.stringify(data)], {type: "application/json"});
   await shareFile(blob, "tuneaway-sauvegarde-" + data.at.slice(0, 10) + ".json", "application/json", T("Sauvegarde Tuneaway"));
   toast(T("Sauvegarde prête · {0} éléments", {0: n}));
 }
-function askImport(text: string) {
+export function askImport(text: string) {
   let x: unknown; try { x = JSON.parse(text); } catch (e) { toast(T("Ce fichier n'est pas lisible")); return; }
   const c = checkBackup(x); if (!c.ok) { toast(c.why); return; }
   const at = String((x as {at?: string}).at || "").slice(0, 10);
