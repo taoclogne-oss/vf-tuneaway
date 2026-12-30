@@ -8,7 +8,7 @@ import {el, btn, svgBtn, link, ICON, phono, cover, openSheet, closeSheet, sheetI
 import * as CUR from "../discovery/curation";
 import {createGlobe, type Globe, type FocusOpts} from "./globe";
 import {pinchGlobeOnly} from "./pinch";
-import {resolveItem, albumTracks, loadArtist, findAny} from "../../services/data";
+import {resolveItem, resolvedSync, albumTracks, loadArtist, findAny} from "../../services/data";
 import {WORLD_ARTISTS} from "../../data/artistes";
 import {WORLD, worldById, FAMILIES, familyOf, worldPhoto, activeIn, type WorldGenre} from "../../data/mondial";
 import {COUNTRIES as COUNTRIES_JS} from "../../data/countries";
@@ -20,9 +20,11 @@ import {makeStream, farScene, flightRoute, flightLabel, worldScene, inArtistEra,
 import {WORLD_LINKS} from "../../data/artistes";
 import {genreHistory, trimText} from "../../services/liner";
 import {SET, saveSet, isSeen, markSeen, seenCount, markExplore, markFlight} from "../../core/store";
-import {P, on as onPlayer} from "../platine/player";
+import {P, on as onPlayer, warmDisc} from "../platine/player";
 import {photoUrl} from "../../data/photos";
 import {albumSheet, typoSleeve, keepBtn} from "../../shared/ui-common";
+import {hear} from "../../shared/hear";
+import {lamp} from "../../app/aura";
 import {NAV} from "../../app/nav";
 import {quizMenu} from "../quiz/ui-quiz";
 import {setGenreSearch} from "../tastes/ui-tastes";
@@ -112,7 +114,7 @@ const SILENT = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAA
 /* lecteur d'aperçu du viseur : séparé de la platine, jamais mélangé à elle */
 const audP = new Audio(); audP.preload = "none"; (audP as HTMLAudioElement & {playsInline: boolean}).playsInline = true; audP.setAttribute("playsinline", "");
 /* iOS : on « réveille » aussi le lecteur d'aperçu au premier geste */
-document.addEventListener("pointerdown", () => { try { audP.src = SILENT; const p = audP.play(); if (p) p.then(() => audP.pause()).catch(() => {}); } catch (e) { /* */ } }, {once: true, capture: true});
+let woken = false; for (const type of ["touchend", "click"]) document.addEventListener(type, () => { if (woken || (audP.src && audP.src !== SILENT)) return; try { audP.src = SILENT; const p = audP.play(); if (p) p.then(() => { woken = true; if (audP.src === SILENT) audP.pause(); }).catch(() => {}); } catch (e) { /* */ } }, {capture: true, passive: true});
 export const atlasGlobe = () => G;
 
 export function mountAtlas(view: HTMLElement) {
@@ -304,9 +306,45 @@ export function worldNeighbours(g: WorldGenre, n = 6): WorldGenre[] {
     .sort((a, b) => a.d - b.d).slice(0, n).map(o => o.x);
 }
 
-/* ---------- fiche d'un genre mondial : la même pour les 394 genres ----------
-   en-tête à la couleur du genre · famille + ADN · origine · présentation Wikipédia (citée) ·
-   artistes VÉRIFIÉS + bac strict (s'il n'y en a aucun : rien, juste la fiche) · genres voisins */
+/* =====================================================================
+   LA FICHE D'UN GENRE : la musique d'abord (30/12). Sans faire défiler : le nom, les deux gestes, et l'étagère de disques, qu'on écoute sur place.
+   La photo du lieu tient dans l'en-tête ; l'histoire est dessous, repliée. Même fiche pour les 10 scènes détaillées et tous les genres du monde.
+   ===================================================================== */
+/** en-tête d'une ligne : la photo du lieu en vignette, le nom, l'endroit et les années */
+function genreHead(root: HTMLElement, name: string, where: string, photo: string | null) {
+  const h = el("header", "sc-hero"), pic = el("span", "sc-pic"), ht = el("div", "sc-ht"), h2 = el("h2", name.length > 17 ? "long" : "", name);
+  if (photo) { const im = new Image(); im.alt = ""; im.decoding = "async"; im.referrerPolicy = "no-referrer"; im.onload = () => pic.classList.add("ok"); im.onerror = () => im.remove(); im.src = photo; pic.appendChild(im); }
+  ht.append(h2, el("div", "kick", where)); h.append(pic, ht); root.appendChild(h);
+}
+/** les deux gestes du genre : un disque au hasard sur la platine, ou tout le bac */
+function genreActs(root: HTMLElement, sc: Scene, dec: () => number | null) {
+  const acts = el("div", "sc-acts"), go = btn("big cop", null, () => sortir(sc, dec())); go.innerHTML = ICON.vinyl + "<span>" + T("Sortir un disque") + "</span>";
+  acts.append(go, btn("big ghost", T("Remplir le bac"), () => { closeSheet(); NAV.bac(sc.id, dec()); })); root.appendChild(acts);
+  setTimeout(() => { if (root.isConnected) void nextDisc(sc, dec()); }, 450);
+}
+/** l'étagère : une rangée de grandes pochettes qu'on pousse du doigt, un appui sur ▶ joue sur place ; « Tout voir » l'ouvre en grille */
+const SHELF_MAX = 12;
+function shelf(root: HTMLElement, cls: string, light: (u?: string | null) => void) {
+  const box = el("div", cls + " shelf"), all = btn("shelf-all", null, () => { box.classList.toggle("open"); label(); }); let n = 0, tick = 0;
+  const label = () => { const open = box.classList.contains("open"); all.hidden = n < 4; all.replaceChildren(el("span", "", open ? T("Réduire") : T("Tout voir")), el("i", "", open ? "" : String(n))); all.setAttribute("aria-expanded", String(open)); };
+  /* la pochette au bord de l'étagère éclaire la fiche */
+  const look = () => { tick = 0; const x = box.getBoundingClientRect().left + 90; let best: HTMLImageElement | null = null, far = 1e4; box.querySelectorAll<HTMLImageElement>(".cov img").forEach(im => { const r = im.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - x); if (d < far) { far = d; best = im; } }); if (best) light((best as HTMLImageElement).src); };
+  box.addEventListener("scroll", () => { if (!tick) tick = window.setTimeout(look, 160); }, {passive: true}); root.append(box, all); label();
+  return {box, look, clear() { box.replaceChildren(); box.scrollLeft = 0; n = 0; label(); }, add(c: HTMLElement) { box.appendChild(c); n++; if (n === SHELF_MAX || n < 5 || !(n % 6)) label(); }, count(k: number) { n = k; label(); }, note(s: string) { box.replaceChildren(el("p", "muted", s)); n = 0; label(); }};
+}
+/** une pochette de l'étagère : la toucher ouvre le disque, ▶ le joue sans quitter la fiche */
+function discCard(face: HTMLElement, title: string, sub: string, key: string, open: () => void, get: () => Promise<Album | null>, ctx: unknown) {
+  const c = el("div", "acard"), b = btn("ac-open", null, open), m = el("div", "am"); m.append(el("b", "", title), el("span", "", sub)); b.append(face, m); b.setAttribute("aria-label", title + ", " + sub);
+  const p = btn("ac-hear", null); hear(p, "genre:" + key, title, async () => { const al = await get(); if (!al) toast(T("Pas trouvé en écoute pour l'instant.")); return al ? {al, ctx} : null; }); c.append(b, p); return c;
+}
+/** l'histoire : trois lignes, puis tout, avec la photo du lieu en grand */
+function genreStory(root: HTMLElement, paras: string[], photo: string | null, extra: (Node | null)[] = [], open = false) {
+  const s = el("section", "sc-hist"), full = el("div", "sc-full"); s.appendChild(el("h3", "", T("Histoire")));
+  paras.forEach(x => full.appendChild(el("p", "", x))); s.appendChild(full); extra.forEach(x => { if (x) s.appendChild(x); });
+  const more = btn("sc-more", T("Lire la suite"), () => { s.classList.add("open"); more.remove(); if (photo) { const f = el("span", "sc-big"), im = new Image(); im.alt = ""; im.decoding = "async"; im.referrerPolicy = "no-referrer"; im.onload = () => f.classList.add("ok"); im.onerror = () => f.remove(); im.src = photo; f.appendChild(im); full.before(f); } });
+  if (open) s.classList.add("open"); else full.after(more); root.appendChild(s); return {s, full, more};
+}
+/* ---------- fiche d'un genre mondial ---------- */
 /** « Ville · Pays », ou le pays seul quand la ville est le pays (genres ajoutés le 06/12) */
 /** « Bridgetown · Barbade · 1956– » ; dates inconnues : on ne montre pas de tiret */
 const place = (g: WorldGenre) => where(g) + (/\d/.test(g.annees) ? " · " + g.annees : "");
@@ -316,54 +354,51 @@ export function openWorld(id: string, o: {artist?: string} = {}) {
   markExplore({g: g.id, c: g.pays});   // passeport : genre découvert, pays visité
   makeRoom(id, 3.6);
   const fam = familyOf(g.fam), wsc = worldScene(g.id), link = WORLD_LINKS.get(g.id);
-  const root = el("div", "scene wgenre"); root.style.setProperty("--a", g.acc);
-  const hero = el("div", "sc-hero"); const u = worldPhoto(g, 900);
-  if (u) { const im = new Image(); im.alt = ""; im.decoding = "async"; im.referrerPolicy = "no-referrer"; im.onload = () => hero.classList.add("ok"); im.onerror = () => im.remove(); im.src = u; hero.appendChild(im); }
-  hero.appendChild(el("i", "tint"));
-  const ht = el("div", "sc-ht"); ht.append(el("h2", "", g.nom), el("div", "kick", place(g))); hero.appendChild(ht); root.appendChild(hero);
-  const meta = el("div", "wg-meta");
-  if (fam) { const f = el("span", "wg-fam", fam[1]); f.style.setProperty("--f", fam[2]); meta.appendChild(f); }
-  g.adn.forEach(x => meta.appendChild(el("span", "wg-adn", x)));
-  root.appendChild(meta);
-  if (g.origine) { const hist = el("div", "sc-hist"); hist.appendChild(el("p", "", g.origine)); root.appendChild(hist); }   // genres ajoutés : l'article Wikipédia seulement
-  /* présentation Wikipédia (page vérifiée à l'avance), citée avec son lien et sa licence */
-  if (link && (link.fr || link.en)) {
-    const wk = el("div", "wg-wiki"); wk.appendChild(el("p", "wg-wait", T("Wikipédia…"))); root.appendChild(wk);
+  const root = el("div", "scene wgenre"), photo = worldPhoto(g, 900); root.style.setProperty("--a", g.acc); const glow = lamp(root, "alb");
+  genreHead(root, g.nom, place(g), photo);
+  /* artistes vérifiés : leurs disques d'abord (s'il n'y en a aucun : juste la fiche) */
+  if (wsc && wsc.arts && wsc.arts.length) {
+    const arts = wsc.arts, ctx = {kind: "world", label: g.nom}; genreActs(root, wsc, () => null);
+    const chips = el("div", "wg-arts"); root.appendChild(chips); const sh = shelf(root, "wg-albums", glow); let tok = {};
+    const card = (al: Album, a: Artist) => { const full = {...al, sc: wsc.id, cc2: g.pays, why: g.nom + " · " + a.n}; return discCard(cover(al), al.t, al.a + (al.year ? " · " + al.year : ""), String(al.id), () => albumSheet(full, {ctx}), async () => ({...full}), ctx); };
+    /** un artiste, ou tous : un disque de chacun à son tour, jamais dix fois le même nom à la suite */
+    const show = async (a: Artist | null, b: HTMLButtonElement) => {
+      chips.querySelectorAll(".on").forEach(x => x.classList.remove("on")); b.classList.add("on"); const me = tok = {}; sh.note("…");
+      const who = a ? [a] : arts, got: {a: Artist; list: Album[]}[] = []; let shown = 0;
+      const more = () => { const rows: [Album, Artist][] = []; for (let i = 0; i < 40; i++) for (const x of got) if (x.list[i]) rows.push([x.list[i], x.a]); return rows; };
+      for (const x of who) {
+        let list: Album[] = []; try { list = await worldAlbums(x); } catch (e) { list = []; } if (tok !== me || !root.isConnected) return;
+        if (list.length) got.push({a: x, list}); if (!shown && got.length >= Math.min(4, who.length)) { shown = 1; sh.clear(); more().slice(0, SHELF_MAX).forEach(([al, y]) => sh.add(card(al, y))); requestAnimationFrame(sh.look); }
+        if (!a && got.length >= SHELF_MAX && got.reduce((k, y) => k + y.list.length, 0) > 60) break;
+      }
+      const rows = more().slice(0, 60); if (!rows.length) { sh.note(T("Pas trouvé en écoute pour l'instant.")); return; }
+      const keep = sh.box.scrollLeft; sh.clear(); rows.forEach(([al, y]) => sh.add(card(al, y))); sh.count(rows.length); sh.box.scrollLeft = keep; requestAnimationFrame(sh.look);
+    };
+    const first = o.artist ? arts.findIndex(a => ukey(a.n) === ukey(o.artist)) : -1;   // venu de la recherche : son artiste d'abord
+    if (arts.length > 1) { const b = btn("wg-art", T("Tous"), () => void show(null, b)) as HTMLButtonElement; chips.appendChild(b); if (first < 0) requestAnimationFrame(() => void show(null, b)); }
+    arts.forEach((a, i) => { const b = btn("wg-art", a.n, () => void show(a, b)) as HTMLButtonElement; chips.appendChild(b); if (i === first || arts.length === 1) requestAnimationFrame(() => { void show(a, b); if (i) b.scrollIntoView?.({inline: "center", block: "nearest"}); }); });
+    root.appendChild(radioBtn(wsc.id, () => null));
+  }
+  /* famille, puis l'ADN */
+  const meta = el("div", "wg-meta"); if (fam) { const f = el("span", "wg-fam", fam[1]); f.style.setProperty("--f", fam[2]); meta.appendChild(f); } g.adn.forEach(x => meta.appendChild(el("span", "wg-adn", x)));
+  /* l'histoire écrite, puis la présentation Wikipédia (page vérifiée à l'avance), citée avec son lien et sa licence */
+  const wk = link && (link.fr || link.en) ? el("div", "wg-wiki") : null; if (wk) wk.appendChild(el("p", "wg-wait", T("Wikipédia…")));
+  const verified = wsc && wsc.arts && wsc.arts.length ? el("p", "curator", T("Atlas mondial") + " · " + tn(wsc.arts.length, "{n} artiste vérifié", "{n} artistes vérifiés")) : null;
+  const story = genreStory(root, g.origine ? [g.origine] : [], photo, [wk, meta, verified], !wsc);
+  if (wk && link) {
+    const none = () => { wk.remove(); if (!g.origine) story.s.classList.add("bare"); };
     genreHistory(g.id, link.fr, link.en, link.qid).then(h => {
-      wk.textContent = ""; if (!h) { wk.remove(); return; }
+      wk.textContent = ""; if (!h) { none(); return; }
       if (!link.exact) wk.appendChild(el("div", "kick", T("Pour situer · {0}", {0: h.title})));
       wk.appendChild(el("p", "", trimText(h.text, 620)));
       const src = el("p", "wg-src"); src.append(T("Source : "), link_(h.url, T("Wikipédia") + langNote(h.lang) + " · " + h.title), T(" · texte sous licence "), link_("https://creativecommons.org/licenses/by-sa/4.0/deed.fr", "CC BY-SA 4.0"));
       wk.appendChild(src);
-    }, () => wk.remove());
-  }
-  /* artistes vérifiés : seulement s'il y en a (sinon rien) */
-  if (wsc && wsc.arts && wsc.arts.length) {
-    root.appendChild(el("p", "curator", T("Atlas mondial") + " · " + tn(wsc.arts.length, "{n} artiste vérifié", "{n} artistes vérifiés")));
-    const acts = el("div", "sc-acts"), go = btn("big cop", null, () => sortir(wsc, null)); go.innerHTML = ICON.vinyl + "<span>" + T("Sortir un disque") + "</span>";
-    acts.append(go, btn("big ghost", T("Remplir le bac"), () => { closeSheet(); NAV.bac(wsc.id, null); })); root.appendChild(acts); root.appendChild(radioBtn(wsc.id, () => null));
-    const chips = el("div", "wg-arts"), grid = el("div", "wg-albums") as HTMLDivElement & {__tok?: object};
-    const show = async (a: Artist, b: HTMLButtonElement) => {
-      chips.querySelectorAll(".on").forEach(x => x.classList.remove("on")); b.classList.add("on");
-      const tok = {}; grid.__tok = tok; grid.textContent = ""; grid.appendChild(el("p", "muted", "…"));
-      let albums: Album[] = []; try { albums = (await worldAlbums(a)).slice(0, 9); } catch (e) { albums = []; }
-      if (grid.__tok !== tok) return; grid.textContent = "";
-      if (!albums.length) { grid.appendChild(el("p", "muted", T("Pas trouvé en écoute pour l'instant."))); return; }
-      albums.forEach(al => {
-        const card = btn("acard", null); card.appendChild(cover(al));
-        const m = el("div", "am"); m.append(el("b", "", al.t), el("span", "", al.a + (al.year ? " · " + al.year : ""))); card.appendChild(m);
-        card.addEventListener("click", () => albumSheet({...al, sc: wsc.id, cc2: g.pays, why: g.nom + " · " + a.n}, {ctx: {kind: "world", label: g.nom}}));
-        grid.appendChild(card);
-      });
-    };
-    const first = Math.max(0, o.artist ? wsc.arts.findIndex(a => ukey(a.n) === ukey(o.artist)) : 0);   // venu de la recherche : son artiste d'abord
-    wsc.arts.forEach((a, i) => { const b = btn("wg-art", a.n, () => show(a, b)) as HTMLButtonElement; chips.appendChild(b); if (i === first) requestAnimationFrame(() => { show(a, b); if (i) b.scrollIntoView?.({inline: "center", block: "nearest"}); }); });
-    root.append(chips, grid);
+    }, none);
   }
   /* genres voisins (jamais mélangés au bac) */
   const nb = worldNeighbours(g);
   if (nb.length) {
-    root.appendChild(el("p", "curator", T("Genres voisins")));
+    root.appendChild(el("h3", "sc-h3", T("Genres voisins")));
     const row = el("div", "wg-near");
     nb.forEach(x => { const b = btn("wg-nb", null, () => { closeSheet(); setTimeout(() => openWorld(x.id), 280); }); b.style.setProperty("--a", x.acc); b.append(el("b", "", x.nom), el("span", "", x.ville + " · " + x.annees)); row.appendChild(b); });
     root.appendChild(row);
@@ -483,41 +518,40 @@ export function openScene(id: string, o: {dec?: number | null; banner?: HTMLElem
   markExplore({sc: sc.id, c: sc.pays});
   makeRoom(id, 3);
   let dec = o.dec !== undefined ? o.dec : (SET.dec && itemsFor(sc, SET.dec).length ? SET.dec : null);
-  const root = el("div", "scene"); root.style.setProperty("--a", sc.acc);
-  const hero = el("div", "sc-hero"); const u = photoUrl(sc.photo, 900);
-  if (u) { const im = new Image(); im.alt = ""; im.decoding = "async"; im.referrerPolicy = "no-referrer"; im.onload = () => hero.classList.add("ok"); im.onerror = () => im.remove(); im.src = u; hero.appendChild(im); }
-  hero.appendChild(el("i", "tint"));
-  const ht = el("div", "sc-ht"); ht.append(el("h2", "", sc.nom), el("div", "kick", sc.lieu + " · " + sc.annees)); hero.appendChild(ht); root.appendChild(hero);
+  const root = el("div", "scene"), photo = photoUrl(sc.photo, 900), ctx = {kind: "scene", label: sc.nom}; root.style.setProperty("--a", sc.acc); const glow = lamp(root, "alb");
+  genreHead(root, sc.nom, sc.lieu + " · " + sc.annees, photo);
   if (o.banner) root.appendChild(o.banner);
-  const hist = el("div", "sc-hist"); sc.histoire.forEach(t => hist.appendChild(el("p", "", t))); root.appendChild(hist);
-  root.appendChild(el("p", "curator", T("Sélection Tuneaway · albums de référence, puis tout le catalogue")));
-  const acts = el("div", "sc-acts"), go = btn("big cop", null, () => sortir(sc, dec)); go.innerHTML = ICON.vinyl + "<span>" + T("Sortir un disque") + "</span>";
-  acts.append(go, btn("big ghost", T("Remplir le bac"), () => { closeSheet(); NAV.bac(sc.id, dec); })); root.appendChild(acts); root.appendChild(radioBtn(sc.id, () => dec));
-  const chips = el("div", "sc-decs"); root.appendChild(chips);
-  const grid = el("div", "grid3") as HTMLDivElement & {__tok?: object}; root.appendChild(grid);
+  genreActs(root, sc, () => dec);
+  const chips = el("div", "sc-decs"); root.appendChild(chips); const sh = shelf(root, "grid3", glow);
   const draw = () => {
     chips.textContent = "";
     [null, ...sc.decs].forEach(d => { const n = itemsFor(sc, d).length; chips.appendChild(btn("dchip" + (dec === d ? " on" : ""), (d ? decLabel(d) : T("Toutes")) + " · " + n, () => { dec = d; draw(); })); });
-    grid.textContent = ""; const tok = {}; grid.__tok = tok;
-    itemsFor(sc, dec).forEach(it => {
-      const card = btn("acard", null); card.appendChild(typoSleeve(it, sc));
-      const m = el("div", "am"); m.append(el("b", "", it.t), el("span", "", it.a + " · " + it.y)); card.appendChild(m);
-      if (isSeen(it)) card.appendChild(el("i", "seen", T("déjà proposé")));
-      card.addEventListener("click", async () => {
-        const al = await resolve(it, -6);
-        if (!al) { toast(T("Pas encore trouvé en écoute · cherche-le en vinyle")); NAV.shop({a: it.a, t: it.t, year: it.y, y0: it.y}); closeSheet(); return; }
-        albumSheet({...al, y0: it.y, year: it.y, sc: sc.id, cc2: sc.pays, why: T("Sélection {0}", {0: sc.nom})}, {ctx: {kind: "scene", label: sc.nom}});
-      });
-      grid.appendChild(card);
-      resolve(it, -1).then(al => { if (grid.__tok !== tok || !al || !al.cover) return; card.replaceChild(cover(al), card.firstChild!); });
+    sh.clear(); const has = (it: CurItem) => resolvedSync(it) ? 0 : 1, L = [...itemsFor(sc, dec)].sort((a, b) => has(a) - has(b));   // ce qui s'écoute d'abord
+    L.forEach((it, i) => {
+      const full = async () => { const al = await resolve(it, -6); return al ? {...al, y0: it.y, year: it.y, sc: sc.id, cc2: sc.pays, why: T("Sélection {0}", {0: sc.nom})} : null; };
+      const face = typoSleeve(it, sc), c = discCard(face, it.t, it.a + " · " + it.y, it.a + it.t, async () => {
+        const al = await full(); if (!al) { toast(T("Pas encore trouvé en écoute · cherche-le en vinyle")); NAV.shop({a: it.a, t: it.t, year: it.y, y0: it.y}); closeSheet(); return; }
+        albumSheet(al, {ctx});
+      }, full, ctx);
+      if (isSeen(it)) c.appendChild(el("i", "seen", T("déjà proposé"))); sh.add(c);
+      resolve(it, i < 4 ? -3 : -1).then(al => { if (!c.isConnected) return; if (!al) { c.querySelector(".ac-hear")?.remove(); return; } if (!al.cover) return; face.replaceWith(cover(al)); if (i < 2) sh.look(); });
     });
+    sh.count(L.length);
   };
-  draw(); openSheet(root, {half: true, closeButton: true});
+  draw(); root.appendChild(radioBtn(sc.id, () => dec));
+  genreStory(root, sc.histoire, photo, [el("p", "curator", T("Sélection Tuneaway · albums de référence, puis tout le catalogue"))]);
+  openSheet(root, {half: true, closeButton: true});
+}
+/** le prochain disque du genre, cherché (avec le début de sa musique) dès que la fiche est ouverte : « Sortir un disque » n'attend plus rien */
+let drawn: {k: string; al: Album | null; job: Promise<Album | null>} | null = null;
+function nextDisc(sc: Scene, dec: number | null) {
+  const k = sc.id + "/" + (dec || ""); if (drawn?.k === k && !(drawn.al && isSeen(drawn.al))) return drawn;
+  const d: NonNullable<typeof drawn> = {k, al: null, job: makeStream({sc: sc.id, dec, strict: !!sc.world}).next(1).then(([al]) => { if (!al) { if (drawn === d) drawn = null; return null; } d.al = al; void warmDisc(al); return al; }, () => { if (drawn === d) drawn = null; return null; })};   // genre mondial : strict, jamais de voisins
+  return drawn = d;
 }
 async function sortir(sc: Scene, dec: number | null) {
-  const s = makeStream({sc: sc.id, dec, strict: !!sc.world});   // genre mondial : strict, jamais de voisins
-  toast(T("Je fouille le bac {0}…", {0: sc.nom}));
-  const [al] = await s.next(1);
+  const d = nextDisc(sc, dec); if (!d.al) toast(T("Je fouille le bac {0}…", {0: sc.nom}));
+  const al = d.al || await d.job; if (drawn === d) drawn = null;
   if (!al) { toast(T("Tu as tout vu dans cette époque. Change de décennie, ou active « revoir » dans Réglages.")); return; }
   markSeen(al); closeSheet();
   NAV.play(al, {ctx: {kind: "scene", label: sc.nom + (dec ? " · " + decLabel(dec) : "")}});

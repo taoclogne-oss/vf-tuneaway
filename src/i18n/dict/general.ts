@@ -72,6 +72,7 @@ export const GENERAL: Dict = {
   "Ailleurs": ["Elsewhere", "Otro lugar", "Anderswo", "Altrove", "別の場所"],
   "Avion": ["Plane", "Avión", "Flugzeug", "Aereo", "飛行機"],
   "Revenir au monde": ["Back to the world", "Volver al mundo", "Zurück zur Weltkarte", "Torna al mondo", "世界に戻る"],
+  "Tous": ["All", "Todos", "Alle", "Tutti", "すべて"],
   "Toutes": ["All", "Todas", "Alle", "Tutte", "すべて"],
   "Ouvrir": ["Open", "Abrir", "Öffnen", "Apri", "開く"],
   "♪ Je cherche un extrait…": ["♪ Looking for a preview…", "♪ Buscando un fragmento…", "♪ Ich suche eine Hörprobe…", "♪ Cerco un'anteprima…", "♪ 試聴を探しています…"],

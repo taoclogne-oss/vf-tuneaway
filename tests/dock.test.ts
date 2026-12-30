@@ -65,5 +65,5 @@ describe("les rangées de choix qui défilent", () => {
 describe("pièges de mise en page déjà rencontrés", () => {
   const css = (f: string) => readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
   it("les pistes de la platine ne donnent pas leur mise en page aux titres trouvés par la recherche", () => { expect(css("src/features/platine/deck.css")).not.toMatch(/(^|[^\w-])(?<!li)\.trk(?![\w-])/m); });
-  it("la photo d'un genre ou d'un artiste va jusqu'au bord de la fiche", () => { expect(css("src/features/atlas/atlas.css")).toMatch(/\.scene\{[^}]*display:flow-root/); expect(css("src/features/artist/artist.css")).toMatch(/\.art-page\{[^}]*display:flow-root/); });
+  it("la photo d'un artiste va jusqu'au bord de la fiche", () => { expect(css("src/features/artist/artist.css")).toMatch(/\.art-page\{[^}]*display:flow-root/); });
 });

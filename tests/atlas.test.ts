@@ -334,7 +334,7 @@ describe("Atlas mondial : 394 genres à leur ville d'origine + genres ajoutés (
     await vi.advanceTimersByTimeAsync(20);
     expect(text(s, ".wg-wiki p")).toMatch(/genre musical turc/);
     expect(text(s, ".wg-src")).toMatch(/Wikipédia · Arabesk/); expect(text(s, ".wg-src")).toMatch(/CC BY-SA/);
-    expect([...s.querySelectorAll(".wg-art")].map(b => b.textContent)).toEqual(["Orhan Gencebay", "Müslüm Gürses"]);
+    expect([...s.querySelectorAll(".wg-art")].map(b => b.textContent)).toEqual(["Tous", "Orhan Gencebay", "Müslüm Gürses"]);
     expect(text(s, ".curator")).toMatch(/2 artistes vérifiés/);
     expect(s.textContent).not.toMatch(/Sélection Tuneaway/);                       // réservé aux 10 scènes signées
     [...s.querySelectorAll<HTMLButtonElement>(".sc-acts .big")].find(b => b.textContent === "Remplir le bac")!.click();
