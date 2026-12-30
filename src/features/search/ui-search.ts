@@ -24,6 +24,7 @@ import type {CatArtist, CatAlbum, CatHits, SearchHit} from "../atlas/ui-atlas";
 import {clearRecents, keepRecent, recents, type Kept} from "./recent";
 import {t as T, tk, tn} from "../../i18n/i18n";
 
+const byName = new Intl.Collator("fr").compare;   // préparé une fois : localeCompare le refait à chaque comparaison
 export interface Deps {
   catalog(q: string, fam: string | null): CatHits;
   web(q: string): Promise<WebFound>;
@@ -116,7 +117,7 @@ export function openSearch(d: Deps) {
     }); into.appendChild(box);
     into.appendChild(btn("big ghost sq-all", T("Tous les genres") + " · " + list.length, () => { inp.value = lastQ = ""; all = true; draw(); top(); }));
   };
-  const known = (a: SearchHit, b: SearchHit) => popularite(b.id) - popularite(a.id) || a.nom.localeCompare(b.nom, "fr");
+  const known = (a: SearchHit, b: SearchHit) => popularite(b.id) - popularite(a.id) || byName(a.nom, b.nom);
   const top = () => { const s = document.getElementById("sheet"); if (s) s.scrollTop = 0; };
   /** une longue liste, dessinée au fur et à mesure qu'on descend */
   const long = (list: SearchHit[]) => {
@@ -128,7 +129,7 @@ export function openSearch(d: Deps) {
     const f = FAMILIES.find(x => x[0] === fam), h = btn("sq-band" + (f ? "" : " plain"), null, () => { all = false; if (fam) d.setFam(null); draw(); top(); }), tx = el("span", "sq-name"), x = el("i", "sq-x"); if (f) h.style.setProperty("--f", f[2]);
     tx.append(el("b", "", f ? T(f[1]) : T("Tous les genres")), el("span", "", tn(list.length, "{n} genre", "{n} genres"))); x.innerHTML = ICON.x; h.append(tx, x); h.setAttribute("aria-label", T("Toutes familles")); res.appendChild(h);
     const seg = el("div", "togs sq-sort"); ([[false, tk("Les plus connus")], [true, tk("De A à Z")]] as [boolean, string][]).forEach(([v, lb]) => { const b = btn("tog" + (az === v ? " on" : ""), T(lb), () => { az = v; draw(); }); b.setAttribute("aria-pressed", String(az === v)); seg.appendChild(b); }); res.appendChild(seg);
-    long(az ? [...list].sort((a, b) => a.nom.localeCompare(b.nom, "fr")) : [...list].sort(known));
+    long(az ? [...list].sort((a, b) => byName(a.nom, b.nom)) : [...list].sort(known));
   };
 
   /* ---------- on tape : le meilleur d'abord ---------- */

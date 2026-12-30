@@ -119,7 +119,7 @@ const sheetClosed = new Set<() => void>();
 export const onSheetClosed = (fn: () => void) => { sheetClosed.add(fn); };
 export function openSheet(node: Node, opts: {tall?: boolean; half?: boolean; find?: boolean; onClose?: () => void; closeButton?: boolean; clear?: boolean} = {}) {
   const s = $("sheet"), inner = $("sheetin"); inner.textContent = "";
-  const grab = el("div", "grab"); inner.append(grab, node);
+  const grab = el("div", "grab"), kind = node instanceof HTMLElement ? node : null; if (kind) { grab.dataset.of = kind.className; if (kind.querySelector(".stick")) grab.classList.add("g-stick"); } inner.append(grab, node);   // la poignée sait ce que porte la fiche (:has() faisait recalculer toute la page à chaque geste)
   /* bouton « refermer » (chevron bas) en haut à droite : reste visible pendant le défilement ;
      le glissement vers le bas reste possible */
   if (opts.closeButton) {
