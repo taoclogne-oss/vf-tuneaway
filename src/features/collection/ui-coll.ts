@@ -177,7 +177,7 @@ function drawBib(b: HTMLElement) {
   if (!H.length && !L.length && !O.length) {
     b.appendChild(emptyState({icon: ICON.vinyl, title: T("Ta bibliothèque est vide"),
       text: T("Pendant l'écoute, le cœur garde un morceau et le marque-page met un disque de côté. Sur la fiche vinyle (Shop) : « Je l'ai ».")}));
-    const ways = el("div", "deck-ways"); ways.append(btn("pill cop", T("Écouter le disque du jour"), () => NAV.go("deck")), btn("pill ghost", T("Ouvrir l'Atlas"), () => NAV.go("atlas"))); if (!log().length) b.appendChild(ways);
+    const ways = el("div", "co-ways"); ways.append(log().length ? btn("pill cop", T("Ouvrir le Bac"), () => NAV.go("bac")) : btn("pill cop", T("Écouter le disque du jour"), () => NAV.go("deck")), btn("pill ghost", T("Ouvrir l'Atlas"), () => NAV.go("atlas"))); b.appendChild(ways);   // jamais un écran vide sans porte de sortie
     return;
   }
   const head = (id: Shelf, title: string, n: number) => {
