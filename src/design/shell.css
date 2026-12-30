@@ -92,14 +92,14 @@ body.typing #dock{visibility:hidden}
 #sheet.find{top:calc(var(--st) + 12px);max-height:none;padding-bottom:calc(var(--sb) + 28px + var(--kb,0px))}
 #sheet.find .stick{position:sticky;top:48px;z-index:2;padding-bottom:6px}
 .stick>*{margin-top:0!important}
-.stick>.search{background:#2a2a2d}
+.stick>.search{background:var(--fill-2)}
 html[data-pal=galerie] .stick>.search{background:#e9e9ec}
 /* la liste s'éteint derrière le champ au lieu de ressortir autour de ses bords ronds */
-#sheet.find.moved .stick::before{content:"";position:absolute;z-index:-1;inset:-10px -22px -8px;background:linear-gradient(#1c1c1e,#19191b 80%,rgb(25 25 27 / 0));pointer-events:none}
+#sheet.find.moved .stick::before{content:"";position:absolute;z-index:-1;inset:-10px -22px -8px;background:linear-gradient(color-mix(in srgb,rgb(var(--lum)) 4%,var(--solid)),color-mix(in srgb,rgb(var(--lum)) 3%,var(--solid)) 80%,transparent);pointer-events:none}
 html[data-pal=galerie] #sheet.find .stick::before{display:none}
 /* poignée : la fiche suit le doigt ; le contenu s'efface dessous au lieu d'être coupé */
 #sheet .grab{position:sticky;top:0;height:58px;margin-bottom:-24px;z-index:3;cursor:grab;touch-action:none;pointer-events:none}
-#sheet:is(.tall,.find).moved .grab{background:linear-gradient(#1e1e20 42%,rgb(30 30 32 / 0))}
+#sheet:is(.tall,.find).moved .grab{background:linear-gradient(color-mix(in srgb,rgb(var(--lum)) 5%,var(--solid)) 42%,transparent)}
 #sheet.find.moved:has(.stick) .grab{background:linear-gradient(#1e1e20 41px,rgb(30 30 32 / 0) 49px)}
 #sheet.moved:not(.tall):not(.find) .grab{background:linear-gradient(rgb(18 18 20 / .92) 34%,rgb(18 18 20 / 0))}
 html[data-pal=galerie] #sheet .grab{background:none!important}

@@ -15,7 +15,8 @@ vi.mock("../src/features/atlas/globe", () => ({
       focusWorld: (id: string, o: FocusOpts = {}) => { mockGlobe.calls.push(["focusWorld", [id, o]]); o.done?.(); }};
   }
 }));
-vi.mock("../src/services/data", () => ({appleUrl: () => "https://music.apple.com/fr/album/1", artistSongs: async () => [], STALE: "remplacée", appleCover: async () => null, appleArtistCover: async () => null, bareTitle: (s: string) => s, 
+vi.mock("../src/services/data", () => ({
+  unpack: () => null, readyDisco: async () => null,appleUrl: () => "https://music.apple.com/fr/album/1", artistSongs: async () => [], STALE: "remplacée", appleCover: async () => null, appleArtistCover: async () => null, bareTitle: (s: string) => s, 
   resolveItem: async (it: {a: string; t: string; y: number}) => ({id: "x" + it.t, t: it.t, a: it.a, year: it.y, src: "apple", cover: null}),
   resolvedSync: () => false, loadArtist: async () => [], itunesDown: () => false, srcOf: () => "apple",
   albumTracks: async () => [{i: 0, n: 1, disc: 1, t: "Piste 1", ms: 200000, src: "https://audio.test/p.m4a", id: "t0"}],
@@ -268,13 +269,14 @@ describe("Atlas mondial : 394 genres à leur ville d'origine + genres ajoutés (
     const {V} = await freshAtlas();
     (V.querySelector(".a-find") as HTMLButtonElement).click();
     const s = sheet(), inp = s.querySelector<HTMLInputElement>(".gs-in")!;
-    expect(inp.placeholder).toBe("Artiste, titre, album, genre, pays…");
+    expect(inp.placeholder).toBe("Artiste, titre, genre, pays…");
     inp.value = "Sting"; inp.dispatchEvent(new Event("input"));
     await vi.advanceTimersByTimeAsync(650);
     const web = s.querySelector(".gs-web")!;
-    expect([...web.querySelectorAll(".gs-sec")].map(x => x.textContent)).toEqual(["Partout · en écoute sur Apple Music", "Artistes", "Albums", "Titres"]);
+    expect([...web.querySelectorAll(".gs-sec")].map(x => x.textContent)).toEqual(["Partout · en écoute sur Apple Music", "Titres", "Albums"]);
     expect(web.querySelector(".gs-row.trk")!.textContent).toContain("Englishman in New York");
-    [...web.querySelectorAll<HTMLButtonElement>(".gs-row.art")].find(r => r.textContent!.startsWith("Sting"))!.click();
+    expect(text(web, ".sq-top b")).toBe("Sting");                              // le meilleur résultat, en grand
+    web.querySelector<HTMLElement>(".sq-top")!.click();
     expect(text(sheet(), ".art-page h2")).toBe("Sting");
   });
 
@@ -288,7 +290,7 @@ describe("Atlas mondial : 394 genres à leur ville d'origine + genres ajoutés (
     expect([...sheet().querySelectorAll(".gs-row b")].some(b => b.textContent === "Arabesk")).toBe(true);
     inp = sheet().querySelector<HTMLInputElement>(".gs-in")!;
     inp.value = "müslüm"; inp.dispatchEvent(new Event("input"));
-    [...sheet().querySelectorAll<HTMLButtonElement>(".gs-row.art")][0].click();
+    sheet().querySelector<HTMLElement>(".sq-top.art")!.click();
     await vi.advanceTimersByTimeAsync(750);
     expect(text(sheet(), ".art-page h2")).toBe("Müslüm Gürses");
     expect([...sheet().querySelectorAll(".art-g .dchip")].some(b => b.textContent === "Arabesk")).toBe(true);   // son genre reste à un geste
@@ -302,7 +304,7 @@ describe("Atlas mondial : 394 genres à leur ville d'origine + genres ajoutés (
     expect(s.querySelector(".gs-in")).not.toBeNull();
     const inp = s.querySelector<HTMLInputElement>(".gs-in")!;
     inp.value = "kizomba"; inp.dispatchEvent(new Event("input"));
-    const row = [...s.querySelectorAll<HTMLButtonElement>(".gs-row")].find(r => r.textContent!.startsWith("Kizomba"))!;
+    const row = s.querySelector<HTMLElement>(".sq-top.gen")!; expect(text(row, "b")).toBe("Kizomba");
     row.click();
     expect(mockGlobe.calls.some(c => c[0] === "focusWorld" && c[1][0] === "kizomba")).toBe(true);
     expect(sheet().classList.contains("on")).toBe(false);                       // on voit d'abord le lieu dans le cercle
@@ -352,7 +354,7 @@ describe("Atlas mondial : 394 genres à leur ville d'origine + genres ajoutés (
   it("filtre de famille mémorisé (ph17:set) ; la décennie estompe les genres pas encore nés", async () => {
     const {V} = await freshAtlas();
     (V.querySelector(".a-find") as HTMLButtonElement).click();
-    [...sheet().querySelectorAll<HTMLButtonElement>(".gs-fams .dchip")].find(b => b.textContent === "Électronique")!.click();
+    [...sheet().querySelectorAll<HTMLButtonElement>(".gs-fams .sq-div")].find(b => b.textContent!.startsWith("Électronique"))!.click();
     expect(JSON.parse(localStorage.getItem("ph17:set")!).fam).toBe("electro");
     const last = mockGlobe.calls.filter(c => c[0] === "setWorldFilter").at(-1)![1] as [(g: {fam: string}) => boolean, (g: {debut: number | null}) => boolean];
     expect(last[0]({fam: "rock"})).toBe(true);                                 // autre famille : masquée

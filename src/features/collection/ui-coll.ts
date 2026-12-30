@@ -54,7 +54,7 @@ const probeNet = probe as unknown as () => Promise<[string, string, boolean][]>;
 const sceneName = (id: string) => { const s = (SC as unknown as Map<string, {nom: string}>).get(id); return s ? s.nom : worldById.get(id)?.nom || id; };
 const decName = decLabel as (d: number) => string;
 const CNAME: Record<string, string> = Object.fromEntries((COUNTRIES as unknown as {c: string; name: string}[]).map(c => [c.c, c.name]));
-export const cname = (c: string) => countryName(c, CNAME[c] || c);
+export const cname = (c: string) => countryName(c, CNAME[c === "GB" ? "UK" : c] || c);
 
 let V: HTMLElement | null = null, openId: string | null = null;
 let tab: Tab = SET.collTab === "crates" ? "crates" : "bib";

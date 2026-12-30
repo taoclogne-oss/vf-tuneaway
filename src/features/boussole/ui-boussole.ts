@@ -123,7 +123,7 @@ export function openBoussole() {
     const x = px(pos.x), y = px(pos.y), r = held ? 27 : 19; c.beginPath(); c.arc(x, y, r, 0, 7); c.lineWidth = 6; c.strokeStyle = "rgb(8 8 10 / .55)"; c.stroke(); c.lineWidth = 3; c.strokeStyle = col; c.stroke(); c.beginPath(); c.arc(x, y, 4.4, 0, 7); c.fillStyle = col; c.fill();
     if (moving || u < 1) ask();
   };
-  const fit = () => { const s = Math.floor(Math.min(box.clientWidth - 20, box.clientHeight, 620)); if (s < 60) return; disc.style.width = disc.style.height = s + "px"; if (R !== s / 2) { R = s / 2; paintBack(); } ask(); };
+  const fit = () => { const s = Math.floor(Math.min(box.clientWidth - 20, box.clientHeight, 880)); if (s < 60) return; disc.style.width = disc.style.height = s + "px"; if (R !== s / 2) { R = s / 2; paintBack(); } ask(); };
   const ro = typeof ResizeObserver === "function" ? new ResizeObserver(fit) : null; ro?.observe(box); sayFrom(); middle(); land(cur, false); fit(); h.focus({preventScroll: true});
 }
 /** un texte qui suit le bord du disque ; il se retourne dans la moitié du bas pour rester lisible, et se tait s'il n'a pas la place */

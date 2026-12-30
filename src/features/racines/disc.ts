@@ -7,9 +7,9 @@ import type {Album} from "../../core/types";
 import {coverAt, faceOf} from "./faces";
 import {info} from "./graph";
 
-export function genreDisc(id: string, px: number, cls = ""): HTMLElement {
+export function genreDisc(id: string, px: number, cls = "", /** longue liste : l'image n'est demandée qu'en approchant */ lazy = false): HTMLElement {
   const d = el("i", "ra-d" + (cls ? " " + cls : "")), al = faceOf(id); d.setAttribute("aria-hidden", "true"); d.style.setProperty("--a", info(id)?.color || "#888");
-  if (al) { const im = new Image(); im.alt = ""; im.decoding = "async"; im.referrerPolicy = "no-referrer"; im.draggable = false; im.onload = () => im.classList.add("ok"); im.onerror = () => im.remove(); im.src = coverAt(al, px); d.appendChild(im); }
+  if (al) { const im = new Image(); im.alt = ""; im.decoding = "async"; im.referrerPolicy = "no-referrer"; im.draggable = false; if (lazy) im.loading = "lazy"; im.onload = () => im.classList.add("ok"); im.onerror = () => im.remove(); im.src = coverAt(al, px); d.appendChild(im); }
   return d;
 }
 /** le pays seul, quand la place manque */

@@ -2,7 +2,7 @@
 import {el, btn, svgBtn, link, ICON, cover, openSheet, closeSheet, toast} from "../core/dom";
 import {isSide, toggleSide, crates, newCrate, toggleInCrate, akey, onChange} from "../core/store";
 import {historyText} from "../services/liner";
-import {appleUrl} from "../services/data";
+import {appleUrl, VARIOUS as MANY} from "../services/data";
 import {appleAff} from "../features/money/money";
 import * as CUR from "../features/discovery/curation";
 import {NAV, type PlayOpts} from "../app/nav";
@@ -81,8 +81,11 @@ export function albumSheet(al: Album, ctx?: PlayOpts) {
   top.appendChild(m); root.appendChild(top);
   const acts = el("div", "as-acts");
   const play = btn("big cop", null, () => { closeSheet(); NAV.play(al, ctx || {}); }); play.innerHTML = ICON.vinyl + "<span>" + T("Sortir le disque") + "</span>";
-  acts.append(play, keepBtn(() => al, "rb"), svgBtn("rb", ICON.plus, T("Ajouter à une playlist"), () => crateSheet(al)), svgBtn("rb", ICON.shop, T("Vinyle : éditions et prix"), () => { closeSheet(); NAV.shop(al); }));
-  root.appendChild(acts);
+  acts.appendChild(play); root.appendChild(acts);
+  const named = (b: HTMLElement, name: string) => { b.appendChild(el("span", "", name)); return b; }, quick = el("div", "dk-quick as-quick");
+  quick.append(named(keepBtn(() => al, "dk-q"), T("Garder")), named(svgBtn("dk-q", ICON.plus, T("Ajouter à une playlist"), () => crateSheet(al)), T("Playlist")), named(svgBtn("dk-q", ICON.shop, T("Vinyle : éditions et prix"), () => { closeSheet(); NAV.shop(al); }), T("Shop")));
+  if (!(MANY as RegExp).test(al.a)) quick.appendChild(named(svgBtn("dk-q", ICON.who, T("Page de l'artiste"), () => NAV.artist(al.a)), T("Artiste")));
+  root.appendChild(quick);
   const notes = el("div", "as-notes"); notes.appendChild(el("div", "kick", T("Histoire"))); const p = el("p", "", T("Recherche dans Wikipédia…")); notes.appendChild(p); root.appendChild(notes);
   historyText(al, 300).then(h => {
     if (!p.isConnected) return;

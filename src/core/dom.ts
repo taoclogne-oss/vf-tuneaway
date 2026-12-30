@@ -43,6 +43,7 @@ export const ICON = {
   search: '<svg viewBox="0 0 24 24"><circle cx="10.800" cy="10.800" r="6.600"/><path d="m15.700 15.700 4.600 4.600"/></svg>',
   check: '<svg viewBox="0 0 24 24"><path d="m5.200 12.600 4.400 4.500L18.900 7.200"/></svg>',
   info: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.800"/><path d="M12 11.200v5"/><path d="M12 7.900h.01" stroke-width="2.300"/></svg>',
+  who: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.600 20.200c.3-4 3.500-6.200 7.400-6.200s7.100 2.200 7.400 6.200z"/></svg>',
   star: '<svg viewBox="0 0 24 24"><path d="M12 3.900c.3 0 .6.200.7.400l2.100 4.400 4.800.7c.7.100 1 .9.5 1.400l-3.500 3.400.8 4.800c.1.700-.6 1.200-1.200.9L12 17.600l-4.300 2.300c-.6.300-1.300-.2-1.200-.9l.8-4.800-3.500-3.400c-.5-.5-.2-1.300.5-1.400l4.800-.7 2.100-4.400c.2-.2.500-.4.800-.4z"/></svg>',
   globe: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.800"/><ellipse cx="12" cy="12" rx="3.900" ry="8.800"/><path d="M3.400 12h17.200"/></svg>',
   /* la Boussole : le disque, et l'aiguille qui part du centre */

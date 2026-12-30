@@ -12,6 +12,7 @@ import {sidesOf} from "./sides";
 import {createPreviewEngine, type Engine} from "./engine";
 import {ukey} from "../../core/util";
 import {discKey, findVideos, playlistOf} from "../../data/youtube";
+import {dial} from "../../services/net";
 import {t as T} from "../../i18n/i18n";
 
 export {sidesOf};
@@ -132,14 +133,14 @@ export const playWanted = () => wanted;
 /** le disque de devant dans le Bac : ses pistes, puis le son de la première, arrivent d'avance */
 export function warmDisc(al: Album) {
   const c = (typeof navigator !== "undefined" && (navigator as Navigator & {connection?: {saveData?: boolean}}).connection) || null;
-  if (offline() || wantsFull()) return Promise.resolve();
+  if (offline() || wantsFull()) return Promise.resolve(); dial();
   return albumTracks(al, -5).then((tr: Track[]) => { const t = tr[sidesOf(tr)[0]?.idx.find(i => tr[i].src) ?? -1]; if (t && !c?.saveData && P.al !== al) engine.warm?.(t); }).catch(() => {});
 }
 export async function load(al: Album, opts: LoadOpts = {}) {
   const tok = ++loadTok; wanted = false; refused = null; aside = !!opts.aside; cutAt = 0; missed = opts.at; clearTimeout(backT); engine.pause(); clearTimeout(startT); turning = chained = waiting = false; flipEnd = outEnd = 0;
   P.al = al; P.tracks = []; P.sides = []; P.side = 0; P.i = -1; P.started = false; P.pendingSeek = null;
   if (opts.queue) P.queue = opts.queue.slice(); if (opts.ctx !== undefined) P.ctx = opts.ctx;
-  setState("loading", ""); emit("load", al);
+  setState("loading", ""); emit("load", al); if (!offline()) dial();
   let tr: Track[] = [], down = false;
   try { tr = await albumTracks(al); } catch (e) { down = true; }
   if (tok !== loadTok) return false;
