@@ -269,6 +269,16 @@ export function markViewed(al: Album) { const k = akey(al); if (!k || k === "|" 
 
 /* ---------- journal d'écoute (passeport hebdomadaire) ---------- */
 export interface LogEntry { k: string; t: number; a: string; al: string; cover: string | null; y: number | null; c: string | null; sc: string | null; g: string | null; /** identifiant et source du disque, pour le relancer sans le rechercher (absents des vieilles entrées) */ id?: string; src?: string | null }
+/* ---------- le vrai vinyle posé chez soi (Mon étagère) : les plus récents d'abord ---------- */
+export interface Spin { k: string; at: number }
+const SPINS: Spin[] = ld<Spin[]>("spins", []), dayAt = (t: number) => new Date(t).toDateString();
+export const spins = (): readonly Spin[] => SPINS;
+export const spunToday = (al: Pick<Album, "a" | "t">, now = Date.now()) => SPINS.some(s => s.k === akey(al) && dayAt(s.at) === dayAt(now));
+/** note qu'on vient de le poser ; un second appui le même jour l'annule. Rend vrai s'il est noté. */
+export function toggleSpin(al: Pick<Album, "a" | "t">, now = Date.now()) {
+  const k = akey(al), i = SPINS.findIndex(s => s.k === k && dayAt(s.at) === dayAt(now)); if (i >= 0) SPINS.splice(i, 1); else { SPINS.unshift({k, at: now}); if (SPINS.length > 3000) SPINS.length = 3000; }
+  sv("spins", SPINS); emit("vinyl"); return i < 0;
+}
 export interface PlayInfo { y?: number | null; c?: string | null; sc?: string | null; g?: string | null }
 let LOG: LogEntry[] = ld("log", []);
 /** le journal garde les 1 500 dernières écoutes ; des plus anciennes, on garde l'essentiel (sinon l'XP baisserait en écoutant) :

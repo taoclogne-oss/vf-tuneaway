@@ -27,6 +27,7 @@ const LISTS: Record<string, {id: (x: Rec) => string; skip?: string[]; max?: numb
   want: {id: by, skip: ["cover", "last", "hit"]},
   reviews: {id: x => by(x) + "#" + ukey((x.tr as string) || "")},
   revin: {id: x => String(x.id), max: 500},
+  spins: {id: x => x.k + "@" + x.at, max: 3000},
   tastes: {id: x => x.q + "@" + x.at}
 };
 const at = (x: Rec) => Number(x.at) || 0;
