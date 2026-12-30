@@ -14,8 +14,7 @@ import {el, btn, svgBtn, ICON, cover, openSheet, closeSheet, toast} from "../../
 import * as CUR from "../discovery/curation";
 import {makeStream, makeMixStream, sceneById, type Stream} from "../discovery/discover";
 import {SET, saveSet, markSeen, akey} from "../../core/store";
-import {warmTracks} from "../../services/data";
-import {P} from "../platine/player";
+import {P, warmDisc, wantsFull} from "../platine/player";
 import {keepBtn, albumSheet} from "../../shared/ui-common";
 import {dayCard, dayBadge} from "./ui-day";
 import {NAV} from "../../app/nav";
@@ -383,9 +382,13 @@ function takeOut(r?: HTMLElement | null) {
   const al = front(); if (!al) return;
   r = r || document.querySelector<HTMLElement>(`#bin .rec[data-i="${B.i}"]`);
   markSeen(al);
-  if (r) { const rr = r; rr.classList.add("out"); setTimeout(() => rr.classList.remove("out"), 900); }
-  setTimeout(() => NAV.play(al, playCtx()), r ? 420 : 0);
+  /* la musique part MAINTENANT, pendant l'appui (règle de l'iPhone, et rien à attendre) ; le disque sort du bac, puis la Platine s'ouvre */
+  if (!r || wantsFull()) { NAV.play(al, playCtx()); return; }
+  const rr = r; rr.classList.add("out"); document.body.classList.add("taking"); NAV.start(al, playCtx());
+  setTimeout(() => { rr.classList.remove("out"); document.body.classList.remove("taking"); if (P.al === al) NAV.go("deck"); }, OUT_MS);
 }
+/** le disque qui sort du bac, avant l'ouverture de la Platine */
+export const OUT_MS = 300;
 const endText = () => B.all ? T("Tout le catalogue t'a été proposé.") : T("Tout le {0} disponible t'a été proposé.", {0: label()});
 /** au bout : proposer « Tous les genres » (choix explicite), une autre scène, ou revoir */
 function endChoices(end: HTMLElement) {
@@ -407,8 +410,8 @@ function updInfo() {
   /* resté devant assez longtemps = proposé (ne reviendra plus) */
   B.seenT = setTimeout(() => { if (front() === al) markSeen(al); }, SEEN_AFTER_MS);
   /* ses morceaux se préparent pendant qu'on le regarde : « Sortir le disque » est immédiat */
-  warmT = setTimeout(() => { if (front() === al && V?.offsetParent) warmTracks(al); }, WARM_MS);
+  warmT = setTimeout(() => { if (front() === al && V?.offsetParent) void warmDisc(al); }, WARM_MS);
 }
-const WARM_MS = 500; let warmT: ReturnType<typeof setTimeout> | undefined;
+const WARM_MS = 260; let warmT: ReturnType<typeof setTimeout> | undefined;
 export const bacState = B;
 export const bacKey = (al: Album) => akey(al);

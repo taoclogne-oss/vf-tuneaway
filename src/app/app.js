@@ -9,7 +9,7 @@ import {NAV} from "./nav";
 import {initBack} from "./back";
 import {initKeys} from "./keys";
 import {applyText} from "./text-size";
-import {P, on, load, wantsFull, toggle, next, prev, restore, time, current, setEngine, onVideo, hideVideo} from "../features/platine/player";
+import {P, on, load, unlock, wantsFull, toggle, next, prev, restore, time, current, setEngine, onVideo, hideVideo} from "../features/platine/player";
 import {mountAtlas, startGlobe, stopGlobe, openGenre, atlasGlobe, relabelAtlas, openArtist} from "../features/atlas/ui-atlas";
 import {mountBac, showBac, bacSet, refreshBac} from "../features/bac/ui-bac";
 import {mountDeck, refreshDeck} from "../features/platine/ui-deck";
@@ -59,8 +59,10 @@ function go(v) {
   mini();
 }
 NAV.go = go; NAV.view = () => view;
-NAV.play = (al, o = {}) => { load(al, {queue: o.queue || [], ctx: o.ctx || null, autoplay: !!o.autoplay, ...(o.at ? {at: o.at} : {})}); go("deck"); };
-NAV.listen = (al, o = {}) => { void load(al, {queue: [], ctx: o.ctx || null, autoplay: true, aside: true, ...(o.at ? {at: o.at} : {})}).then(ok => { if (!ok && P.al === al && P.state === "ready" && P.msg) toast(P.msg); }); mini(); };
+/* sortir un disque = l'écouter : le son part pendant l'appui, la Platine s'ouvre dessus. En vidéo (YouTube), l'écran d'abord : elle doit être visible. */
+NAV.start = (al, o = {}) => { unlock(); void load(al, {queue: o.queue || [], ctx: o.ctx || null, autoplay: o.autoplay !== false, now: true, ...(o.at ? {at: o.at} : {})}); };
+NAV.play = (al, o = {}) => { if (wantsFull()) go("deck"); NAV.start(al, o); if (view !== "deck") go("deck"); };
+NAV.listen = (al, o = {}) => { unlock(); void load(al, {queue: [], ctx: o.ctx || null, autoplay: true, now: true, aside: true, ...(o.at ? {at: o.at} : {})}).then(ok => { if (!ok && P.al === al && P.state === "ready" && P.msg) toast(P.msg); }); mini(); };
 NAV.shop = al => { go("shop"); showShop(al || null); };
 NAV.scene = (id, o) => { go("atlas"); openGenre(id, o || {}); };
 NAV.artist = (n, o) => openArtist(n, o);

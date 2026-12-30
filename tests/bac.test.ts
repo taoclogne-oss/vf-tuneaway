@@ -25,7 +25,7 @@ async function freshBac(last: string | null = "citypop") {
   const st = await import("../src/core/store");
   const {NAV} = await import("../src/app/nav");
   const played: {al: Album; o: unknown}[] = [];
-  NAV.play = (al: Album, o?: unknown) => { played.push({al, o}); };
+  NAV.play = NAV.start = (al: Album, o?: unknown) => { played.push({al, o}); };
   const V = document.getElementById("v-bac")!;
   bac.mountBac(V); bac.showBac();
   await vi.advanceTimersByTimeAsync(50);   // le flux sort ses premiers disques

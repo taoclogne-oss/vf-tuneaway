@@ -85,9 +85,9 @@
   --dur-spring:.46s;
   --dur-press:.14s;--dur-fast:.2s;--dur:.28s;--dur-slow:.42s;--dur-sheet:.46s;
   /* lancement de la platine (alignés sur player.ts : ARM_SWING_MS, CUE_DROP_MS, DISC_FLIP_MS ; vérifié par les tests) */
-  --arm-swing:1s;
-  --cue-drop:1s;
-  --disc-flip:1.5s;
+  --arm-swing:.42s;
+  --cue-drop:.33s;
+  --disc-flip:1s;
   --spin-33:1.8s;
 
   /* ---------- gabarit ---------- */
