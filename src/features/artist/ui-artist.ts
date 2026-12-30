@@ -53,6 +53,13 @@ export function artistPage(n: string, o: ArtistPage = {}) {
   const src = el("p", "art-src"), story = genreStory(root, [], null, [src], false, T("Biographie")); story.s.classList.add("art-bio"); story.s.hidden = true;
   openSheet(root, {tall: true, closeButton: true});
 
+  /* le bandeau n'est jamais vide : la pochette de son disque le plus connu, en attendant sa photo (ou à sa place, s'il n'en a pas) */
+  let faced = false;
+  const face = (al?: Album | null) => {
+    const u = al && !faced && !hero.matches(".ok,.none") ? cover(al, true).querySelector("img")?.src : ""; if (!u) return; faced = true;
+    const im = new Image(); im.alt = ""; im.decoding = "async"; im.referrerPolicy = "no-referrer"; im.className = "art-face"; im.onload = () => im.classList.add("in"); im.onerror = () => { im.remove(); hero.classList.add("none"); }; im.src = u; hero.prepend(im);
+  };
+  const bare = () => { if (!faced) hero.classList.add("none"); };
   const card = artistCard(n, o).catch(() => null);
   const song = (x: ArtistTop) => {
     const r = el("div", "hrow"), k = "titre:" + x.al.id + x.t, get = () => ({al: {...x.al, why: n}, ctx, at: {i: 0, n: x.t}}), m = hear(btn("hmain", null), k, x.t, get, el("i")), d = el("div"), side = el("div", "hacts");
@@ -60,19 +67,19 @@ export function artistPage(n: string, o: ArtistPage = {}) {
     side.append(hear(btn("hb play", null), k, x.t, get), o.shop ? svgBtn("hb", ICON.shop, T("Fiche vinyle (Shop)"), () => open(x.al, x.t)) : svgBtn("hb", ICON.vinyl, T("Fiche du disque"), () => open(x.al, x.t))); r.append(m, side); return r;
   };
   void card.then(c => {
-    if (!c) return;
+    if (!c) return; face(c.top[0]?.al);
     if (c.top.length) { const list = el("div", "hlist"); c.top.forEach(x => list.appendChild(song(x))); tops.append(sec("", T("Titres")), list); }
     if (c.am) root.appendChild(link("srcbtn", T("Écouter sur Apple Music") + " ↗", appleAff("https://music.apple.com/fr/artist/" + c.am)));
   });
   /* sa vie : la fiche de CET artiste (son numéro), jamais celle d'un homonyme ; rien trouvé = la page s'en passe */
   void card.then(c => artistBio(n, {dz: o.dz, am: o.am || (c && c.am), ja: o.ja})).then(h => {
     if (h && h.pic) {
-      const pic = h.pic, im = new Image(); im.alt = ""; im.decoding = "async"; im.referrerPolicy = "no-referrer"; im.onerror = () => { im.remove(); hero.classList.add("none"); };
-      im.onload = () => { lit = true; glow(pic.src); hero.classList.add("ok"); src.appendChild(link("art-credit", T("Photo") + " · " + pic.by + "\u00a0↗", pic.url)); story.s.hidden = false; }; im.src = pic.src; hero.prepend(im);
-    } else hero.classList.add("none");
+      const pic = h.pic, im = new Image(); im.alt = ""; im.decoding = "async"; im.referrerPolicy = "no-referrer"; im.onerror = () => { im.remove(); bare(); };
+      im.onload = () => { lit = true; glow(pic.src); hero.classList.add("ok"); im.classList.add("in"); setTimeout(() => hero.querySelector(".art-face")?.remove(), 700); src.appendChild(link("art-credit", T("Photo") + " · " + pic.by + "\u00a0↗", pic.url)); story.s.hidden = false; }; im.src = pic.src; hero.insertBefore(im, id);
+    } else bare();
     if (!h || !h.text) { story.more.remove(); story.s.classList.add("bare"); return; }
     story.full.appendChild(el("p", "", h.text)); src.prepend(link("src", T("Wikipédia") + langNote(h.lang) + " · CC BY-SA\u00a0↗", h.url)); story.s.hidden = false;
-  }, () => hero.classList.add("none"));
+  }, bare);
 
   /* ---------- ses albums, du premier au dernier (ou l'inverse : l'intervalle des années retourne l'étagère) ---------- */
   const fill = () => {
@@ -84,7 +91,7 @@ export function artistPage(n: string, o: ArtistPage = {}) {
     const own = list.filter(al => !COMP.test(al.t)), A = byYear(own.length ? own : list), lead = n.split(/\s*(?:&|,|\bfeat\.?|\band\b|\s[x×]\s)\s*/i)[0];
     if (!A.length && !o.dz && !o.am && lead && lead !== n && o.retry) { if (root.isConnected) o.retry(lead); return; }
     L = A; acts.hidden = !A.length; if (!A.length) { sh.note(T("Pas trouvé en écoute pour l'instant.")); return; }
-    fill(); if (!lit) glow((SET.artLate ? A[A.length - 1] : A[0]).cover); if (!pick || !A.some(al => al.id === pick!.id)) choose();
+    fill(); void card.then(() => face(A[0])); if (!lit) glow((SET.artLate ? A[A.length - 1] : A[0]).cover); if (!pick || !A.some(al => al.id === pick!.id)) choose();
   };
   void (async () => {
     /* liste préparée à l'avance : tout de suite, avant toute réponse d'Apple */

@@ -538,7 +538,7 @@ async function renderAlbum(al: Album) {
   const top = el("div", "sh-album"); top.appendChild(cover(al, true));
   const m = el("div"); m.append(el("h2", "", al.t), el("p", "", al.a + (al.y0 || al.year ? " · " + (al.y0 || al.year) : "")));
   const togs = el("div", "togs"), mine = el("p", "mine"); m.append(togs, mine);
-  const own = btn("tog", null), want = btn("tog", T("Wishlist vinyle"));
+  const own = btn("tog tg-mine", null), want = btn("tog tg-mine", T("Wishlist vinyle"));
   const rowsById = new Map<number, HTMLElement>();
   const refresh = () => {
     const o = isOwned(al), w = isWanted(al), oe = editionOf(ownedEntry(al)), we = editionOf(wantedEntry(al));

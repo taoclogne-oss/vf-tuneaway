@@ -64,9 +64,19 @@
 .srclink{position:relative;font-size:var(--fs-meta);font-weight:580;text-decoration:none;white-space:nowrap}
 .srclink::after{content:"";position:absolute;inset:-12px -8px}
 #v-deck:has(.dk-listen) .srcline .badge{display:none}
-.lbtn{height:40px}
 
-/* ---------- la suite : prochain disque, découverte, minuteur ---------- */
+/* ---------- quatre gestes sous la lecture, rangés comme ceux du globe ---------- */
+.dk-quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;max-width:460px;margin:18px auto 0;padding:0 14px}
+.dk-q{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;padding:0;font-size:var(--fs-xs);font-weight:600}
+.dk-q svg{width:52px;height:52px;padding:14.5px;border-radius:50%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;background:var(--fill-2);transition:transform var(--dur-press) var(--ease-out),background-color .2s}
+.dk-q span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dk-q:is(.fit2,.fit3)>svg{display:block}.dk-q.fit3>span{white-space:nowrap;font-size:11px;letter-spacing:-.03em}            /* un nom long se serre, son icône reste */
+.dk-q:active svg{transform:scale(.92)}
+.dk-q.on svg{background:var(--cop);color:var(--on-cop);box-shadow:var(--raise-cop)}
+html[data-text=xl] .dk-quick{grid-template-columns:1fr 1fr;gap:16px 4px}
+
+/* ---------- la suite : prochain disque, artiste découvert ---------- */
+.dk-nextup:empty{display:none}
 .dk-nextup{display:flex;flex-direction:column;gap:8px;margin:12px var(--gut) 0}
 .dk-skip{width:100%;height:auto;min-height:52px;justify-content:space-between;padding:8px 20px;font-size:15px}
 .dk-skip span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -75,8 +85,9 @@
 .dk-radio .tog{flex:1 1 0;min-width:0;height:48px;padding:0 12px;font-size:15px}
 .dk-radio .tog span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html[data-text=xl] .dk-radio{flex-wrap:wrap}html[data-text=xl] .dk-radio .tog{flex:1 1 100%}
-.dk-msg{margin:14px var(--gut) 0;min-height:20px;font-size:var(--fs-meta);line-height:1.45;text-align:center;color:var(--ink-2);text-wrap:balance}
-.dk-msg:empty{display:none}
+/* ce qui se passe (le bras se pose, réseau perdu…) prend la place de la provenance, à côté du titre */
+.dk-meta .dk-msg{margin-top:2px;font-size:var(--fs-meta);line-height:1.4;white-space:normal;text-wrap:pretty}
+.dk-msg:empty,.dk-meta:has(.dk-msg:not(:empty)) .dk-ctx{display:none}
 
 /* ---------- faces et pistes ---------- */
 .sides{margin:26px var(--gut) 6px}
