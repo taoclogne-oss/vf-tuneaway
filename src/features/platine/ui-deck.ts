@@ -64,7 +64,7 @@ export function deckMessage(p: PlayerModel): string {
 /** pourquoi ce disque est là */
 export function contextLine(p: PlayerModel): string {
   const ctx = p.ctx as PlayCtx | null;
-  const why = (p.al && p.al.why) || "", from = ctx && (ctx.lk || ctx.label) ? [ctxLabel(ctx), ctx.kind !== "day" ? why : ""] : [why];
+  const why = (p.al && p.al.why) || "", from = ctx && (ctx.lk || ctx.label) ? [ctxLabel(ctx), ctx.kind !== "day" && ctx.kind !== "vol" ? why : ""] : [why];
   return [...new Set(from)].filter(x => x && x !== p.al?.a).join(" · ");       // jamais deux fois la même chose, ni l'artiste déjà écrit au-dessus
 }
 /** badge de source : on dit honnêtement « Extrait 30 s » */
