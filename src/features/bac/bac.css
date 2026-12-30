@@ -15,7 +15,11 @@
 .bac-title i{position:relative;flex:none;width:22px;height:22px;border-radius:50%;background:var(--fill-3);font-size:0}
 .bac-title i::before{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-6.3px 0 0 -4px;border:solid currentColor;border-width:0 1.900px 1.900px 0;transform:rotate(45deg)}
 .bac-title{transition:opacity .15s}.bac-title:active{opacity:.55}
-.bac-head .kick{margin-top:-2px}
+.bac-head>div:first-child{flex:1 1 0;min-width:0;display:flex;flex-direction:column-reverse;gap:5px}
+.bac-sub{display:flex;align-items:center;gap:11px;min-width:0}.bac-sub .kick{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* la Boussole : un vrai bouton, avec son nom */
+.bo-open{position:relative;z-index:1;flex:none;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 13px 0 9px;border-radius:16px;font-size:var(--fs-meta);font-weight:640;letter-spacing:-.01em;background:var(--fill-2);box-shadow:var(--raise);transition:transform var(--dur-press) var(--ease-out)}
+.bo-open::after{content:"";position:absolute;inset:-6px -4px}.bo-open:active{transform:scale(.95)}.bo-open svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.900;stroke-linecap:round;stroke-linejoin:round}
 /* le disque du jour : sa pochette, dans son bouton */
 .daybadge{position:relative;flex:none;display:flex;align-items:center;gap:9px;height:46px;padding:0 16px 0 5px;border-radius:23px;font-size:var(--fs-sm);font-weight:620;background:var(--fill-2);box-shadow:var(--raise);transition:transform var(--dur-fast) var(--spring-2)}
 .daybadge:active{transform:scale(.95)}
@@ -90,6 +94,6 @@
 /* texte agrandi : la tranche a une hauteur fixe, ses deux textes gardent leur taille */
 html[data-text] .rec-top b{font-size:13.500px}
 html[data-text] .rec-top span{font-size:12px}
-@media (max-width:374px){.bac-title h1{font-size:22px}.daybadge{padding-right:13px}.crow{padding:10px 12px 12px}.daycard .dc-art{width:104px}.daycard{gap:14px}}
+@media (max-width:374px){.bo-open{padding:0 9px}.bo-open span{display:none}.bac-title h1{font-size:22px}.daybadge{padding-right:13px}.crow{padding:10px 12px 12px}.daycard .dc-art{width:104px}.daycard{gap:14px}}
 @media (max-height:720px){.bac-title h1{font-size:23px}.crow{padding:9px 16px 11px}.crow .rb{width:52px;height:52px}.crow .big{min-height:52px}}
 @media (min-width:700px){.crow{width:min(560px,100%);margin:0 auto}}

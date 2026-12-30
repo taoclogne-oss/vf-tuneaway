@@ -117,7 +117,8 @@ function render() {
   /* le nom de la scène est le bouton « Changer » (scène + époque) */
   const title = btn("bac-title", null, () => chooser()); title.setAttribute("aria-label", T("Changer de scène ou d'époque · {0}", {0: label()}));
   title.append(el("h1", "", label()), el("i", "", "▾"));
-  t.append(el("div", "kick", kickText()), title);
+  const sub = el("div", "bac-sub"), far = btn("bo-open", null, () => { void import("../boussole/ui-boussole").then(m => m.openBoussole()).catch(() => toast(T("La Boussole n'a pas pu s'ouvrir : vérifie ta connexion."))); });
+  far.innerHTML = ICON.bearing; far.append(el("span", "", T("Boussole"))); far.setAttribute("aria-label", T("Boussole")); sub.append(el("div", "kick", kickText()), far); t.append(sub, title);
   h.append(t, dayBadge(() => openSheet(dayCard("full"), {closeButton: true}))); V.appendChild(h);
   const box = el("div", "binbox"); const bin = el("div", "bin"); bin.id = "bin"; box.appendChild(bin); V.appendChild(box);
   const why = el("button", "bwhy"); why.id = "bwhy"; why.type = "button"; why.addEventListener("click", () => { const al = front(); if (al) albumSheet(al, playCtx()); });

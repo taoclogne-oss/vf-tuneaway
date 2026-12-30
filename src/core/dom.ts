@@ -44,6 +44,8 @@ export const ICON = {
   info: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.800"/><path d="M12 11.200v5"/><path d="M12 7.900h.01" stroke-width="2.300"/></svg>',
   star: '<svg viewBox="0 0 24 24"><path d="M12 3.900c.3 0 .6.200.7.400l2.100 4.400 4.800.7c.7.100 1 .9.5 1.400l-3.500 3.400.8 4.800c.1.700-.6 1.200-1.200.9L12 17.600l-4.300 2.300c-.6.300-1.300-.2-1.200-.9l.8-4.800-3.500-3.400c-.5-.5-.2-1.300.5-1.400l4.800-.7 2.100-4.400c.2-.2.500-.4.800-.4z"/></svg>',
   globe: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.800"/><ellipse cx="12" cy="12" rx="3.900" ry="8.800"/><path d="M3.400 12h17.200"/></svg>',
+  /* la Boussole : le disque, et l'aiguille qui part du centre */
+  bearing: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="1.600"/><path d="m13.300 10.700 4-4"/><path d="M13.900 6.600h3.500v3.500"/></svg>',
   roots: '<svg viewBox="0 0 24 24"><circle cx="12" cy="5.700" r="2.900"/><circle cx="5.900" cy="18.300" r="2.900"/><circle cx="18.100" cy="18.300" r="2.900"/><path d="M12 8.600v1.500c0 3.300-6.100 1.800-6.100 5.300M12 10.100c0 3.300 6.100 1.800 6.100 5.300"/></svg>',
   thread: '<svg viewBox="0 0 24 24"><circle cx="6.400" cy="6.400" r="3.100"/><circle cx="17.600" cy="17.600" r="3.100"/><path d="M9.500 6.400h3.900a4.200 4.200 0 0 1 4.200 4.200v3.900"/></svg>',
   compass: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.800"/><path d="M15.700 8.300l-2 4.600c-.2.400-.4.600-.8.800l-4.600 2 2-4.600c.2-.4.400-.6.800-.8z"/></svg>',

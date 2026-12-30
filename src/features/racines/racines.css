@@ -32,7 +32,8 @@
 .ra-row::before,.ra-row::after{content:"";margin:auto}
 .ra-g{flex:none;width:92px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;padding:2px 2px 6px;touch-action:manipulation}
 .ra-row.down .ra-g{flex-direction:column-reverse;padding:6px 2px 2px}
-.ra-g b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;max-width:100%;font-size:13px;font-weight:620;line-height:1.16;letter-spacing:-.012em;text-align:center;overflow-wrap:break-word}
+.ra-g b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;max-width:100%;font-size:13px;font-weight:620;line-height:1.16;letter-spacing:-.012em;text-align:center;text-wrap:balance}
+.ra-g b.tight{font-stretch:86%;letter-spacing:-.02em}.ra-g b.tighter{font-size:11.500px;font-stretch:76%;overflow-wrap:anywhere}
 .ra-g.old b{color:var(--ink-2)}
 .ra-g .ra-d{transition:transform var(--dur-press) var(--ease-out)}
 .ra-g:active .ra-d{transform:scale(.93)}
@@ -52,7 +53,8 @@
 .ra-foot.off{display:none}
 .ra-cov{flex:none;width:56px;height:56px}
 .ra-cov .cov{width:100%;height:100%;border-radius:var(--r-sm)}
-.ra-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.ra-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;container-type:inline-size;font-size:var(--fs-2xs)}
+.ra-tx a i{font-style:normal}.ra-short{display:none}@container (max-width:13.600em){.ra-tx .ra-long{display:none}.ra-tx .ra-short{display:inline}}
 .ra-tx b,.ra-tx span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ra-tx b{font-size:var(--fs-md);font-weight:640;letter-spacing:-.016em;line-height:1.25}
 .ra-tx span{font-size:var(--fs-meta);color:var(--ink-2);line-height:1.3}
@@ -116,7 +118,7 @@
 }
 @media (max-height:640px){
   .ra-h{font-size:28px}.ra-head{padding-top:2px}.ra-where{min-height:28px;margin-top:0}
-  .ra-g{width:80px;gap:4px}.ra-g .ra-d{width:46px}.ra-g b{font-size:12px;-webkit-line-clamp:1}
+  .ra-g{width:80px;gap:4px}.ra-g .ra-d{width:46px}.ra-g b{font-size:12px}
   .ra-sec h2,.ra-all{min-height:26px}.ra-foot{min-height:64px;margin-bottom:max(8px,calc(var(--sb) - 6px))}
   .in-tree .ra-src{padding:2px 14px 6px}
 }

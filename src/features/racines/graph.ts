@@ -32,8 +32,10 @@ const NAMES = new Map(ROOTS.split("\n").map(l => { const [k, ...n] = l.split("|"
 export interface Info { id: string; nom: string; ville: string; pays: string; annees: string; color: string }
 export function info(id: string): Info | null {
   const s = SC.get(id), g = s ? undefined : worldById.get(id), x = s || g; if (!x) return null;
-  return {id, nom: x.nom, ville: s ? s.lieu.split(" · ")[0] : g!.ville, pays: countryName(x.pays, FR[x.pays] || x.pays), annees: x.annees, color: familyOf(s ? SCENE_FAM[id] : g!.fam)?.[2] || x.acc};
+  return {id, nom: x.nom, ville: s ? s.lieu.split(" · ")[0] : g!.ville, pays: landName(x.pays), annees: x.annees, color: familyOf(s ? SCENE_FAM[id] : g!.fam)?.[2] || x.acc};
 }
+/** le nom d'un pays dans la langue choisie */
+export const landName = (cc: string) => countryName(cc, FR[cc] || cc);
 const page = (id: string) => SC.has(id) || worldById.has(id);
 /** le genre a-t-il de quoi faire écouter quelque chose ? */
 export const plays = (id: string) => !!sceneById(id);

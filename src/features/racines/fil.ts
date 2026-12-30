@@ -6,15 +6,13 @@ import {btn, cover, el, ICON, link, svgBtn, toast} from "../../core/dom";
 import {NAV} from "../../app/nav";
 import {hear, hearNow} from "../../shared/hear";
 import {albumSheet} from "../../shared/ui-common";
-import {appleUrl} from "../../services/data";
-import {appleAff} from "../money/money";
 import {P, on, time, warmDisc} from "../platine/player";
 import {bacOwn} from "../bac/ui-bac";
 import {t as T, tn} from "../../i18n/i18n";
 import type {Album} from "../../core/types";
 import {info, route, surprise, type Step} from "./graph";
 import {faceOf} from "./faces";
-import {calm, genreDisc, whereWhen, WIKI} from "./disc";
+import {WIKI, appleLink, calm, genreDisc, whereWhen} from "./disc";
 import {blend, canvasFor, serpentine, weaveOne, type Pt} from "./threads";
 import {mixStream} from "./crate";
 import {pickGenre} from "./pick";
@@ -59,7 +57,7 @@ export function showFil(s: Stage, a: string, b: string, keep: (p: [string, strin
     const card = () => {
       const al = now() || heard[0]; if (!al) return; const live = mine() && living() && P.al === al;
       if (al !== shown) { shown = al; pic.replaceChildren(cover(al)); pic.setAttribute("aria-label", T("Fiche du disque") + " : " + al.t); s.glow(al.cover || null); void warmDisc(al); }
-      tx.replaceChildren(el("b", "", al.t), el("span", "", live ? T("Extrait 30 s") + " · " + al.a : al.a + (al.year ? " · " + al.year : "")), link("", T("Écouter sur Apple Music") + " ↗", appleAff(appleUrl(al))));
+      tx.replaceChildren(el("b", "", al.t), el("span", "", live ? T("Extrait 30 s") + " · " + al.a : al.a + (al.year ? " · " + al.year : "")), appleLink(al));
       const i = mine() && P.state !== "end" && P.al ? discs.indexOf(P.al) : -1; rows.forEach((r, k) => r.classList.toggle("on", k === i)); chain.classList.toggle("live", i >= 0);
       if (i !== seen) { seen = i; if (i > 0 && performance.now() - touched > 4000) { const y = rows[i].offsetTop + chain.offsetTop - s.body.clientHeight * .34; s.body.scrollTo({top: y, behavior: calm() ? "auto" : "smooth"}); } }
       ask();

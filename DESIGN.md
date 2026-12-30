@@ -93,3 +93,6 @@ Une seule famille, **Mona Sans** (hébergée avec l'appli) : elle change de larg
 - Un lien = un sillon : il fait le tour du petit disque, file droit, puis entre dans le grand, comme une courroie. Couleur = la famille du genre ; trait plus fort quand les deux articles de Wikipédia le disent. Au-dessus des disques, jamais sur une pochette.
 - Le fil entre deux genres = un seul sillon de haut en bas ; pendant l'écoute il s'allume à la vitesse de la musique.
 - Haut : ce dont le genre vient. Bas : ce qu'il a donné. Toucher un disque le fait voler au centre et la musique suit.
+
+## La Boussole (30/12)
+Un seul objet : le disque. Il est noir, ses sillons sont vrais, les pays sont gravés sur le tour comme le texte d'une étiquette. Les couleurs ne servent qu'à dire la famille d'un genre. Le trajet est blanc (c'est une information), l'anneau est à la couleur de l'appli (c'est toi). Les noms ne se chevauchent jamais : un nom qui n'a pas sa place n'est pas écrit.

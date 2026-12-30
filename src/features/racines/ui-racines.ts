@@ -12,15 +12,13 @@ import {lamp} from "../../app/aura";
 import {hear, hearNow} from "../../shared/hear";
 import {openLayer} from "../../shared/layer";
 import {albumSheet} from "../../shared/ui-common";
-import {appleUrl} from "../../services/data";
-import {appleAff} from "../money/money";
 import {P, on, warmDisc} from "../platine/player";
 import {openGenre} from "../atlas/ui-atlas";
 import {sceneById} from "../discovery/discover";
 import {t as T, tn} from "../../i18n/i18n";
 import {children, info, linked, older, origin, parents, type Kin} from "./graph";
 import {faceOf} from "./faces";
-import {calm, genreDisc, whereWhen, WIKI} from "./disc";
+import {WIKI, appleLink, calm, genreDisc, snug, whereWhen} from "./disc";
 import {canvasFor, grooves, thread, weave, type Strand} from "./threads";
 import {pickGenre} from "./pick";
 import {showFil} from "./fil";
@@ -48,7 +46,7 @@ export function openRacines(id?: string | null, pair?: [string, string] | null) 
     const al = faceOf(id), x = info(id)!; foot.className = "ra-foot"; foot.replaceChildren(); if (rec) rec.onclick = null;
     if (!al) { foot.append(el("p", "ra-none", T("Pas encore de disque vérifié pour ce genre.")), btn("pill", T("Voir la fiche"), () => openGenre(id))); return () => {}; }
     const pic = btn("ra-cov", null, () => albumSheet(al, {ctx: genreCtx(id)})); pic.appendChild(cover(al)); pic.setAttribute("aria-label", T("Fiche du disque") + " : " + al.t);
-    const tx = el("div", "ra-tx"), who = el("span"); tx.append(el("b", "", al.t), who, link("", T("Écouter sur Apple Music") + " ↗", appleAff(appleUrl(al))));
+    const tx = el("div", "ra-tx"), who = el("span"); tx.append(el("b", "", al.t), who, appleLink(al));
     const ic = el("i"), play = btn("ra-play cop", null); play.appendChild(ic); hear(play, "ra:" + id, al.t, () => ({al, ctx: genreCtx(id)}), ic);
     foot.append(pic, tx, svgBtn("ib", ICON.crate, T("Remplir le bac") + " : " + x.nom, () => NAV.bac(id, null)), play); if (rec) rec.onclick = () => play.click();
     const say = () => { rec?.classList.toggle("mine", P.al === al); who.textContent = P.al === al && living() ? T("Extrait 30 s") + " · " + al.a : al.a + (al.year ? " · " + al.year : ""); }; say(); void warmDisc(al);
@@ -64,7 +62,7 @@ export function openRacines(id?: string | null, pair?: [string, string] | null) 
     const head = el("div", "ra-head"), map = el("div", "ra-map"), cv = el("canvas"), mid = el("div", "ra-mid"); head.append(h, where); cv.setAttribute("aria-hidden", "true");
     const ups = parents(id), old = older(id), kids = children(id), shown = [...kids.filter(k => k.id === was), ...kids.filter(k => k.id !== was)].slice(0, ROW);
     const cell = (k: Kin) => { const b = btn("ra-g", null, () => go(k.id, b)); b.append(el("b", "", info(k.id)!.nom), genreDisc(k.id, 160)); b.dataset.id = k.id; if (k.sure) b.dataset.sure = "1"; return b; };
-    const line = (cls: string, l: HTMLElement[]) => { const r = el("div", "ra-row " + cls); r.append(...middleOut(l)); return r; };
+    const line = (cls: string, l: HTMLElement[]) => { const r = el("div", "ra-row " + cls); r.append(...middleOut(l)); snug(r); return r; };
     const ghost = (n: string) => { const s = el("span", "ra-g old"); s.append(el("b", "", n), el("i", "ra-d none")); return s; };
     const kin = [...ups.filter(k => k.id === was), ...ups.filter(k => k.id !== was)], up = line("up", [...kin.map(cell), ...old.map(ghost)]), down = line("down", shown.map(cell));
     const secUp = el("section", "ra-sec up"), secDown = el("section", "ra-sec down");
