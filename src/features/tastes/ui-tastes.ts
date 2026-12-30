@@ -1,6 +1,6 @@
 /* =====================================================================
    « MES GOÛTS » : l'écran. La question du jour (Collection, sous l'XP), la réponse, puis la liste de tes réponses.
-   Questions et mémoire : tastes.ts · extraits : sound.ts · bilan : ui-portrait.ts.
+   Questions et mémoire : tastes.ts · extraits : shared/clip.ts · bilan : ui-portrait.ts.
    ===================================================================== */
 import "./tastes.css";
 import {el, btn, svgBtn, ICON, cover, sheetIsOpen, toast, late} from "../../core/dom";
@@ -10,7 +10,7 @@ import {ukey} from "../../core/util";
 import {hearts, owned} from "../../core/store";
 import {t as T, tk, tn, nb, quote, fmtDate} from "../../i18n/i18n";
 import {answers, addAnswer, removeAnswer, nextQuestion, answeredToday, questionById, onTastes, openYear, openDay, ofYear, portrait, shortTitle, PORTRAIT_MIN, WHY_MAX, TEXT_MAX, type Answer, type Kind, type Question} from "./tastes";
-import {hear, hush, hearing, onEnded, wake} from "./sound";
+import {hear, hush, hearing, onEnded, wake} from "../../shared/clip";
 import {lamp} from "../../app/aura";
 
 /** une question affichée : les espaces de la ponctuation et le trait d'union de « aimerais-tu » ne se coupent pas en fin de ligne */
