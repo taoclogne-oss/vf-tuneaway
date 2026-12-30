@@ -9,7 +9,7 @@ import {fullOn} from "../../data/youtube";
 import {appleAff} from "../money/money";
 import "./platine.css";
 import "./deck.css";
-import {el, btn, svgBtn, link, ICON, cover, bigCover, toast, fmtTime, emptyState, openSheet, closeSheet} from "../../core/dom";
+import {el, btn, svgBtn, link, outArrow, ICON, cover, bigCover, toast, fmtTime, emptyState, openSheet, closeSheet} from "../../core/dom";
 import {playWanted, unlock, P, on, toggle, next, prev, skipDisc, goSide, pickSide, playTrack, seekFrac, time, setCrackle, setSkate, canPlay, onVideo, hideVideo, videoStuck, setListen, playFull, fullState, engineInfo, current, isRadio, isTrail, stage, ARM_SWING_MS, CUE_DROP_MS, type PlayerModel} from "./player";
 import {openListen, closeListen, ICON_LISTEN} from "./listen-out";
 import {openPressage} from "./vinyl-panel";
@@ -159,7 +159,7 @@ const showVideo = () => {
 /** d'où vient le son, avec son lien : la page Apple Music de l'extrait, ou la vidéo sur YouTube */
 function source() {
   if (!R.badge || !R.src || !P.al) return; const t = current(), yt = onVideo() && t?.yt;
-  R.badge.textContent = sourceBadge(P.al, engineInfo().full); R.src.textContent = T("Écouter sur Apple Music") + " ↗";
+  R.badge.textContent = sourceBadge(P.al, engineInfo().full); R.src.replaceChildren(T("Écouter sur Apple Music"), outArrow());
   R.src.hidden = !!yt; if (!yt) R.src.href = appleAff(appleUrl(P.al, t));   // « YouTube » est déjà écrit sur le bouton du choix
 }
 /** extrait ou morceau entier : toujours sous les commandes ; allumé = ce qu'on entend vraiment avec ce disque */

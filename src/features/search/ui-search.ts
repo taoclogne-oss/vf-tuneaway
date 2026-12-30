@@ -60,7 +60,8 @@ export function openSearch(d: Deps) {
   };
   const head = (box: HTMLElement, label: string) => box.appendChild(el("p", "gs-sec", T(label)));
   /** une rangée « voir les autres » : les premiers seulement, le reste en un geste */
-  const capped = <X,>(box: HTMLElement, list: X[], max: number, draw1: (x: X) => HTMLElement) => {
+  const capped = <X,>(box: HTMLElement, list: X[], cap: number, draw1: (x: X) => HTMLElement) => {
+    const max = list.length === cap + 1 ? cap + 1 : cap;   // un seul de plus : on le montre
     list.slice(0, max).forEach(x => box.appendChild(draw1(x)));
     if (list.length > max) { const more = btn("lnk gs-more", T("Voir les {n} autres", {n: list.length - max}), () => { const f = document.createDocumentFragment(); list.slice(max).forEach(x => f.appendChild(draw1(x))); more.replaceWith(f); }); box.appendChild(more); }
   };

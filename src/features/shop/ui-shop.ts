@@ -10,7 +10,7 @@
    (Moteur Discogs : services/discogs.ts)
    ===================================================================== */
 import "./shop.css";
-import {el, btn, svgBtn, link, ICON, cover, toast, eur, sec, openSheet, closeSheet, infoNote, emptyState} from "../../core/dom";
+import {el, btn, svgBtn, link, outArrow, ICON, cover, toast, eur, sec, openSheet, closeSheet, infoNote, emptyState} from "../../core/dom";
 import {searchAlbumsAny, resolveItem, findAny, appleCover, appleArtistCover, bareTitle} from "../../services/data";
 import {amazonTag, amazonUrl, shopAff} from "../money/money";
 import {mbAlbum} from "../../services/liner";
@@ -737,7 +737,7 @@ function drawRetail(view: HTMLElement, term: string): RetailSync {
       } else if (ed && n !== "Discogs") sub = SHOP_KIND[n] === "local" ? T("carte autour de toi · stock non communiqué") : T("prix et stock non communiqués · recherche chez eux");
       const r = link(cls, "", href); r.textContent = "";
       const nm = el("b", "", T(n)); if (badge) nm.appendChild(el("em", "rtbadge", badge));
-      r.append(nm, el("span", "", sub), el("i", "", "↗")); tbl.appendChild(r);
+      r.append(nm, el("span", "", sub), outArrow()); tbl.appendChild(r);
     });
   };
   draw();

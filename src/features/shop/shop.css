@@ -75,7 +75,7 @@ p.mine:empty{display:none}
 
 /* éditions, par catégorie : une vraie liste, l'année d'abord */
 .eds{margin-top:12px}
-.eds>.muted{margin:18px var(--gut)}
+.eds>.muted{margin:22px var(--gut) 6px;text-align:center}#v-shop .eds>.sh-again{margin-left:auto;margin-right:auto}
 .ed-sec{margin:28px var(--gut) 0}
 .ed-h{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
 .ed-h b{font:720 var(--fs-lg)/1.2 var(--disp);font-stretch:var(--semi);letter-spacing:-.028em}
