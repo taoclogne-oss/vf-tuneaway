@@ -87,3 +87,9 @@ Une seule famille, **Mona Sans** (hébergée avec l'appli) : elle change de larg
 - `node tools/audit/ecrans.mjs <dossier du site> <dossier des photos>` : les écrans en six langues et trois tailles (texte coupé, hors écran, trop petit).
 - `node tools/audit/fiches.mjs …` : la même chose pour les fiches.
 - `node tools/audit/parcours.mjs …` : des robots qui touchent l'appli comme une personne.
+
+## Racines (30/12/2026)
+- Un genre = un vinyle, sa pochette au milieu (72 % du diamètre), la même forme en 46, 62, 106 et 220 px. Le grand tourne seulement quand c'est lui qu'on entend.
+- Un lien = un sillon : il fait le tour du petit disque, file droit, puis entre dans le grand, comme une courroie. Couleur = la famille du genre ; trait plus fort quand les deux articles de Wikipédia le disent. Au-dessus des disques, jamais sur une pochette.
+- Le fil entre deux genres = un seul sillon de haut en bas ; pendant l'écoute il s'allume à la vitesse de la musique.
+- Haut : ce dont le genre vient. Bas : ce qu'il a donné. Toucher un disque le fait voler au centre et la musique suit.

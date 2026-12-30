@@ -97,7 +97,7 @@ describe("écran Atlas", () => {
     expect(text(V, ".brand .kick")).toMatch(/^Atlas · \d{3,4} genres$/);   // 394 + genres ajoutés le 06/12
     const chips = [...V.querySelectorAll<HTMLButtonElement>(".a-decs .dchip")].map(b => b.textContent);
     expect(chips[0]).toBe("Toutes"); expect(chips).toContain("70s"); expect(chips).toContain("80s");
-    expect([...V.querySelectorAll(".dbtn span")].map(s => s.textContent)).toEqual(["Ailleurs", "Avion", "Défi"]);
+    expect([...V.querySelectorAll(".dbtn span")].map(s => s.textContent)).toEqual(["Racines", "Ailleurs", "Avion", "Défi"]);
     expect(V.textContent).not.toMatch(/taxi/i);                                  // le mot « taxi » est banni
   });
 
@@ -173,7 +173,7 @@ describe("écran Atlas", () => {
 
   it("« Ailleurs » saute vers une scène lointaine et propose un disque", async () => {
     const {V} = await freshAtlas();
-    (V.querySelector(".dbtn") as HTMLButtonElement).click();
+    [...V.querySelectorAll<HTMLButtonElement>(".dbtn")].find(b => b.textContent === "Ailleurs")!.click();
     for (let i = 0; i < 400 && !sheet()?.querySelector(".farban"); i++) await vi.advanceTimersByTimeAsync(20);
     expect(mockGlobe.calls.some(c => /^focus(Scene|World)$/.test(c[0]))).toBe(true);
     expect(sheet().querySelector(".farban")).not.toBeNull();
@@ -182,7 +182,7 @@ describe("écran Atlas", () => {
 
   it("« Ailleurs » : le globe s'arrête pile sur la ville, PUIS le genre s'affiche ; la fiche fermée, la ville revient dans le cercle", async () => {
     const {V} = await freshAtlas();
-    (V.querySelector(".dbtn") as HTMLButtonElement).click();
+    [...V.querySelectorAll<HTMLButtonElement>(".dbtn")].find(b => b.textContent === "Ailleurs")!.click();
     const [id, o] = mockGlobe.calls.find(c => /^focus(Scene|World)$/.test(c[0]))![1] as [string, FocusOpts];
     expect(o.dy).toBeUndefined();                                               // pas de visée décalée : jamais dans l'océan
     expect(sheet().classList.contains("on")).toBe(false);
@@ -200,7 +200,7 @@ describe("écran Atlas", () => {
     const {V, cb, atlas} = await freshAtlas(), {SCENES10} = await import("../src/features/discovery/curation") as unknown as {SCENES10: Scene[]};
     const g = atlas.atlasGlobe()! as unknown as {focusScene: (id: string, o: FocusOpts) => void; focusWorld: unknown}; let arrive = () => {};
     g.focusScene = (_id, o) => { arrive = () => o.done?.(); }; g.focusWorld = g.focusScene;
-    (V.querySelector(".dbtn") as HTMLButtonElement).click();
+    [...V.querySelectorAll<HTMLButtonElement>(".dbtn")].find(b => b.textContent === "Ailleurs")!.click();
     cb.onAim!(SCENES10[0]);
     expect(V.querySelector(".aimp")!.classList.contains("on")).toBe(false);
     arrive();
@@ -212,7 +212,7 @@ describe("écran Atlas", () => {
 
   it("« Avion » : trois escales (ville + année), puis embarquement en file d'attente", async () => {
     const {V, calls} = await freshAtlas();
-    [...V.querySelectorAll<HTMLButtonElement>(".dbtn")][1].click();
+    [...V.querySelectorAll<HTMLButtonElement>(".dbtn")].find(b => b.textContent === "Avion")!.click();
     for (let i = 0; i < 400 && sheet().querySelectorAll(".ticket .stop").length < 3; i++) await vi.advanceTimersByTimeAsync(20);
     const s = sheet();
     expect(s.querySelector(".sheet-x")).not.toBeNull();

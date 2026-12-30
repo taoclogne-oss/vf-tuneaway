@@ -10,7 +10,7 @@ import {appleAff} from "../money/money";
 import "./platine.css";
 import "./deck.css";
 import {el, btn, svgBtn, link, ICON, cover, bigCover, toast, fmtTime, emptyState, openSheet, closeSheet} from "../../core/dom";
-import {playWanted, unlock, P, on, toggle, next, prev, skipDisc, goSide, pickSide, playTrack, seekFrac, time, setCrackle, setSkate, canPlay, onVideo, hideVideo, videoStuck, setListen, playFull, fullState, engineInfo, current, isRadio, stage, ARM_SWING_MS, CUE_DROP_MS, type PlayerModel} from "./player";
+import {playWanted, unlock, P, on, toggle, next, prev, skipDisc, goSide, pickSide, playTrack, seekFrac, time, setCrackle, setSkate, canPlay, onVideo, hideVideo, videoStuck, setListen, playFull, fullState, engineInfo, current, isRadio, isTrail, stage, ARM_SWING_MS, CUE_DROP_MS, type PlayerModel} from "./player";
 import {openListen, closeListen, ICON_LISTEN} from "./listen-out";
 import {openPressage} from "./vinyl-panel";
 import {startRadio, stopRadio, stationFor, wholeAlbum, sleepSheet, sleepLeft, initRadio, WORLD_FM} from "./radio";
@@ -104,7 +104,7 @@ export function mountDeck(view: HTMLElement) {
   on("flip", () => { const w = R.deck, d = w?.querySelector(".rg-flip"); if (!w || !d) return; [w, d].forEach(x => x.classList.remove("flipping")); void w.offsetWidth; [w, d].forEach(x => x.classList.add("flipping")); });
   stage.seen = () => view.classList.contains("on");
   on("error", (m: string) => toast(m));
-  on("advance", (al: Album) => { if (!isRadio()) toast(flying() ? T("Escale suivante : {0}", {0: al.t}) : T("Disque suivant · {0}", {0: al.t})); });
+  on("advance", (al: Album) => { if (!isRadio() && !(isTrail() && document.querySelector(".layer.ra"))) toast(flying() ? T("Escale suivante : {0}", {0: al.t}) : T("Disque suivant · {0}", {0: al.t})); });
   on("queue", () => { drawNext(); updTrack(); }); initRadio();
   onChange(w => { if (w === "heart") updHeart(); if (w === "vinyl") updMine(); });   // retiré depuis l'onglet Coups de cœur : le cœur s'éteint
   onModel(m => { settle(m); setSkate(DECK.skate); render(); });   // autre platine : même disque, même lecture

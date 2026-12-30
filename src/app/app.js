@@ -34,6 +34,7 @@ import {light, showLight} from "./aura";
 import {initDock, dockAt, dockView} from "./dock";
 import {initLens} from "./lens";
 import {initFit} from "../shared/fit";
+import {closeLayers} from "../shared/layer";
 
 /* deux moteurs derrière un seul : extrait Apple Music, ou morceau entier YouTube si la personne l'a choisi */
 setEngine(createDualEngine(createPreviewEngine(), createYoutubeEngine(), wantsFull));
@@ -43,7 +44,7 @@ const VIEWS = ["atlas", "bac", "deck", "shop", "comm", "coll", "prof"];
 function go(v) {
   if (v === "heart") { go("coll"); showColl("hearts"); return; }   // les coups de cœur sont dans Collection › Bibliothèque
   if (!VIEWS.includes(v)) v = "atlas";
-  closeSheet();
+  closeSheet(); closeLayers();
   if (v === "deck" && view && view !== "deck") back = view;
   NAV.back = back;
   const was = view; view = v; if (v !== "deck") hideVideo();   // jamais de vidéo qui joue cachée
@@ -62,7 +63,7 @@ NAV.go = go; NAV.view = () => view;
 /* sortir un disque = l'écouter : le son part pendant l'appui, la Platine s'ouvre dessus. En vidéo (YouTube), l'écran d'abord : elle doit être visible. */
 NAV.start = (al, o = {}) => { unlock(); void load(al, {queue: o.queue || [], ctx: o.ctx || null, autoplay: o.autoplay !== false, now: true, ...(o.at ? {at: o.at} : {})}); };
 NAV.play = (al, o = {}) => { if (wantsFull()) go("deck"); NAV.start(al, o); if (view !== "deck") go("deck"); };
-NAV.listen = (al, o = {}) => { unlock(); void load(al, {queue: [], ctx: o.ctx || null, autoplay: true, now: true, aside: true, ...(o.at ? {at: o.at} : {})}).then(ok => { if (!ok && P.al === al && P.state === "ready" && P.msg) toast(P.msg); }); mini(); };
+NAV.listen = (al, o = {}) => { unlock(); void load(al, {queue: o.queue || [], ctx: o.ctx || null, autoplay: true, now: true, aside: true, ...(o.at ? {at: o.at} : {})}).then(ok => { if (!ok && P.al === al && P.state === "ready" && P.msg) toast(P.msg); }); mini(); };
 NAV.shop = al => { go("shop"); showShop(al || null); };
 NAV.scene = (id, o) => { go("atlas"); openGenre(id, o || {}); };
 NAV.artist = (n, o) => openArtist(n, o);
@@ -110,6 +111,7 @@ function relabel() {
   M.setAttribute("aria-label", T("Ouvrir la platine"));
 }
 onLang(() => {
+  closeLayers();                       // un plein écran ouvert garde ses mots : on le referme
   closeSheet(); relabel(); relabelAtlas(); refreshDeck(); refreshBac();
   if (view === "shop") showShop(); else if (view === "coll") showColl(); else if (view === "prof") showProf(); else if (view === "comm") showCommunity();
   M.__al = null; mini();
@@ -135,13 +137,16 @@ export function start() {
   if (invited) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* */ } setTimeout(() => invite(invited), 400); }
   const sharedQuiz = readQuizLink(location.hash);
   if (sharedQuiz) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* */ } setTimeout(() => openResult(sharedQuiz), 400); }
+  /* « De la bossa nova à la techno » (#chemin=bossa,techno) */
+  const trail = h => /^#chemin=([\w-]{2,40}),([\w-]{2,40})$/.exec(h || ""), openTrail = m => { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* */ } closeSheet(); void import("../features/racines/ui-racines").then(x => x.openRacines(null, [m[1], m[2]])).catch(() => toast(T("Racines n'a pas pu s'ouvrir : vérifie ta connexion."))); };
+  const sharedTrail = trail(location.hash); if (sharedTrail) setTimeout(() => openTrail(sharedTrail), 400);
   /* premier lancement : écran d'accueil (langue, installation, visite guidée), une seule fois ; jamais devant un lien reçu.
      Le globe s'arrête dessous (rien ne tourne pour rien) et repart à la fermeture. */
   listenInstall();
-  if (needsWelcome() && !sharedRev && !shared && !sharedQuiz && !invited) { stopGlobe(); showWelcome({onClose: () => { if (view === "atlas") startGlobe(); }}); }
+  if (needsWelcome() && !sharedRev && !shared && !sharedQuiz && !invited && !sharedTrail) { stopGlobe(); showWelcome({onClose: () => { if (view === "atlas") startGlobe(); }}); }
   /* compte en ligne (lot 4) : seulement si une session existe ; un lien reçu n'est jamais recouvert */
-  bindCalm(() => !["playing", "starting", "loading", "flip"].includes(P.state) && !$("sheet").classList.contains("on") && !document.querySelector(".quiz,.musee,.tour,.welcome,.vol") && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || ""));
-  initAccount({quiet: !!(sharedRev || shared || sharedQuiz || invited)});
+  bindCalm(() => !["playing", "starting", "loading", "flip"].includes(P.state) && !$("sheet").classList.contains("on") && !document.querySelector(".quiz,.musee,.layer,.tour,.welcome,.vol") && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || ""));
+  initAccount({quiet: !!(sharedRev || shared || sharedQuiz || invited || sharedTrail)});
   /* invitation acceptée avant d'avoir un compte : reprise une fois connecté, si aucune fiche n'est ouverte */
   if (!invited && pendingInvite()) { let done = false; const resume = () => { if (done || !accountUser()) return; done = true; setTimeout(() => { const p = pendingInvite(); if (p && !$("sheet").classList.contains("on")) invite(p); }, 1500); }; onAccount(resume); resume(); }
   /* demandes d'ami et amis arrivés par mon lien : à l'ouverture, au retour dans l'appli, à la connexion */
@@ -149,7 +154,7 @@ export function start() {
   document.addEventListener("visibilitychange", () => { if (!document.hidden) void checkNews(); });
   /* compteur de visites anonyme (point 11) : « +1 aujourd'hui », une fois par jour, après le démarrage */
   setTimeout(() => { try { countVisit(); } catch (e) { /* */ } }, 4000);
-  window.addEventListener("hashchange", () => { const am = readInviteLink(location.hash); if (am) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* */ } closeSheet(); invite(am); return; } const qz = readQuizLink(location.hash); if (qz) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* */ } closeSheet(); openResult(qz); return; } const rv = readReviewLink(location.hash); if (rv) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* */ } importReview(rv); return; } const d = readCrateLink(location.hash); if (d) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* */ } importCrate(d); } });
+  window.addEventListener("hashchange", () => { const tr = trail(location.hash); if (tr) { openTrail(tr); return; } const am = readInviteLink(location.hash); if (am) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* */ } closeSheet(); invite(am); return; } const qz = readQuizLink(location.hash); if (qz) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* */ } closeSheet(); openResult(qz); return; } const rv = readReviewLink(location.hash); if (rv) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* */ } importReview(rv); return; } const d = readCrateLink(location.hash); if (d) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* */ } importCrate(d); } });
   if ("serviceWorker" in navigator && /^https?:/.test(location.protocol) && !/localhost|127\.0\.0\.1/.test(location.hostname)) navigator.serviceWorker.register("sw.js").catch(() => {});
   window.addEventListener("online", () => toast(T("De retour en ligne")));
   window.addEventListener("offline", () => toast(T("Hors ligne · ta sélection reste consultable")));

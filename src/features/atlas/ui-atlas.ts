@@ -140,12 +140,14 @@ export function mountAtlas(view: HTMLElement) {
   const quiz = btn("dbtn", null, () => { stopPreview(); quizMenu(); }); quiz.innerHTML = ICON.target + "<span>" + T("Défi") + "</span>";
   /* le musée a sa ligne à lui : les trois boutons gardent leur place (écran chargé à la demande) */
   const mus = btn("dock-musee", null, () => { stopPreview(); void import("../musee/ui-musee").then(m => m.openMusee()).catch(() => toast(T("Le musée n'a pas pu s'ouvrir : vérifie ta connexion."))); }); mus.innerHTML = ICON.museum + "<span>" + T("Musée") + "</span>";
-  row.append(far, vol, quiz); dock.append(mus, row); wrap.appendChild(dock); setGenreSearch(searchGenres);
+  /* d'où vient chaque musique, et ce qu'elle a donné */
+  const roots = btn("dbtn", null, () => openRoots()); roots.innerHTML = ICON.roots + "<span>" + T("Racines") + "</span>";
+  row.append(roots, far, vol, quiz); dock.append(mus, row); wrap.appendChild(dock); setGenreSearch(searchGenres);
   /* textes, redits quand la langue change (le globe n'est pas touché) */
   relabel = () => {
     bk.textContent = T("Atlas · {0} genres", {0: WORLD.length + SCENES10.length});
     find.setAttribute("aria-label", T("Rechercher"));
-    far.querySelector("span")!.textContent = T("Ailleurs"); vol.querySelector("span")!.textContent = T("Avion"); quiz.querySelector("span")!.textContent = T("Défi"); mus.querySelector("span")!.textContent = T("Musée");
+    far.querySelector("span")!.textContent = T("Ailleurs"); vol.querySelector("span")!.textContent = T("Avion"); quiz.querySelector("span")!.textContent = T("Défi"); mus.querySelector("span")!.textContent = T("Musée"); roots.querySelector("span")!.textContent = T("Racines");
     drawDecs(decs); aim.classList.remove("on"); fchip.querySelector("button")?.setAttribute("aria-label", T("Revenir au monde")); const land = fchip.querySelector("span"); if (land?.dataset.c) land.textContent = landName(land.dataset.c);
   };
   relabel();
@@ -191,6 +193,10 @@ const openAny = (id: string) => (SC.has(id) ? openScene(id) : openWorld(id));
 /** n'importe quel genre, d'après son identifiant */
 export const openGenre = (id: string, o: {dec?: number | null} = {}) => (SC.has(id) ? openScene(id, o) : openWorld(id));
 const aimAny = (id: string | null, box: HTMLElement, ret: HTMLElement) => { const g = id ? worldById.get(id) : null; if (g) aimAtWorld(g, box, ret); else aimAt((id && SC.get(id)) || null, box, ret); };
+/** « Racines », chargé à la demande */
+export const openRoots = (id?: string) => { stopPreview(); void import("../racines/ui-racines").then(m => m.openRacines(id)).catch(() => toast(T("Racines n'a pas pu s'ouvrir : vérifie ta connexion."))); };
+/** la ligne « Racines » d'une fiche de genre : elle arrive une fois l'arbre chargé, et seulement s'il y a quelque chose à montrer */
+function rootsSlot(root: HTMLElement, id: string) { const s = el("div"); s.hidden = true; root.appendChild(s); void import("../racines/ui-racines").then(m => { const r = s.isConnected ? m.rootsRow(id) : null; if (r) s.replaceWith(r); }).catch(() => { /* la fiche reste entière sans elle */ }); }
 let relabel: (() => void) | null = null;
 /** langue changée : redit les textes de l'Atlas */
 export const relabelAtlas = () => { if (relabel) relabel(); };
@@ -379,6 +385,7 @@ export function openWorld(id: string, o: {artist?: string} = {}) {
     arts.forEach((a, i) => { const b = btn("wg-art", a.n, () => void show(a, b)) as HTMLButtonElement; chips.appendChild(b); if (i === first || arts.length === 1) requestAnimationFrame(() => { void show(a, b); if (i) b.scrollIntoView?.({inline: "center", block: "nearest"}); }); });
     root.appendChild(radioBtn(wsc.id, () => null));
   }
+  rootsSlot(root, g.id);
   /* famille, puis l'ADN */
   const meta = el("div", "wg-meta"); if (fam) { const f = el("span", "wg-fam", fam[1]); f.style.setProperty("--f", fam[2]); meta.appendChild(f); } g.adn.forEach(x => meta.appendChild(el("span", "wg-adn", x)));
   /* l'histoire écrite, puis la présentation Wikipédia (page vérifiée à l'avance), citée avec son lien et sa licence */
@@ -538,7 +545,7 @@ export function openScene(id: string, o: {dec?: number | null; banner?: HTMLElem
     });
     sh.count(L.length);
   };
-  draw(); root.appendChild(radioBtn(sc.id, () => dec));
+  draw(); root.appendChild(radioBtn(sc.id, () => dec)); rootsSlot(root, sc.id);
   genreStory(root, sc.histoire, photo, [el("p", "curator", T("Sélection Tuneaway · albums de référence, puis tout le catalogue"))]);
   openSheet(root, {half: true, closeButton: true});
 }

@@ -91,7 +91,10 @@ function showcase(tr: Track[]) {
   const top = tr.map((_t, i) => i).filter(playable).slice(0, 8);
   return top[Math.floor(Math.random() * top.length)];
 }
-export const isRadio = () => (P.ctx as {kind?: string} | null)?.kind === "radio";
+const kindOf = () => (P.ctx as {kind?: string} | null)?.kind;
+export const isRadio = () => kindOf() === "radio";
+/** une suite de disques, un morceau chacun, avec une fin (« Racines » : d'un genre à l'autre) */
+export const isTrail = () => kindOf() === "trail";
 /** ajoute des disques à la suite ; replace = repart d'une file vide */
 export function enqueue(list: Album[], replace = false) { if (replace) P.queue = []; P.queue.push(...list); emit("queue"); save(); }
 let sleepT = 0, duds = 0;
@@ -142,7 +145,7 @@ export async function load(al: Album, opts: LoadOpts = {}) {
   if (tok !== loadTok) return false;
   P.tracks = tr; P.sides = sidesOf(tr);
   /* radio : un disque muet ne bloque pas la suite (4 d'affilée au plus : au-delà, c'est le réseau) */
-  if (isRadio() && !(down && offline()) && !tr.some(t => t.src) && duds++ < 4 && advance()) return false;
+  if ((isRadio() || isTrail()) && !(down && offline()) && !tr.some(t => t.src) && duds++ < 4 && advance()) return false;
   duds = 0;
   if (down) {
     /* une panne, pas un disque introuvable : on le dit, et on réessaie (3 fois au plus si le téléphone se croit en ligne) */
@@ -315,6 +318,7 @@ function go(i: number) {
   if (dropping) land(); else if (P.state !== "flip") { face = P.side = Math.max(0, sideOfTrack(i)); drop(); }
 }
 export function next() {
+  if (isTrail()) { unlock(); if (!advance()) { engine.pause(); setState("end", T("Fin du disque")); clearResume(); } return; }
   if (isRadio()) {
     unlock(); if (advance()) return;
     /* le disque suivant n'est pas encore trouvé (premier démarrage, réseau lent) : un autre morceau du même disque, jamais de silence */
@@ -341,7 +345,7 @@ function endOfSide() {
   setState("end", T("Fin du disque")); clearResume();
 }
 /** disque suivant de la file (escale de l'avion, bac) ; false s'il n'y en a plus */
-function advance() { const nx = P.queue.shift(); if (!nx) return false; emit("advance", nx); void load(nx, {autoplay: true}); return true; }
+function advance() { const nx = P.queue.shift(); if (!nx) return false; emit("advance", nx); void load(nx, {autoplay: true, aside: aside && !watched()}); return true; }   // écouté sur place : la suite aussi (une vidéo ne joue jamais cachée)
 /** passer tout de suite au disque suivant, sans finir celui-ci (« Escale suivante ») */
 export function skipDisc() { if (!P.queue.length) return; unlock(); advance(); }
 /* ---------- changer de face, sans rien toucher ----------
