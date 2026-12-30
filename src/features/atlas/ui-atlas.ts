@@ -26,6 +26,7 @@ import {P, on as onPlayer, warmDisc} from "../platine/player";
 import {photoUrl} from "../../data/photos";
 import {hasNews} from "../sorties/news";
 import {openSorties} from "../sorties/strip";
+import {openCountry} from "../country/ui-country";
 import {albumSheet, typoSleeve, keepBtn} from "../../shared/ui-common";
 import {lamp} from "../../app/aura";
 import {NAV} from "../../app/nav";
@@ -151,7 +152,7 @@ export function mountAtlas(view: HTMLElement) {
     bk.textContent = T("Atlas · {0} genres", {0: WORLD.length + SCENES10.length});
     find.setAttribute("aria-label", T("Rechercher"));
     far.querySelector("span")!.textContent = T("Ailleurs"); vol.querySelector("span")!.textContent = T("Avion"); quiz.querySelector("span")!.textContent = T("Défi"); mus.querySelector("span")!.textContent = T("Musée"); roots.querySelector("span")!.textContent = T("Racines");
-    drawDecs(decs); aim.classList.remove("on"); fchip.querySelector("button")?.setAttribute("aria-label", T("Revenir au monde")); const land = fchip.querySelector("span"); if (land?.dataset.c) land.textContent = landName(land.dataset.c);
+    drawDecs(decs); aim.classList.remove("on"); fchip.querySelector("button:last-child")?.setAttribute("aria-label", T("Revenir au monde")); const land = fchip.querySelector<HTMLElement>(".fc-n"); if (land?.dataset.c) land.firstElementChild!.textContent = landName(land.dataset.c);
   };
   relabel();
 
@@ -168,7 +169,7 @@ export function mountAtlas(view: HTMLElement) {
     onPickWorld: g => openAny(g.id),
     onTouch: () => { touches++; landed(); stopPreview(); },
     canIdle: () => !sheetIsOpen() && !touches,           // touché une fois, il ne bouge plus tout seul : les points restent sous le doigt
-    onFocus: code => { fchip.textContent = ""; fchip.classList.toggle("on", !!code); if (code) { const x = svgBtn("", ICON.x, T("Revenir au monde"), () => G?.reset()); const n = el("span", "", landName(code)); n.dataset.c = code; fchip.append(n, x); } }
+    onFocus: code => { fchip.textContent = ""; fchip.classList.toggle("on", !!code); if (code) { const x = svgBtn("", ICON.x, T("Revenir au monde"), () => G?.reset()); const n = btn("fc-n", null, () => openCountry(code)); n.append(el("span", "", landName(code))); n.insertAdjacentHTML("beforeend", ICON.right); n.dataset.c = code; fchip.append(n, x); } }
   }, small);
   G.setDim(sc => { const f = famPick(), w = worldById.get(sc.id); return (!!f && famOf(sc.id) !== f) || (!!SET.dec && (w ? !activeIn(w, SET.dec) : !itemsFor(SC.get(sc.id)!, SET.dec).length)); });
   applyWorldFilter();
@@ -197,6 +198,8 @@ const openAny = (id: string) => (SC.has(id) ? openScene(id) : openWorld(id));
 export const openGenre = (id: string, o: {dec?: number | null} = {}) => (SC.has(id) ? openScene(id, o) : openWorld(id));
 const aimAny = (id: string | null, box: HTMLElement, ret: HTMLElement) => { const g = id ? worldById.get(id) : null; if (g) aimAtWorld(g, box, ret); else aimAt((id && SC.get(id)) || null, box, ret); };
 /** « Racines », chargé à la demande */
+/** un pays, vu sur le globe (depuis sa page) */
+export function showCountry(code: string) { closeSheet(); NAV.go("atlas"); setTimeout(() => G?.focusCountry(code), 300); }
 export const openRoots = (id?: string) => { stopPreview(); void import("../racines/ui-racines").then(m => m.openRacines(id)).catch(() => toast(T("Racines n'a pas pu s'ouvrir : vérifie ta connexion."))); };
 /** la ligne « Racines » d'une fiche de genre : elle arrive une fois l'arbre chargé, et seulement s'il y a quelque chose à montrer */
 function rootsSlot(root: HTMLElement, id: string) { const s = el("div"); s.hidden = true; root.appendChild(s); void import("../racines/ui-racines").then(m => { const r = s.isConnected ? m.rootsRow(id) : null; if (r) s.replaceWith(r); }).catch(() => { /* la fiche reste entière sans elle */ }); }
@@ -406,7 +409,7 @@ const link_ = (href: string, txt: string) => link("", txt, href);
 const find = findAny as unknown as (q: string) => Promise<WebFound>;
 function searchSheet() {
   openSearch({
-    catalog: searchCatalog, web: find, genresIn, country: cn, fam: famPick,
+    catalog: searchCatalog, web: find, land: openCountry, fam: famPick,
     setFam: id => { SET.fam = id; saveSet(); applyWorldFilter(); },
     genre: (id, scene) => { closeSheet(); travelThen(id, {k: scene ? 3 : 3.6}, Promise.resolve(), () => scene ? openScene(id) : openWorld(id)); },
     /* toujours la page de l'artiste (avant : un artiste du catalogue envoyait sur le lieu de son genre) */

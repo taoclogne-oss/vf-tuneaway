@@ -52,7 +52,7 @@ export function slim(al: Album | null | undefined): Slim | null | undefined {
 }
 
 /* ---------- réglages ---------- */
-export interface Settings { /** morceaux : extrait Apple Music ou vidéo YouTube entière (absent : pas encore choisi) */ listen?: "apple" | "youtube"; crackle: boolean; adv: number; dec: number | null; showSeen: boolean; name: string; [k: string]: unknown }
+export interface Settings { /** passeport : le tampon le plus récent déjà vu */ passSeen?: number; /** morceaux : extrait Apple Music ou vidéo YouTube entière (absent : pas encore choisi) */ listen?: "apple" | "youtube"; crackle: boolean; adv: number; dec: number | null; showSeen: boolean; name: string; [k: string]: unknown }
 export const SET: Settings = Object.assign({crackle: true, adv: .35, dec: null, showSeen: false, name: ""}, ld("set", {}));
 export const saveSet = () => sv("set", SET);
 /** la version d'essai (/next/) est à la même adresse que le site principal, donc partage sa mémoire : son apparence (logo, couleur) est rangée à part,

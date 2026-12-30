@@ -9,12 +9,10 @@
 import "./coll.css";
 import {light} from "../../app/aura";
 import {el, btn, svgBtn, ICON, cover, openSheet, closeSheet, toast, sec, infoNote, emptyState} from "../../core/dom";
-import {side, crates, newCrate, saveCrates, crateLink, toggleInCrate, weekStats, log, SET, saveSet, onChange, akey,
-  owned, hearts, explore, profile, saveProfile, editionOf, exportData, checkBackup, importData, type Crate, type SharedCrate} from "../../core/store";
+import {side, crates, newCrate, saveCrates, crateLink, toggleInCrate, log, SET, saveSet, onChange, akey,
+  owned, hearts, profile, saveProfile, editionOf, exportData, checkBackup, importData, type Crate, type SharedCrate} from "../../core/store";
 import {resolveItem} from "../../services/data";
-import {SC, decLabel} from "../discovery/curation";
 import {COUNTRIES} from "../../data/countries";
-import {worldById, familyOf} from "../../data/mondial";
 import {albumSheet, typoSleeve} from "../../shared/ui-common";
 import {drawHearts} from "../hearts/ui-hearts";
 import {myProgress, XP_RULES, GRADES, tierOf} from "./progress";
@@ -22,19 +20,16 @@ import {NAV} from "../../app/nav";
 import type {Album} from "../../core/types";
 import {t as T, tk, tn, nb, lbl, countryName, fmtDate, locale} from "../../i18n/i18n";
 import {accountUser} from "../account/account";
-import {recentRow, historySheet, logRow} from "./history";
+import {recentRow, historySheet} from "./history";
 import {openEtagere, shelfStrip} from "../etagere/ui-etagere";
 import {newsStrip} from "../sorties/strip";
-import {recapCard} from "./ui-recap";
 import {tastesBar} from "../tastes/ui-tastes";
-import {poster, foot, round, text, png, shareFile, drawable, loadPic, INK, MUT, FILL} from "../../shared/poster";
+import {shareFile} from "../../shared/poster";
 
 type Tab = "bib" | "crates";
 type Shelf = "hearts" | "side" | "vinyls";
 const TABS: [Tab, string][] = [["bib", tk("Bibliothèque")], ["crates", tk("Playlists")]];
 const resolve = resolveItem as unknown as (it: {a: string; t: string; y?: number | null}, prio?: number) => Promise<Album | null>;
-const sceneName = (id: string) => { const s = (SC as unknown as Map<string, {nom: string}>).get(id); return s ? s.nom : worldById.get(id)?.nom || id; };
-const decName = decLabel as (d: number) => string;
 const CNAME: Record<string, string> = Object.fromEntries((COUNTRIES as unknown as {c: string; name: string}[]).map(c => [c.c, c.name]));
 export const cname = (c: string) => countryName(c, CNAME[c === "GB" ? "UK" : c] || c);
 
@@ -223,82 +218,6 @@ function drawBib(b: HTMLElement) {
   if (jumpTo) { const t = b.querySelector<HTMLElement>(`.bibsec[data-shelf="${jumpTo}"]`); jumpTo = null; if (t && t.scrollIntoView) requestAnimationFrame(() => t.scrollIntoView({block: "start"})); }
 }
 let jumpTo: Shelf | null = null;
-
-/* ---------- passeport Tuneaway ---------- */
-export function drawPass(b: HTMLElement) {
-  const g = myProgress(), ex = explore();
-  const card = el("section", "passport");
-  const id = el("div", "pp-id"); const who = el("div"); who.append(el("span", "kick", T("Passeport Tuneaway")), el("b", "", SET.name || T("Collectionneur")), el("span", "gbadge g" + g.grade.tier, T(g.grade.name)));
-  id.append(avatar("avatar"), who); card.appendChild(id);
-  const big = el("div", "pbig four");
-  [[g.a.countries, T("pays")], [g.a.genres, T("genres")], [g.a.decades, T("décennies")], [g.a.flights, T("vols")]].forEach(([n, l]) => { const d = el("div"); d.append(el("b", "", String(n)), el("span", "", String(l))); big.appendChild(d); });
-  card.appendChild(big);
-  b.append(recapCard(), card);
-  /* tampons mérités (et ceux qui restent à gagner, avec la façon de les obtenir) */
-  b.appendChild(sec("", T("Tampons"), g.stamps.filter(s => s.got).length + "/" + g.stamps.length));
-  const ts = el("div", "tampons");
-  g.stamps.forEach(s => { const t = el("div", "tampon" + (s.got ? " got" : "")); t.append(el("b", "", T(s.name)), el("span", "", s.got ? T("Obtenu") : T(s.how))); ts.appendChild(t); });
-  b.appendChild(ts);
-  /* pays et genres explorés */
-  const cs = Object.entries(ex.c).sort((x, y) => x[1] - y[1]).map(x => x[0]);
-  const heardC = [...new Set(log().map(e => e.c).filter((x): x is string => !!x))].filter(c => !ex.c[c]);
-  const allC = cs.concat(heardC);
-  b.appendChild(sec("", T("Pays visités"), allC.length));
-  const stamps = el("div", "stamps pad"); allC.forEach(c => stamps.appendChild(el("span", "stamp", cname(c)))); if (!allC.length) stamps.appendChild(el("span", "muted", T("Ouvre une scène ou un genre dans l'Atlas pour tamponner ton premier pays.")));
-  b.appendChild(stamps);
-  const gs = Object.keys(ex.sc).concat(Object.keys(ex.g));
-  b.appendChild(sec("", T("Genres découverts"), gs.length));
-  const gl = el("div", "gdisc");
-  gs.slice(-60).reverse().forEach(id => { const w = worldById.get(id), f = w ? familyOf(w.fam) : null; const c = el("span", "gchip", sceneName(id)); if (f) c.style.setProperty("--f", f[2]); else c.classList.add("sig"); gl.appendChild(c); });
-  if (!gs.length) gl.appendChild(el("span", "muted", T("Les fiches de genre que tu ouvres dans l'Atlas s'ajoutent ici.")));
-  b.appendChild(gl);
-  /* passeport de la semaine (v18) */
-  drawWeek(b);
-}
-/** les trois nombres d'une semaine, bien accordés */
-const weekNums = (w: Week): [n: number, label: string][] => { const p = w.countries.length, d = w.decades.length, g = w.fresh.length; return [[p, p === 1 ? T("pays écouté") : T("pays")], [d, d === 1 ? T("décennie") : T("décennies")], [g, g === 1 ? T("nouveau genre") : T("genres nouveaux")]]; };
-const weekLine = (w: Week, sep: string) => [tn(w.countries.length, "{n} pays écouté", "{n} pays écoutés"), tn(w.decades.length, "{n} décennie", "{n} décennies"), tn(w.fresh.length, "{n} nouveau genre", "{n} nouveaux genres")].join(sep);
-function drawWeek(b: HTMLElement) {
-  const w = weekStats(), f = (d: Date) => d.toLocaleDateString(locale(), {day: "numeric", month: "short"});
-  b.appendChild(sec("", T("Cette semaine")));
-  const card = el("section", "passcard");
-  card.append(el("div", "kick", T("Semaine du {0} au {1}", {0: f(w.from), 1: f(w.to)})));
-  const big = el("div", "pbig");
-  weekNums(w).forEach(([n, l]) => { const d = el("div"); d.append(el("b", "", String(n)), el("span", "", l)); big.appendChild(d); });
-  card.appendChild(big);
-  const stamps = el("div", "stamps"); w.countries.forEach(c => stamps.appendChild(el("span", "stamp", cname(c)))); if (!w.countries.length) stamps.appendChild(el("span", "muted", T("Aucun tampon cette semaine.")));
-  card.appendChild(stamps);
-  if (w.decades.length) card.appendChild(el("p", "pline", T("Époques : {0}", {0: w.decades.map(decName).join(" · ")})));
-  if (w.fresh.length) card.appendChild(el("p", "pline", T("Nouveau pour toi : {0}", {0: w.fresh.map(sceneName).join(" · ")})));
-  card.appendChild(el("p", "pline", tn(w.n, "{n} disque écouté cette semaine", "{n} disques écoutés cette semaine")));
-  b.appendChild(card);
-  const sh = btn("big cop", null, () => sharePass(w)); sh.innerHTML = ICON.share + "<span>" + T("Partager mon passeport de la semaine") + "</span>"; b.appendChild(sh);
-  b.appendChild(sec("", T("Écoutes de la semaine"), w.items.length));
-  w.items.slice(0, 8).forEach(e => b.appendChild(logRow(e)));
-  if (log().length > Math.min(8, w.items.length)) b.appendChild(btn("big ghost", T("Tout le journal"), () => historySheet()));
-  if (!w.items.length) b.appendChild(el("p", "empty sm", T("Écoute un disque pour tamponner ton passeport.")));
-  const prev = [1, 2, 3].map(k => weekStats(new Date(Date.now() - k * 7 * 864e5))).filter(x => x.n);
-  if (prev.length) { b.appendChild(sec("", T("Semaines précédentes"))); prev.forEach(x => { const r = el("div", "pweek"); r.append(el("b", "", f(x.from) + " – " + f(x.to)), el("span", "", weekLine(x, " · "))); b.appendChild(r); }); }
-}
-type Week = ReturnType<typeof weekStats>;
-async function passPNG(w: Week): Promise<Blob | null> {
-  const W = 1080, H = 1350, f = (d: Date) => fmtDate(d, {day: "numeric", month: "short"}), {cv, c} = await poster(W, H, T("Semaine du {0} au {1}", {0: f(w.from), 1: f(w.to)}), T("Passeport Tuneaway"), w.items[0]?.cover);
-  if (SET.name) text(c, SET.name + " · " + T(myProgress().grade.name), 80, 330, 650, 36, INK, {max: W - 160});
-  weekNums(w).forEach(([n, l], i) => { const x = 80 + i * 320; text(c, String(n), x - 8, 540, 790, 210, INK, {max: 300, wide: true}); text(c, l, x, 594, 500, 32, MUT, {max: 290}); });
-  let x = 80, y = 708;
-  w.countries.slice(0, 14).forEach(cc => { const t = cname(cc); const tw = text(c, t, -2000, 0, 560, 32, INK) + 56; if (x + tw > W - 80) { x = 80; y += 82; } c.fillStyle = FILL; round(c, x, y - 45, tw, 68, 34); c.fill(); text(c, t, x + 28, y, 560, 32, INK); x += tw + 12; });
-  y += 110;
-  if (w.decades.length) { text(c, T("Époques : {0}", {0: w.decades.map(decName).join(" · ")}), 80, y, 650, 36, INK, {max: W - 160}); y += 62; }
-  if (w.fresh.length) text(c, T("Nouveau : {0}", {0: w.fresh.slice(0, 4).map(sceneName).join(" · ")}), 80, y, 650, 36, INK, {max: W - 160});
-  /* les pochettes de la semaine, s'il reste de la place */
-  const top = y + 26, z = 218, pics = top + z < H - 170 ? (await Promise.all(w.items.slice(0, 4).map(e => loadPic(drawable(e.cover))))).filter(p => !!p) : [];
-  pics.forEach((p, i) => { const px = 80 + i * (z + 16), py = H - 176 - z; c.save(); round(c, px, py, z, z, 10); c.clip(); c.drawImage(p, px, py, z, z); c.restore(); });
-  await foot(c, W, H); return png(cv);
-}
-async function sharePass(w: Week) {
-  const blob = await passPNG(w); if (!blob) return;
-  await shareFile(blob, "passeport-tuneaway.png", "image/png", T("Ma semaine sur Tuneaway : {0}", {0: weekLine(w, ", ")}));
-}
 
 /* ---------- bacs ---------- */
 function drawCrates(b: HTMLElement) {

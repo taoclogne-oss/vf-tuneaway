@@ -108,3 +108,9 @@ Un agenda, pas un fil d'actualité : la date en gros à gauche, le disque à dro
 
 ## Mon étagère (30/12)
 Les disques vus par la tranche, la couleur prise sur chaque pochette : c'est la collection elle-même qui fait le décor. Pas de bois dessiné, une ligne de lumière suffit. Les intercalaires sont blancs, comme chez un disquaire, un peu plus hauts que les disques. Changer de rangement fait voler les disques d'une place à l'autre. Le grand titre n'est pas le nom de l'écran, c'est la raison de sortir ce disque-là.
+
+## Passeport et pays (30/12)
+- **Un objet, pas un tableau de bord** : le livret a un cuir (couleur de l'appli, foncée), un papier (dessiné par l'appli : dégradé irisé et guilloches), une encre qui manque par endroits. Les seules surfaces claires de l'appli : elles restent petites et ne servent qu'au passeport.
+- Les tampons ne sont jamais droits ni tout à fait dans leur case ; neuf encres foncées, toutes lisibles sur le papier (testé). Un nouveau tampon se pose d'un coup sec (0,3 s), jamais avec « mouvement réduit ».
+- La semaine se lit en pochettes empilées, un succès en anneau qui se remplit : le chiffre est à côté, jamais seul.
+- La page d'un pays commence par ce qu'on peut écouter ; pas de grande image.

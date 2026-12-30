@@ -3,8 +3,9 @@ import {describe, it, expect, beforeEach, vi} from "vitest";
 vi.mock("../src/features/account/config", () => ({SUPABASE_URL: "", SUPABASE_KEY: ""}));
 import type {Album} from "../src/core/types";
 
-vi.mock("../src/services/data", () => ({VARIOUS: /^various/i, NOW: -9, bump: () => {}, ownersOf: async () => [], recentOf: async () => [], artistNum: async () => null, appleUrl: () => "https://music.apple.com/fr/album/1", searchAlbumsAny: async () => [], findAny: async () => ({artists: [], albums: [], tracks: []}), artistSongs: async () => [], STALE: "remplacée", appleCover: async () => null, appleArtistCover: async () => null, bareTitle: (s: string) => s, resolveItem: async () => null, probe: async () => [], loadArtist: async () => [], resolvedSync: () => false, srcOf: () => "apple", itunesDown: () => false}));
+vi.mock("../src/services/data", () => ({unpack: () => null, VARIOUS: /^various/i, NOW: -9, bump: () => {}, ownersOf: async () => [], recentOf: async () => [], artistNum: async () => null, appleUrl: () => "https://music.apple.com/fr/album/1", searchAlbumsAny: async () => [], findAny: async () => ({artists: [], albums: [], tracks: []}), artistSongs: async () => [], STALE: "remplacée", appleCover: async () => null, appleArtistCover: async () => null, bareTitle: (s: string) => s, resolveItem: async () => null, probe: async () => [], loadArtist: async () => [], resolvedSync: () => false, srcOf: () => "apple", itunesDown: () => false}));
 vi.mock("../src/features/platine/player", () => ({on: () => {}, toggle: () => {}, setCrackle: () => {}, P: {al: null}}));
+vi.mock("../src/features/country/ui-country", () => ({openCountry: () => {}}));   // la page d'un pays a ses propres tests (atlas.test.ts)
 vi.mock("../src/shared/ui-common", () => ({albumSheet: () => {}, typoSleeve: () => document.createElement("div")}));
 
 const SHELL = `<div id="app"><main id="views"><section class="view" id="v-coll"></section><section class="view" id="v-prof"></section></main>
@@ -161,13 +162,16 @@ describe("écran Collection", () => {
     const {prof, st, VP} = await freshColl();
     st.markExplore({sc: "citypop", c: "JP"}); st.markExplore({g: "gnawa", c: "MA"}); st.markFlight(3);
     prof("pass");
-    expect([...VP.querySelectorAll(".stamps.pad .stamp")].map(s => s.textContent)).toEqual(["Japon", "Maroc"]);
-    expect([...VP.querySelectorAll(".gdisc .gchip")].map(s => s.textContent)).toEqual(["Gnawa", "City Pop"]);
-    expect(VP.querySelector(".tampon.got b")!.textContent).toBe("Pilote");
-    expect(VP.querySelectorAll(".tampon:not(.got)").length).toBeGreaterThan(5);
+    const day = new Date().toLocaleDateString("fr-FR", {day: "numeric", month: "long", year: "numeric"}), names = () => [...VP.querySelectorAll(".pb-s")].map(s => s.getAttribute("aria-label"));
+    expect(names()).toEqual([`Japon, ${day}, City Pop`, `Maroc, ${day}, Gnawa`]);                        // le jour, et le genre par lequel on est entré
+    expect([...VP.querySelectorAll(".pi-n dd")].slice(0, 2).map(x => x.textContent)).toEqual(["2", "2"]);
+    expect([...VP.querySelectorAll(".pg-row b")].map(s => s.textContent).sort()).toEqual(["City Pop", "Gnawa"]);
+    const wins = () => [...VP.querySelectorAll(".win")], more = VP.querySelector<HTMLButtonElement>(".wins-all")!; expect(wins().length).toBe(3); more.click();
+    expect(wins().filter(w => w.classList.contains("got")).map(w => w.querySelector("b")!.textContent)).toEqual(["Pilote"]);
+    expect(wins().filter(w => !w.classList.contains("got")).every(w => /^\d+\/\d+$/.test(w.querySelector("em")!.textContent!))).toBe(true);
     expect(JSON.parse(localStorage.getItem("ph17:explore")!)).toMatchObject({fl: 1, stops: 3});
-    const i18n = await import("../src/i18n/i18n"); await i18n.setLang("en", {save: false, quiet: true}); prof("pass");   // les tampons aussi changent de langue
-    expect(VP.querySelector(".tampon.got b")!.textContent).toBe("Pilot"); await i18n.setLang("fr", {save: false, quiet: true});
+    const i18n = await import("../src/i18n/i18n"); await i18n.setLang("en", {save: false, quiet: true}); prof("pass");   // le livret aussi change de langue
+    expect(names()[0]).toMatch(/^Japan, .*City Pop$/); expect(VP.querySelector(".win.got b")!.textContent).toBe("Pilot"); more.click(); await i18n.setLang("fr", {save: false, quiet: true});
   });
 
   it("réglages : finition de la platine = matériau + couleur, avec aperçu ; « Noyer » seulement en bois ; appliquée tout de suite", async () => {

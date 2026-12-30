@@ -280,14 +280,18 @@ describe("Atlas mondial : 394 genres à leur ville d'origine + genres ajoutés (
     expect(text(sheet(), ".art-page h2")).toBe("Sting");
   });
 
-  it("un artiste du catalogue ouvre SA page (plus le lieu de son genre) ; un pays montre ses genres", async () => {
+  it("un artiste du catalogue ouvre SA page (plus le lieu de son genre) ; un pays ouvre la sienne, avec tous ses genres", async () => {
     const {V} = await freshAtlas();
     (V.querySelector(".a-find") as HTMLButtonElement).click();
     let inp = sheet().querySelector<HTMLInputElement>(".gs-in")!;
     inp.value = "turquie"; inp.dispatchEvent(new Event("input"));
     [...sheet().querySelectorAll<HTMLButtonElement>(".gs-row.cty")][0].click();
-    expect(sheet().querySelector(".gs-back")!.textContent).toBe("× Turquie");
-    expect([...sheet().querySelectorAll(".gs-row b")].some(b => b.textContent === "Arabesk")).toBe(true);
+    expect(text(sheet(), ".cy h2")).toBe("Turquie");
+    sheet().querySelector<HTMLButtonElement>(".cy .shelf-all")!.click(); const names = [...sheet().querySelectorAll(".cy .acard .am b")].map(b => b.textContent);
+    expect(names).toContain("Arabesk"); expect(new Set(names).size).toBe(names.length);
+    expect(text(sheet(), ".cy .kick span")).toBe(names.length + " genres");
+    expect(sheet().querySelector(".cy-p.not")).not.toBeNull();                                                // jamais visité : pas de tampon
+    (V.querySelector(".a-find") as HTMLButtonElement).click();
     inp = sheet().querySelector<HTMLInputElement>(".gs-in")!;
     inp.value = "müslüm"; inp.dispatchEvent(new Event("input"));
     sheet().querySelector<HTMLElement>(".sq-top.art")!.click();

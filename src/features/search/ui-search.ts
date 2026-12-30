@@ -27,8 +27,8 @@ import {t as T, tk, tn} from "../../i18n/i18n";
 export interface Deps {
   catalog(q: string, fam: string | null): CatHits;
   web(q: string): Promise<WebFound>;
-  genresIn(c: string): SearchHit[];
-  country(c: string): string;
+  /** la page d'un pays */
+  land(c: string): void;
   fam(): string | null;
   setFam(id: string | null): void;
   /** ferme la recherche et voyage jusqu'au genre */
@@ -46,10 +46,10 @@ export function openSearch(d: Deps) {
   const root = el("div", "sh-pad gsearch"), stick = el("div", "stick sq-stick"), glow = lamp(root, "alb");
   const inp = el("input", "gs-in"); inp.type = "search"; inp.placeholder = T("Artiste, titre, genre, pays…"); inp.enterKeyHint = "search"; inp.autocapitalize = "none"; inp.autocomplete = "off"; inp.spellcheck = false; inp.setAttribute("aria-label", T("Rechercher"));
   const glass = el("i", "sq-glass"); glass.innerHTML = ICON.search; glass.setAttribute("aria-hidden", "true");
-  const wipe = svgBtn("sq-wipe", ICON.x, T("Effacer"), () => { inp.value = lastQ = ""; country = null; draw(); inp.focus(); });
+  const wipe = svgBtn("sq-wipe", ICON.x, T("Effacer"), () => { inp.value = lastQ = ""; draw(); inp.focus(); });
   stick.append(glass, inp, wipe);
   const res = el("div", "gs-res"), web = el("div", "gs-web"); root.append(stick, res, web);
-  let country: string | null = null, all = false, wtok = 0, wtimer: ReturnType<typeof setTimeout> | undefined, seer: IntersectionObserver | null = null;
+  let all = false, wtok = 0, wtimer: ReturnType<typeof setTimeout> | undefined, seer: IntersectionObserver | null = null;
 
   /* ---------- une ligne : à gauche ce qu'on entend, à droite où l'on va ---------- */
   const listen = (pic: HTMLElement, name: string, h: NonNullable<Line["hear"]>) => { const b = btn("sq-hear", null), ic = el("i", "hic"); b.append(pic, ic); hear(b, h.k, name, h.get, ic); return b; };
@@ -88,7 +88,7 @@ export function openSearch(d: Deps) {
   const openAlbum = (al: Album) => { keep({k: "al", id: String(al.id || ukey(al.a + al.t)), n: al.t, c: al.cover, al: slim(al)}); albumSheet(al, {ctx: ctx()}); };
   const albumLine = (al: Album): Line => ({cls: "alb", title: al.t, sub: al.a + (al.year ? " · " + al.year : ""), pic: cover(al), go: () => openAlbum(al), hear: {k: "se:d:" + al.id, get: () => ({al, ctx: ctx()})}});
   const trackLine = (x: WebFound["tracks"][number]): Line => ({cls: "trk", title: x.t, sub: x.a + " · " + x.al.t, pic: cover(x.al), go: () => openAlbum({...x.al, why: x.t}), hear: {k: "se:t:" + x.al.id + ukey(x.t), get: () => ({al: x.al, ctx: ctx(), at: {i: 0, t: 0, n: x.t}})}});
-  const landLine = (c: CatHits["countries"][number]): Line => { const pic = el("i", "sq-none"); pic.innerHTML = ICON.globe; return {cls: "cty", title: c.name, sub: tn(c.n, "{n} genre", "{n} genres"), pic, go: () => { country = c.c; draw(); }}; };
+  const landLine = (c: CatHits["countries"][number]): Line => { const pic = el("i", "sq-none"); pic.innerHTML = ICON.globe; return {cls: "cty", title: c.name, sub: tn(c.n, "{n} genre", "{n} genres"), pic, go: () => d.land(c.c)}; };
   /** le meilleur résultat, en grand : sa pochette éclaire la recherche */
   const best = (box: HTMLElement, kind: string, o: Line, light?: string | null | Promise<Album | null>) => {
     const c = el("div", "sq-top " + o.cls), tx = btn("sq-tx", null); tx.append(el("i", "", T(kind)), el("b", "", o.title), el("span", "", o.sub)); c.append(o.pic, tx); c.addEventListener("click", o.go);
@@ -175,12 +175,11 @@ export function openSearch(d: Deps) {
   const draw = () => {
     clearTimeout(wtimer); wtok++; seer?.disconnect(); res.textContent = ""; web.textContent = ""; wipe.hidden = !inp.value;
     const q = inp.value, n = ukey(q).length, fam = d.fam();
-    if (country) { const c = country, L = d.genresIn(c); res.appendChild(btn("dchip on gs-back", "× " + d.country(c), () => { country = null; draw(); })); head(res, tk("Genres")); long([...L].sort(known)); return; }
     if (n >= 2) { typed(q); return; }
     if (n === 1 || fam || all) { const L = d.catalog(q, fam).genres; if (L.length) family(fam, L); else { res.appendChild(el("p", "sq-nil", T("Aucun genre trouvé."))); families(res); } return; }
     home();
   };
-  inp.addEventListener("input", () => { country = null; lastQ = inp.value; draw(); top(); });
+  inp.addEventListener("input", () => { lastQ = inp.value; draw(); top(); });
   /* ordinateur : Entrée ouvre le premier résultat ; téléphone : « rechercher » range le clavier, et le doigt qui fait défiler aussi */
   inp.addEventListener("keydown", e => { if (e.key !== "Enter") return; e.preventDefault(); if (matchMedia("(pointer:fine)").matches) root.querySelector<HTMLElement>(".sq-top,.gs-row")?.click(); else inp.blur(); });
   root.addEventListener("touchmove", () => { if (document.activeElement === inp) inp.blur(); }, {passive: true});
