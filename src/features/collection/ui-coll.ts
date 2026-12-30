@@ -8,7 +8,7 @@
    ===================================================================== */
 import "./coll.css";
 import {light} from "../../app/aura";
-import {el, btn, svgBtn, ICON, cover, openSheet, closeSheet, toast, sec, infoNote, emptyState} from "../../core/dom";
+import {el, btn, svgBtn, ICON, cover, openSheet, closeSheet, late, toast, sec, infoNote, emptyState} from "../../core/dom";
 import {side, crates, newCrate, saveCrates, crateLink, toggleInCrate, log, SET, saveSet, onChange, akey,
   owned, hearts, profile, saveProfile, editionOf, exportData, checkBackup, importData, type Crate, type SharedCrate} from "../../core/store";
 import {resolveItem} from "../../services/data";
@@ -146,7 +146,7 @@ export function editProfile(then?: () => void) {
       const c = await import("../community/public"), had = await c.myProfile().catch(() => null);
       if (had && had.pseudo !== nm.value.trim()) {
         const bad = c.pseudoError(nm.value);
-        try { if (bad) throw new Error(bad); await c.saveMyProfile({pseudo: nm.value}); void import("../community/ui-public").then(m => m.invalidateFeed()); }
+        try { if (bad) throw new Error(bad); await c.saveMyProfile({pseudo: nm.value}); void import("../community/ui-public").then(m => m.invalidateFeed()).catch(() => { /* le fil se rechargera à sa prochaine ouverture */ }); }
         catch (e) { if ((e as {status?: number}).status !== 0 || bad) { msg.textContent = (e as Error).message; busy = false; msg.scrollIntoView?.({block: "center"}); return; } }
       }
     }
@@ -154,7 +154,7 @@ export function editProfile(then?: () => void) {
     const ok = saveProfile({name: nm.value, status: stt.value, bio: bio.value, ...(photo !== undefined ? {photo} : {})});
     if (!ok) { toast(T("Pas assez de place pour la photo sur ce téléphone")); return; }
     closeSheet(); toast(T("Profil enregistré")); NAV.refresh();
-    if (photo !== undefined && accountUser()) void import("../community/ui-public").then(m => m.pushPhoto(photo as string | null));
+    if (photo !== undefined && accountUser()) late(import("../community/ui-public"), m => m.pushPhoto(photo as string | null));
     if (then) setTimeout(then, 320);
   }));
   openSheet(root, {tall: true, closeButton: true});
