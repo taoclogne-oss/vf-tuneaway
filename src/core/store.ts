@@ -67,7 +67,7 @@ export const seenCount = () => Object.keys(SEEN).length;
 export function clearSeen() { Object.keys(SEEN).forEach(k => delete SEEN[k]); sv("seen", SEEN); }
 
 /* ---------- abonnements (les écrans se redessinent quand la collection change) ---------- */
-type What = "side" | "crates" | "vinyl" | "log" | "heart" | "review";
+type What = "side" | "crates" | "vinyl" | "log" | "heart" | "review" | "follow";
 const subs = new Set<(what: What) => void>();
 export const onChange = (fn: (what: What) => void) => { subs.add(fn); return () => subs.delete(fn); };
 const emit = (what: What) => subs.forEach(fn => { try { fn(what); } catch (e) { /* un écran en erreur ne bloque pas les autres */ } });
@@ -278,6 +278,14 @@ export const spunToday = (al: Pick<Album, "a" | "t">, now = Date.now()) => SPINS
 export function toggleSpin(al: Pick<Album, "a" | "t">, now = Date.now()) {
   const k = akey(al), i = SPINS.findIndex(s => s.k === k && dayAt(s.at) === dayAt(now)); if (i >= 0) SPINS.splice(i, 1); else { SPINS.unshift({k, at: now}); if (SPINS.length > 3000) SPINS.length = 3000; }
   sv("spins", SPINS); emit("vinyl"); return i < 0;
+}
+/* ---------- artistes suivis (Sorties) : choisi sur leur page ; off = on ne veut plus de ses sorties, même si on l'aime ---------- */
+export interface Follow { n: string; /** son numéro chez Apple */ am: number | null; at: number; off?: boolean }
+let FOLLOW: Follow[] = ld<Follow[]>("follow", []);
+export const follows = (): readonly Follow[] => FOLLOW;
+export const followOf = (n: string) => FOLLOW.find(f => ukey(f.n) === ukey(n));
+export function setFollow(n: string, am: number | null, on: boolean, now = Date.now()) {
+  FOLLOW = [{n: n.slice(0, 80), am: am || null, at: now, ...(on ? {} : {off: true})}, ...FOLLOW.filter(f => ukey(f.n) !== ukey(n))].slice(0, 500); sv("follow", FOLLOW); emit("follow");
 }
 export interface PlayInfo { y?: number | null; c?: string | null; sc?: string | null; g?: string | null }
 let LOG: LogEntry[] = ld("log", []);

@@ -93,6 +93,10 @@ body.sheeted .reticle{opacity:0;transition-delay:0s}   /* une fiche est ouverte 
 .shelf::-webkit-scrollbar{display:none}
 .shelf:not(.open) .acard{flex:none;width:142px;scroll-snap-align:start}
 .scene .shelf.open{padding:2px var(--gut) 0}
+.sh-ghost{flex:none;width:142px;animation:shwait 1.200s ease-in-out infinite alternate}.sh-ghost:nth-child(2){animation-delay:.15s}.sh-ghost:nth-child(3){animation-delay:.3s}
+.sh-ghost i{display:block;aspect-ratio:1;border-radius:var(--r-sm);background:var(--fill-2)}.sh-ghost u{display:block;width:78%;height:12px;margin-top:12px;border-radius:6px;background:var(--fill-2)}.sh-ghost u+u{width:46%;height:10px;margin:8px 0 5px}
+@keyframes shwait{to{opacity:.5}}
+@media (prefers-reduced-motion:reduce){.sh-ghost{animation:none}}
 .shelf>.muted{min-height:142px;display:grid;place-items:center;flex:1}
 .acard .ac-open{display:flex;flex-direction:column;gap:9px;width:100%;min-width:0;text-align:left}
 .shelf .acard{gap:0}.shelf .acard:has(.ac-hear:active){transform:none}
@@ -105,6 +109,9 @@ body.sheeted .reticle{opacity:0;transition-delay:0s}   /* une fiche est ouverte 
 .ac-hear.live{background:var(--cop);color:var(--on-cop);box-shadow:var(--raise-cop)}
 .ac-hear.wait svg{opacity:.35}
 .shelf-all{display:flex;align-items:center;gap:7px;min-height:44px;margin:4px var(--gut) 0;font-size:var(--fs-sm);font-weight:640}
+.sh-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px var(--gut) 0}.sh-row .shelf-all{margin:0}
+.sh-more{display:flex;align-items:center;gap:3px;min-height:44px;margin-left:auto;font-size:var(--fs-sm);font-weight:640;transition:opacity .15s}
+.sh-more:active{opacity:.55}.sh-more svg{width:17px;height:17px;margin-right:-5px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .shelf-all i{padding:1px 8px;border-radius:var(--r-pill);background:var(--fill-2);font-size:var(--fs-xs);font-weight:600}
 .shelf-all i:empty{display:none}
 /* lancer la découverte d'un genre */
@@ -207,5 +214,5 @@ html[data-pal=galerie] .gs-in{background:#e9e9ec}
 .gs-more{align-self:flex-start;margin:10px 0 0}
 .gs-back{align-self:flex-start;margin-top:14px}
 @media (hover:hover) and (pointer:fine){.sc-radio:hover,.wg-nb:hover{background:var(--fill-2)}.gs-row:hover b{text-decoration:underline;text-decoration-color:rgb(var(--lum) / .4);text-underline-offset:3px}.wg-art:not(.on):hover{background:var(--fill-3)}}
-@media (min-width:700px){.a-decs{right:auto;width:max-content;max-width:calc(100% - 86px)}.shelf:not(.open) .acard{width:168px}}
+@media (min-width:700px){.a-decs{right:auto;width:max-content;max-width:calc(100% - 86px)}.shelf:not(.open) .acard,.sh-ghost{width:168px}}
 @media (min-width:1000px){.a-decs{left:50%;max-width:calc(100% - 420px);transform:translateX(-50%);top:calc(var(--st) + 14px)}.zctl,.fchip{top:calc(var(--st) + 74px)}}

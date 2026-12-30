@@ -18,7 +18,9 @@ export function shelf(root: HTMLElement, cls: string, light: (u?: string | null)
   /* la pochette au bord de l'étagère éclaire la fiche */
   const look = () => { tick = 0; const x = box.getBoundingClientRect().left + 90; let best: HTMLImageElement | null = null, far = 1e4; box.querySelectorAll<HTMLImageElement>(".cov img").forEach(im => { const r = im.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - x); if (d < far) { far = d; best = im; } }); if (best) light((best as HTMLImageElement).src); };
   box.addEventListener("scroll", () => { if (!tick) tick = window.setTimeout(look, 160); }, {passive: true}); root.append(box, all); label();
-  return {box, look, clear() { box.replaceChildren(); box.scrollLeft = 0; n = 0; label(); }, add(c: HTMLElement) { box.appendChild(c); n++; if (n === SHELF_MAX || n < 5 || !(n % 6)) label(); }, count(k: number) { n = k; label(); }, note(s: string) { box.replaceChildren(el("p", "muted", s)); n = 0; label(); }};
+  return {box, look, clear() { box.replaceChildren(); box.removeAttribute("aria-busy"); box.scrollLeft = 0; n = 0; label(); }, add(c: HTMLElement) { box.appendChild(c); n++; if (n === SHELF_MAX || n < 5 || !(n % 6)) label(); }, count(k: number) { n = k; label(); }, note(s: string) { box.removeAttribute("aria-busy"); box.replaceChildren(el("p", "muted", s)); n = 0; label(); },
+    /** en attendant les disques : la forme de l'étagère */
+    wait() { box.replaceChildren(...[0, 1, 2, 3].map(() => { const c = el("div", "sh-ghost"); c.append(el("i"), el("u"), el("u")); return c; })); box.setAttribute("aria-busy", "true"); n = 0; label(); }};
 }
 /** une pochette de l'étagère : la toucher ouvre le disque, ▶ le joue sans quitter la fiche */
 export function discCard(face: HTMLElement, title: string, sub: string, key: string, open: () => void, get: () => Promise<Album | null>, ctx: unknown) {

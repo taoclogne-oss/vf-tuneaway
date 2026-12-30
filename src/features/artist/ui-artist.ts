@@ -5,10 +5,10 @@
    shop = toucher un album ouvre sa fiche vinyle ; sinon sa fiche d'écoute.
    ===================================================================== */
 import "./artist.css";
-import {ICON, el, btn, link, cover, openSheet, closeSheet, sec, svgBtn} from "../../core/dom";
+import {ICON, el, btn, link, cover, openSheet, closeSheet, sec, svgBtn, toast} from "../../core/dom";
 import {loadArtist, freshArtist, readyDisco} from "../../services/data";
 import {artistCard, artistAm, artistBio, type ArtistTop} from "../../services/artist-info";
-import {SET, saveSet} from "../../core/store";
+import {SET, saveSet, setFollow} from "../../core/store";
 import {albumSheet} from "../../shared/ui-common";
 import {hear} from "../../shared/hear";
 import {discCard, genreStory, shelf} from "../../shared/shelf";
@@ -17,7 +17,11 @@ import {lamp} from "../../app/aura";
 import {P, warmDisc} from "../platine/player";
 import {bacOwn} from "../bac/ui-bac";
 import {listStream} from "../racines/crate";
+import {followed} from "../sorties/who";
+import {plain} from "../sorties/agenda";
+import {ukey} from "../../core/util";
 import {appleAff} from "../money/money";
+import {numberOf} from "../../data/numeros";
 import type {Album} from "../../core/types";
 import type {Artist} from "../discovery/types";
 import {t as T, tn, langNote} from "../../i18n/i18n";
@@ -34,6 +38,9 @@ export const byYear = (list: Album[]) => [...list].sort((a, b) => (Number(a.year
 export function artistPage(n: string, o: ArtistPage = {}) {
   const root = el("div", "art-page scene"), hero = el("div", "art-hero"), id = el("div", "art-id"), ctx = {kind: "search", label: n};
   id.append(el("div", "kick", T("Artiste")), el("h2", n.length > 27 ? "xl" : n.length > 14 ? "long" : "", n)); hero.appendChild(id); root.appendChild(hero);
+  /* suivre : ses nouveaux disques arrivent dans « Sorties » (Collection) */
+  let num = o.am || null; const fol = btn("art-fol", null, () => { const now = !followed(n); setFollow(n, num, now); mark(); if (now && !SET.followTold) { SET.followTold = true; saveSet(); toast(T("Ses nouveaux disques arrivent dans ta Collection")); } });
+  const mark = () => { const yes = followed(n); fol.innerHTML = yes ? ICON.check : ICON.plus; fol.appendChild(el("span", "", yes ? T("Suivi") : T("Suivre"))); fol.classList.toggle("on", yes); fol.setAttribute("aria-pressed", String(yes)); }; mark();
   const glow = lamp(root, "alb"); let lit = false; glow(null);                     // la fiche prend la lumière de la photo, sinon du premier album
   const open = (al: Album, why: string) => { if (o.shop) { closeSheet(); NAV.shop(al); } else albumSheet({...al, why}, {ctx}); };
 
@@ -47,11 +54,13 @@ export function artistPage(n: string, o: ArtistPage = {}) {
   })); root.appendChild(acts);
   const choose = () => { const other = L.filter(al => al.id !== P.al?.id), from = other.length ? other : L; pick = from[Math.floor(Math.random() * from.length)] || null; if (pick) void warmDisc(pick); };
 
-  const sh = shelf(root, "wg-albums", glow), tops = el("div"), row = el("div", "art-row"), years = btn("art-years", null, () => { SET.artLate = !SET.artLate; saveSet(); fill(); sh.box.scrollLeft = 0; requestAnimationFrame(sh.look); }); years.hidden = true; sh.note("…");
+  const sh = shelf(root, "wg-albums", glow), tops = el("div"), row = el("div", "art-row"), years = btn("art-years", null, () => { SET.artLate = !SET.artLate; saveSet(); fill(); sh.box.scrollLeft = 0; requestAnimationFrame(sh.look); }); years.hidden = true; sh.wait();
   const all = root.querySelector(".shelf-all"); if (all) row.append(all, years); root.append(row, tops);
   if (o.genres && o.genres.length) { const g = el("div", "art-g"); o.genres.slice(0, 6).forEach(x => g.appendChild(btn("dchip", x.nom, () => { closeSheet(); setTimeout(() => NAV.scene(x.id), 280); }))); root.append(sec("", T("Genres")), g); }
   const src = el("p", "art-src"), story = genreStory(root, [], null, [src], false, T("Biographie")); story.s.classList.add("art-bio"); story.s.hidden = true;
   openSheet(root, {tall: true, closeButton: true});
+  /* « Suivre » reste en haut, en face de la croix */
+  const grab = root.parentElement?.querySelector(".grab"); fol.addEventListener("pointerdown", e => e.stopPropagation()); grab?.appendChild(fol);
 
   /* le bandeau n'est jamais vide : la pochette de son disque le plus connu, en attendant sa photo (ou à sa place, s'il n'en a pas) */
   let faced = false;
@@ -63,7 +72,8 @@ export function artistPage(n: string, o: ArtistPage = {}) {
   const card = artistCard(n, o).catch(() => null);
   const song = (x: ArtistTop) => {
     const r = el("div", "hrow"), k = "titre:" + x.al.id + x.t, get = () => ({al: {...x.al, why: n}, ctx, at: {i: 0, n: x.t}}), m = hear(btn("hmain", null), k, x.t, get, el("i")), d = el("div"), side = el("div", "hacts");
-    d.append(el("b", "", x.t), el("span", "", x.al.t)); m.append(cover(x.al), d);
+    /* un single porte le nom de son titre : l'année en dit plus */
+    const same = ukey(plain(x.t)) === ukey(plain(x.al.t)); d.append(el("b", "", x.t), el("span", "", same ? String(x.al.year || n) : x.al.t)); m.append(cover(x.al), d);
     side.append(hear(btn("hb play", null), k, x.t, get), o.shop ? svgBtn("hb", ICON.shop, T("Fiche vinyle (Shop)"), () => open(x.al, x.t)) : svgBtn("hb", ICON.vinyl, T("Fiche du disque"), () => open(x.al, x.t))); r.append(m, side); return r;
   };
   void card.then(c => {
@@ -95,8 +105,9 @@ export function artistPage(n: string, o: ArtistPage = {}) {
   };
   void (async () => {
     /* liste préparée à l'avance : tout de suite, avant toute réponse d'Apple */
-    const ready = await (async () => (readyDisco as unknown as (a: {n: string; am: number | null}) => Promise<Album[] | null>)({n, am: o.am || null}))().catch(() => null); if (ready && ready.length) drawAlbums(ready);
-    const am = await artistAm(n, o).catch(() => null), a = {n, ja: o.ja || null, c: "", dec: [], tier: 2, m: [], am, anyEra: true}, list = ready && ready.length ? ready : await albumsOf(a, -4); if (list !== ready) drawAlbums(list);
+    const prepared = async (am: number | null) => (readyDisco as unknown as (a: {n: string; am: number | null}) => Promise<Album[] | null>)({n, am}), known = o.am || o.dz ? null : numberOf(n);
+    const ready = await prepared(o.am || null).then(A => A && A.length || !known ? A : prepared(known)).catch(() => null); if (ready && ready.length) drawAlbums(ready);
+    const am = await artistAm(n, o).catch(() => null); num = num || am; const a = {n, ja: o.ja || null, c: "", dec: [], tier: 2, m: [], am, anyEra: true}, list = ready && ready.length ? ready : await albumsOf(a, -10); if (list !== ready) drawAlbums(list);
     /* sorti depuis que la liste a été préparée : ajouté dès qu'Apple répond */
     try { const now = await (freshArtist as unknown as (a: Artist, had: Album[]) => Promise<Album[]>)(a, list); if (now !== list && root.isConnected) drawAlbums(now); } catch (e) { /* la liste déjà affichée reste */ }
   })().catch(() => { acts.hidden = !L.length; if (!L.length) sh.note(T("Pas trouvé en écoute pour l'instant.")); });

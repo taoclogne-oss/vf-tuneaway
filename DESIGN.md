@@ -102,5 +102,9 @@ Une seule famille, **Mona Sans** (hébergée avec l'appli) : elle change de larg
 ## La Boussole (30/12)
 Un seul objet : le disque. Il est noir, ses sillons sont vrais, les pays sont gravés sur le tour comme le texte d'une étiquette. Les couleurs ne servent qu'à dire la famille d'un genre. Le trajet est blanc (c'est une information), l'anneau est à la couleur de l'appli (c'est toi). Les noms ne se chevauchent jamais : un nom qui n'a pas sa place n'est pas écrit.
 
+## Sorties (30/12)
+
+Un agenda, pas un fil d'actualité : la date en gros à gauche, le disque à droite, un mois par titre. Le plus récent en grand, avec les deux gestes de toute l'appli (« Tout écouter », « Remplir le bac »). Ce qui n'est pas encore sorti tient dans une ligne repliée, « Bientôt ». Le nouveau depuis la dernière visite porte un point de la couleur de l'appli, rien d'autre.
+
 ## Mon étagère (30/12)
 Les disques vus par la tranche, la couleur prise sur chaque pochette : c'est la collection elle-même qui fait le décor. Pas de bois dessiné, une ligne de lumière suffit. Les intercalaires sont blancs, comme chez un disquaire, un peu plus hauts que les disques. Changer de rangement fait voler les disques d'une place à l'autre. Le grand titre n'est pas le nom de l'écran, c'est la raison de sortir ce disque-là.

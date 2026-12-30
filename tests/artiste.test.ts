@@ -4,7 +4,7 @@ const net = vi.hoisted(() => ({calls: [] as string[], down: false}));
 vi.mock("../src/services/data", () => ({
   sanitizeAlbum: (a: object) => a, searchAlbumsAny: async () => [], albumTracks: async () => [], probe: async () => [], resolvedSync: () => false, itunesDown: () => false, srcOf: () => "apple", resolveItem: async () => null, appleUrl: () => "https://music.apple.com/fr/album/1", STALE: "remplacée",
   loadArtist: async () => [2001, 1997, 2013].map(y => ({id: "a" + y, t: "Album " + y, a: "Daft Punk", year: y, cover: null, src: "apple"})).concat([{id: "b", t: "Greatest Hits", a: "Daft Punk", year: 2020, cover: null, src: "apple"}]),
-  findAny: async () => ({artists: [{n: "Air Supply", am: 1}, {n: "Air", am: 3}], albums: [], tracks: []}),
+  findAny: async () => ({artists: [{n: "Zorblax Trio", am: 1}, {n: "Zorblax", am: 3}], albums: [], tracks: []}),
   artistSongs: async () => [{t: "One More Time", al: {id: "5", t: "Discovery", a: "Daft Punk"}}, {t: "One More Time (Live)", al: {id: "6", t: "Alive", a: "Daft Punk"}}]}));
 const json = (b: unknown) => new Response(JSON.stringify(b), {status: 200});
 beforeEach(() => { localStorage.clear(); net.calls = []; net.down = false; vi.resetModules();
@@ -17,7 +17,8 @@ beforeEach(() => { localStorage.clear(); net.calls = []; net.down = false; vi.re
 describe("page d'un artiste", () => {
   it("homonymes : le nom exact ; un titre n'apparaît qu'une fois", async () => {
     const {artistCard} = await import("../src/services/artist-info");
-    expect((await artistCard("Air")).am).toBe(3); expect((await artistCard("Personne")).am).toBeNull();
+    expect((await artistCard("Zorblax")).am).toBe(3); expect((await artistCard("Personne")).am).toBeNull();
+    expect((await artistCard("Miles Davis")).am).toBe(44984);   // artiste vérifié : son numéro, sans chercher
     expect((await artistCard("Daft Punk", {am: 27})).top.map(x => x.t)).toEqual(["One More Time"]);
   });
   it("présentation et photo : par le numéro, gardées 30 jours ; en panne, rien n'est retenu", async () => {

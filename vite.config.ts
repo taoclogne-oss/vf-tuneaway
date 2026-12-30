@@ -53,7 +53,7 @@ export default defineConfig({
   base: "./",                    // chemins relatifs : marche sur /vf-tuneaway/ comme ailleurs
   build: {target: "es2020", cssTarget: ["safari16", "chrome111", "firefox113"], outDir: ESSAI ? "dist-essai" : "dist", emptyOutDir: true, assetsInlineLimit: 0,
     /* le catalogue (artistes, liens, pays) à part : il change rarement, donc une mise à jour de l'app ne le retélécharge pas (moitié du poids) */
-    rolldownOptions: {output: {codeSplitting: {groups: [{name: "artistes", test: /src[\\/]data[\\/]mondial-(artistes|liens|popularite)/}, {name: "catalogue", test: /src[\\/]data[\\/](mondial-|countries)|node_modules[\\/]d3-/}]}}}},
+    rolldownOptions: {output: {codeSplitting: {groups: [{name: "artistes", test: /src[\\/]data[\\/](mondial-(artistes|liens|popularite)|scenes-apple)/}, {name: "catalogue", test: /src[\\/]data[\\/](mondial-|countries)|node_modules[\\/]d3-/}]}}}},
   plugins: [serviceWorker(), vf()],
   test: {
     alias: [{find: /^.*\/data\/artistes$/, replacement: fileURLToPath(new URL("./tests/fixtures/artistes-sync.ts", import.meta.url))}],

@@ -23,6 +23,8 @@ import {genreHistory, trimText} from "../../services/liner";
 import {SET, saveSet, isSeen, markSeen, seenCount, markExplore, markFlight} from "../../core/store";
 import {P, on as onPlayer, warmDisc} from "../platine/player";
 import {photoUrl} from "../../data/photos";
+import {hasNews} from "../sorties/news";
+import {openSorties} from "../sorties/strip";
 import {albumSheet, typoSleeve, keepBtn} from "../../shared/ui-common";
 import {lamp} from "../../app/aura";
 import {NAV} from "../../app/nav";
@@ -325,6 +327,11 @@ function genreActs(root: HTMLElement, sc: Scene, dec: () => number | null) {
 /* ---------- fiche d'un genre mondial ---------- */
 /** « Ville · Pays », ou le pays seul quand la ville est le pays (genres ajoutés le 06/12) */
 /** « Bridgetown · Barbade · 1956– » ; dates inconnues : on ne montre pas de tiret */
+/** sous l'étagère, à droite de « Tout voir » : ce que ses artistes viennent de sortir */
+function newsLink(root: HTMLElement, id: string) {
+  const all = root.querySelector(".shelf-all"); if (!all || !hasNews(id)) return;
+  const row = el("div", "sh-row"), so = btn("sh-more", T("Sorties"), () => openSorties({genre: id})); so.insertAdjacentHTML("beforeend", ICON.right); all.replaceWith(row); row.append(all, so);
+}
 const place = (g: WorldGenre) => where(g) + (/\d/.test(g.annees) ? " · " + g.annees : "");
 const where = (g: WorldGenre) => { const c = cn(g.pays); return g.ville && g.ville !== c ? g.ville + " · " + c : c; };
 export function openWorld(id: string, o: {artist?: string} = {}) {
@@ -338,10 +345,11 @@ export function openWorld(id: string, o: {artist?: string} = {}) {
   if (wsc && wsc.arts && wsc.arts.length) {
     const arts = wsc.arts, ctx = {kind: "world", label: g.nom}; genreActs(root, wsc, () => null);
     const chips = el("div", "wg-arts"); root.appendChild(chips); const sh = shelf(root, "wg-albums", glow); let tok = {};
+    newsLink(root, g.id);
     const card = (al: Album, a: Artist) => { const full = {...al, sc: wsc.id, cc2: g.pays, why: g.nom + " · " + a.n}; return discCard(cover(al), al.t, al.a + (al.year ? " · " + al.year : ""), String(al.id), () => albumSheet(full, {ctx}), async () => ({...full}), ctx); };
     /** un artiste, ou tous : un disque de chacun à son tour, jamais dix fois le même nom à la suite */
     const show = async (a: Artist | null, b: HTMLButtonElement) => {
-      chips.querySelectorAll(".on").forEach(x => x.classList.remove("on")); b.classList.add("on"); const me = tok = {}; sh.note("…");
+      chips.querySelectorAll(".on").forEach(x => x.classList.remove("on")); b.classList.add("on"); const me = tok = {}; sh.wait();
       const who = a ? [a] : arts, got: {a: Artist; list: Album[]}[] = []; let shown = 0;
       const more = () => { const rows: [Album, Artist][] = []; for (let i = 0; i < 40; i++) for (const x of got) if (x.list[i]) rows.push([x.list[i], x.a]); return rows; };
       for (const x of who) {
@@ -501,7 +509,7 @@ export function openScene(id: string, o: {dec?: number | null; banner?: HTMLElem
   genreHead(root, sc.nom, sc.lieu + " · " + sc.annees, photo);
   if (o.banner) root.appendChild(o.banner);
   genreActs(root, sc, () => dec);
-  const chips = el("div", "sc-decs"); root.appendChild(chips); const sh = shelf(root, "grid3", glow);
+  const chips = el("div", "sc-decs"); root.appendChild(chips); const sh = shelf(root, "grid3", glow); newsLink(root, sc.id);
   const draw = () => {
     chips.textContent = "";
     [null, ...sc.decs].forEach(d => { const n = itemsFor(sc, d).length; chips.appendChild(btn("dchip" + (dec === d ? " on" : ""), (d ? decLabel(d) : T("Toutes")) + " · " + n, () => { dec = d; draw(); })); });

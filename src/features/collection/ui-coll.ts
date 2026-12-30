@@ -41,6 +41,7 @@ import {drawAccount} from "../account/ui-account";
 import {drawDiscogs} from "./ui-discogs";
 import {recentRow, historySheet, logRow} from "./history";
 import {openEtagere, shelfStrip} from "../etagere/ui-etagere";
+import {newsStrip} from "../sorties/strip";
 import {recapCard} from "./ui-recap";
 import {tastesBar} from "../tastes/ui-tastes";
 import {poster, foot, round, text, png, shareFile, drawable, loadPic, INK, MUT, FILL} from "../../shared/poster";
@@ -192,6 +193,8 @@ function drawBib(b: HTMLElement) {
   const H = hearts(), L = side(), O = owned();
   /* derniers disques écoutés, à relancer (ce n'est pas un rangement : pas de compteur, mais tout le journal derrière) */
   if (log().length) { const h = sec("", T("Écoutés récemment")); h.classList.add("hs-head"); h.appendChild(btn("lnk", T("Journal"), () => historySheet())); b.append(h, recentRow()); }
+  /* les nouveaux disques de ses artistes */
+  const so = newsStrip(); if (so) b.appendChild(so);
   /* mon étagère : la première planche ; un appui l'ouvre en grand */
   const strip = shelfStrip(); if (strip) { const h = sec("", T("Mon étagère")); h.classList.add("hs-head"); h.appendChild(btn("lnk", T("Ce soir"), openEtagere)); b.append(h, strip); }
   if (!H.length && !L.length && !O.length) {
