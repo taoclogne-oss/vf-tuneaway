@@ -13,6 +13,13 @@ describe("Mélangeur : les données", () => {
       if (m.genre) expect([k, !!info(m.genre)]).toEqual([k, true]);
     }
   });
+  it("l'année est celle de la chanson : ni la date d'une compilation, ni une démo, et rien quand on n'est pas sûr", () => {
+    const S = allMixes().flatMap(songsOf), year = (who: string, what: RegExp) => { const al = S.find(x => x.a.includes(who) && what.test(x.hit || "")); expect([who, !!al]).toEqual([who, true]); return al!.year || 0; };
+    /* Apple date « Toxic » de 1991, « Bailando » de 1998 et « Rivers of Babylon » de 1900 ; MusicBrainz, « Canned Heat » de 1984 et « My Heart Will Go On » de 1993 */
+    expect([year("Britney Spears", /Toxic/), year("Enrique Iglesias", /Bailando/), year("Boney M", /Rivers of Babylon/), year("Jamiroquai", /Canned Heat/), year("Céline Dion", /My Heart Will Go On/), year("Janet Kay", /Silly Games/), year("Louis Jordan", /Caldonia/), year("Stranglers", /Golden Brown/)]).toEqual([2003, 2014, 1978, 1999, 1997, 1979, 1945, 1981]);
+    expect(year("Fadoul", /Sid Redad/)).toBe(0);   // réédité en 2015, enregistré vers 1970 : pas d'année plutôt qu'une fausse
+    const now = new Date().getFullYear(); expect(S.filter(x => x.year && (x.year < 1920 || x.year > now)).map(x => x.a + " " + x.hit + " " + x.year)).toEqual([]);
+  });
   it("toujours les mêmes objets : le lecteur reconnaît le morceau qui joue", () => { const m = mixOf("rap", "rock")!; expect(songsOf(m)[0]).toBe(songsOf(m)[0]); });
   it("jamais d'impasse : tout ce qu'une roue propose donne un résultat, dans les deux sens, et chaque son a plusieurs voisins", () => {
     for (const b of BASES) { const P = partners(b.id); expect([b.id, P.length >= 5]).toEqual([b.id, true]); for (const p of P) { expect(mixOf(b.id, p.id)).toBe(mixOf(p.id, b.id)); expect(partners(p.id)).toContain(b); } expect(P).not.toContain(b); }

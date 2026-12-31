@@ -3,7 +3,7 @@
 import {existsSync, readFileSync, writeFileSync} from "node:fs";
 import {fileURLToPath} from "node:url";
 import {fits, ukey} from "../apple/morceaux.mjs";
-import {yearOf} from "../apple/premiere-annee.mjs";
+import {readYears, yearOf} from "../apple/premiere-annee.mjs";
 import {PAIRS} from "./1-apple.mjs";
 const at = p => fileURLToPath(new URL(p, import.meta.url)), had = JSON.parse(readFileSync(at("../apple/morceaux.json"), "utf8")), MIN = 4, MAX = 8, no = existsSync(at("retires.txt")) ? new Set(readFileSync(at("retires.txt"), "utf8").split("\n").map(l => l.trim()).filter(Boolean)) : new Set();
 const clean = s => String(s).replace(/[|\n`\\]/g, " ").trim(), out = [], thin = []; let n = 0;
@@ -18,4 +18,6 @@ writeFileSync(at("../../src/data/melanges.ts"), `/* ============================
    ===================================================================== */
 export const MIXES = \`${out.join("\n")}\`;
 `);
+/* une année relue qui ne vise aucun morceau = une faute de frappe : elle ne servirait à rien, en silence */
+const KNOWN = new Set(PAIRS.flatMap(p => p.songs.map(s => ukey(s.a) + "|" + ukey(s.t)))), lost = readYears().filter(k => !KNOWN.has(k)); if (lost.length) console.log("ANNÉES RELUES SANS MORCEAU", lost.join(" ; "));
 console.log("mélanges écrits", out.filter(l => l[0] === ">").length, "morceaux", n, "| trop maigres", thin.length, thin.join(", "));

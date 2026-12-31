@@ -23,5 +23,13 @@ const MIX = /best of|greatest|hits|anthol|collection|essential|ultimate|platinum
 const oldest = r => { const now = new Date().getFullYear(), L = [r[8], r[2]].filter(y => y >= 1900 && y <= now); return L.length ? Math.min(...L) : 0; };
 /** Apple seul ne suffit pas pour dater ce morceau */
 export const doubtful = r => oldest(r) < 1955 || MIX.test(r[1]);
-/** l'année à écrire : MusicBrainz plus ancien (ou à un an près) = la sortie d'origine ; sinon Apple s'il est sûr ; sinon rien, jamais une fausse année */
-export const yearOf = (x, r) => { const m = knownYear(x) || 0, first = oldest(r); return m && (!first || m <= first + 1) ? Math.min(m, first || m) : doubtful(r) ? "" : first; };
+/** relues à la main (annees-relues.txt) : « année|artiste|titre », « ? » = aucune année sûre */
+const READ = new Map(readFileSync(new URL("annees-relues.txt", import.meta.url), "utf8").split("\n").map(l => l.trim()).filter(l => l && l[0] !== "#").map(l => { const [y, a, t] = l.split("|"); return [key({a, t}), +y || ""]; }));
+export const readYears = () => [...READ.keys()];
+/** l'année à écrire. Chacune des deux sources se trompe une fois sur dix, rarement ensemble : il faut qu'elles s'accordent à un an près, et c'est l'année du disque choisi qu'on garde.
+    Désaccord : relue à la main, sinon rien. MusicBrainz ne connaît pas le morceau : Apple seul, sur un vrai album. Jamais une fausse année. */
+export const yearOf = (x, r) => {
+  const told = READ.get(key(x)); if (told !== undefined) return told;
+  const m = knownYear(x) || 0, first = oldest(r), near = y => y > 0 && Math.abs(y - m) <= 1;
+  return near(r[2]) ? r[2] : near(first) ? first : !m && first === r[2] && !doubtful(r) ? first : "";
+};
