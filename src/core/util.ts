@@ -6,8 +6,17 @@ export const slow = typeof matchMedia === "function" && matchMedia("(prefers-red
 /** Texte → mots simples (sans accents, minuscules, alphabet latin). */
 export const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9 ]/g, " ");
 
-/** Clé de comparaison, toutes écritures (latin, kanji, cyrillique…) : minuscules, sans accents ni ponctuation. */
-export const ukey = (s: unknown) => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^\p{L}\p{N}]+/gu, "");
+/** Clé de comparaison, toutes écritures (latin, kanji, cyrillique…) : minuscules, sans accents ni ponctuation.
+    Un nom fait seulement de signes (« ÷ », « ? », « !!! ») garde ses signes : avec une clé vide, tous ces disques n'en faisaient qu'un. */
+export const ukey = (s: unknown) => {
+  const t = String(s || "").toLowerCase();
+  return t.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^\p{L}\p{N}]+/gu, "") || t.replace(/[\s\p{C}\uFE0F]+/gu, "");
+};
+/** « Lovers Logic (2019 Remaster) » → « Lovers Logic » : la mention entre parenthèses empêche souvent de retrouver le disque. Un titre tout entier entre parenthèses (« ( ) ») reste tel quel. */
+export const bareTitle = (s: unknown) => String(s || "").replace(/\s*[([].*?[)\]]/g, "").trim() || String(s || "");
+export const tkey = (s: unknown) => ukey(bareTitle(s));
+/** de quoi lancer une recherche : deux lettres, ou un seul idéogramme ou signe (« 嵐 », « ÷ ») */
+export const enough = (q: unknown) => { const k = ukey(q); return k.length > 1 || /^[\p{Script=Han}\p{S}\p{P}]$/u.test(k); };
 
 /** Aléatoire reproductible (mêmes disques à chaque visite). */
 export function rng(seed: number) {

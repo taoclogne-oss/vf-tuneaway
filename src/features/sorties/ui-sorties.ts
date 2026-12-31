@@ -84,7 +84,7 @@ function agenda(h: Host, o: {genre?: string} = {}): () => void {
     if (!V.length) kids.push(...(solo ? [head("", solo)] : []), nothing());
     if (mine && loves().length) kids.push(people()); box.replaceChildren(...kids); box.removeAttribute("aria-busy"); h.glow(top[0]?.al.cover || soon[0]?.al.cover || null); live();
   };
-  const people = () => { const s = el("section", "so-who"), names = el("div", "so-names"), A = loves(); s.appendChild(el("h3", "", T("Tes artistes"))); A.slice(0, 24).forEach(x => names.appendChild(btn("dchip", x.n, () => NAV.artist(x.n, x.am ? {am: x.am} : {})))); s.appendChild(names); return s; };
+  const people = () => { const s = el("section", "so-who"), names = el("div", "so-names"), A = loves(); s.appendChild(el("h3", "", T("Tes artistes"))); A.slice(0, 24).forEach(x => { const b = btn("dchip who", null, () => NAV.artist(x.n, x.am ? {am: x.am} : {})); b.appendChild(el("span", "", x.n)); names.appendChild(b); }); s.appendChild(names); return s; };
   const nothing = () => mine && !loves().length
     ? emptyState({icon: ICON.heart, title: T("Suis tes artistes"), text: T("Un cœur, un vinyle, ou « Suivre » sur la page d'un artiste : ses nouveaux disques arrivent ici."), action: btn("big cop", T("Voir par genre"), () => { SET.newsMine = false; saveSet(); go("f:" + pickFam()); })})
     : emptyState({icon: ICON.vinyl, title: T("Rien de neuf pour l'instant"), text: ""});

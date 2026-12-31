@@ -38,12 +38,18 @@ export function freeCopies(): boolean {
 export function putRaw(key: string, v: string): void {
   for (;;) { try { localStorage.setItem(key, v); return; } catch (e) { if (!freeCopies()) throw e; } }
 }
+/* ---------- retrouver un disque dans une liste, même de 3 000 vinyles (import) : l'index se refait à la première question qui suit un changement ---------- */
+let turn = 0;
+function finder<X>(L: readonly X[], key: (x: X) => string) {
+  let at = -1, n = -1; const m = new Map<string, X>();
+  return (k: string): X | undefined => { if (at !== turn || n !== L.length) { at = turn; n = L.length; m.clear(); for (const x of L) { const i = key(x); if (!m.has(i)) m.set(i, x); } } return m.get(k); };
+}
 /* ce que tu ajoutes toi-même ne se perd jamais sans le dire : mémoire pleine, ou refusée par le navigateur */
 const MINE = new Set(["heart", "side", "own", "want", "crates", "reviews", "profile", "tastes", "follow", "spins"]);
 let lostHook: (() => void) | null = null, told = 0;
 export const onLost = (f: () => void) => { lostHook = f; };
 const lost = (k: string) => { if (!MINE.has(k) || !lostHook || Date.now() - told < 60e3) return; told = Date.now(); lostHook(); };
-export const sv = (k: string, v: unknown): boolean => { const s = JSON.stringify(v); try { putRaw(P + k, s); } catch (e) { lost(k); return false; } if (REFUSED) lost(k); if (KEPT.has(k)) RAW.set(k, s); wrote(k); return true; };
+export const sv = (k: string, v: unknown): boolean => { turn++; const s = JSON.stringify(v); try { putRaw(P + k, s); } catch (e) { lost(k); return false; } if (REFUSED) lost(k); if (KEPT.has(k)) RAW.set(k, s); wrote(k); return true; };
 const raw = <T>(key: string, d: T): T => { try { const v = JSON.parse(localStorage.getItem(key) || "null"); return v == null ? d : v; } catch (e) { return d; } };
 
 /* ---------- abonnements (les écrans se redessinent quand la collection change) ---------- */
@@ -63,7 +69,7 @@ export function keep(k: string, what: What | null, take: () => void) { KEPT.set(
 /** reprend ce qu'une autre fenêtre a écrit depuis la dernière fois (`k` : une seule clé) */
 export function catchUp(k?: string) {
   const redo = new Set<What>();
-  for (const [key, h] of KEPT) { if (k != null && key !== k) continue; const now = localStorage.getItem(P + key); if (now === RAW.get(key)) continue; RAW.set(key, now); h.take(); if (h.what) redo.add(h.what); }
+  for (const [key, h] of KEPT) { if (k != null && key !== k) continue; const now = localStorage.getItem(P + key); if (now === RAW.get(key)) continue; RAW.set(key, now); h.take(); turn++; if (h.what) redo.add(h.what); }
   redo.forEach(w => emit(w, true));
 }
 if (typeof window !== "undefined") {
@@ -106,7 +112,8 @@ const SIDE: Kept[] = []; keep("side", "side", () => fill(SIDE, cleanDiscs<Kept>(
 const legacy = () => [...cleanDiscs(raw<unknown>("vb6:fav", null)), ...cleanDiscs(raw<unknown>("vb7:wish", null))] as Album[];
 if (!localStorage.getItem(P + "side")) { const seen = new Set<string>(); fill(SIDE, legacy().filter(al => !seen.has(akey(al)) && seen.add(akey(al))).map(al => slim(al)).slice(0, 300)); sv("side", SIDE); }
 export const side = () => SIDE;
-export const isSide = (al?: Album | null) => !!al && SIDE.some(x => akey(x) === akey(al));
+const inSide = finder(SIDE, akey);
+export const isSide = (al?: Album | null) => !!al && !!inSide(akey(al));
 export function toggleSide(al: Album) {
   const k = akey(al), i = SIDE.findIndex(x => akey(x) === k);
   if (i >= 0) SIDE.splice(i, 1); else { SIDE.unshift({...slim(al), at: Date.now()}); warmCover(al.cover); }
@@ -122,7 +129,8 @@ export type Heart = Slim & {tr: HeartTrack | null; at: number};
 const HEARTS: Heart[] = []; keep("heart", "heart", () => fill(HEARTS, cleanHearts(ld<unknown>("heart", null))));
 const hkey = (al: Pick<Album, "a" | "t">, tr?: HeartTrack | null) => akey(al) + "#" + (tr ? ukey(tr.t) : "");
 export const hearts = () => HEARTS;
-export const isHeart = (al?: Album | null, tr?: HeartTrack | null) => !!al && HEARTS.some(x => hkey(x, x.tr) === hkey(al, tr));
+const inHearts = finder(HEARTS, x => hkey(x, x.tr));
+export const isHeart = (al?: Album | null, tr?: HeartTrack | null) => !!al && !!inHearts(hkey(al, tr));
 /** ajoute / retire un coup de cœur ; renvoie true s'il vient d'être ajouté */
 export function toggleHeart(al: Album, tr: HeartTrack | null) {
   const k = hkey(al, tr), i = HEARTS.findIndex(x => hkey(x, x.tr) === k);
@@ -146,9 +154,9 @@ export const clampNote = (n: unknown) => { const v = Math.round(Number(n) * 2) /
 export const myReviews = () => REVIEWS;
 export const receivedReviews = () => RECEIVED;
 /** mon avis sur ce disque / ce morceau (s'il existe) */
-export const myReviewOf = (al: Pick<Album, "a" | "t">, tr: string | null = null) => REVIEWS.find(x => rkey(x) === rkey({a: al.a, t: al.t, tr})) || null;
+export const myReviewOf = (al: Pick<Album, "a" | "t">, tr: string | null = null) => { const k = rkey({a: al.a, t: al.t, tr}); return REVIEWS.find(x => rkey(x) === k) || null; };
 /** tous les avis (miens + reçus) sur un album, morceaux compris */
-export const reviewsFor = (al: Pick<Album, "a" | "t">) => REVIEWS.concat(RECEIVED).filter(x => akey(x) === akey(al)).sort((x, y) => y.at - x.at);
+export const reviewsFor = (al: Pick<Album, "a" | "t">) => { const k = akey(al); return REVIEWS.concat(RECEIVED).filter(x => akey(x) === k).sort((x, y) => y.at - x.at); };
 /** publie (ou met à jour) mon avis ; un seul avis par disque / par morceau */
 export function saveReview(al: Album, tr: string | null, note: number, text: string): Review {
   const old = myReviewOf(al, tr);
@@ -228,8 +236,11 @@ if (localStorage.getItem(P + "own") === null) { fill(OW, cleanDiscs(raw<unknown>
 if (localStorage.getItem(P + "want") === null) { fill(WA, cleanWanted(raw<unknown>("vb8:pw", null)).map(x => ({...slim(x as Album), target: x.target}))); sv("want", WA); }
 export const owned = () => OW;
 export const wanted = () => WA;
-export const isOwned = (al?: Album | null) => !!al && OW.some(x => akey(x) === akey(al));
-export const isWanted = (al?: Album | null) => !!al && WA.some(x => akey(x) === akey(al));
+const inOwned = finder(OW, akey), inWanted = finder(WA, akey);
+export const ownedEntry = (al?: Pick<Album, "a" | "t"> | null) => al ? inOwned(akey(al)) || null : null;
+export const wantedEntry = (al?: Pick<Album, "a" | "t"> | null) => al ? inWanted(akey(al)) || null : null;
+export const isOwned = (al?: Album | null) => !!ownedEntry(al);
+export const isWanted = (al?: Album | null) => !!wantedEntry(al);
 export function toggleOwned(al: Album, edition?: VinylEdition | null) {
   const k = akey(al), i = OW.findIndex(x => akey(x) === k);
   if (i >= 0) OW.splice(i, 1); else { OW.unshift({...slim(al), ed: edition || null, at: Date.now()}); const j = WA.findIndex(x => akey(x) === k); if (j >= 0) WA.splice(j, 1); }
@@ -240,8 +251,6 @@ export function toggleWanted(al: Album) {
   if (i >= 0) WA.splice(i, 1); else WA.unshift({...slim(al), target: null, at: Date.now()});
   sv("want", WA); emit("vinyl"); return i < 0;
 }
-export const ownedEntry = (al?: Album | null) => al ? OW.find(x => akey(x) === akey(al)) || null : null;
-export const wantedEntry = (al?: Album | null) => al ? WA.find(x => akey(x) === akey(al)) || null : null;
 /** « Je l'ai — cette édition » : ajoute le disque (et le sort de la wishlist) ou change son édition */
 export function setOwnedEdition(al: Album, ed: VinylEdition) {
   const it = ownedEntry(al);
@@ -259,32 +268,31 @@ export function setWantedEdition(al: Album, ed: VinylEdition) {
  *  Un disque possédé sort de la wishlist (comme « Je l'ai ») ; un disque déjà possédé n'entre pas dans la wishlist. */
 export function mergeVinyl(own: Owned[], want: Wanted[]): {own: number; want: number} {
   let o = 0, w = 0;
+  const have = new Map(OW.map(x => [akey(x), x])), wish = new Map(WA.map(x => [akey(x), x]));
   own.forEach(it => {
-    const k = akey(it), cur = OW.find(x => akey(x) === k);
+    const k = akey(it), cur = have.get(k);
     if (cur) { if (!editionOf(cur) && it.ed) cur.ed = it.ed; }
-    else { OW.push(it); o++; }
-    const j = WA.findIndex(x => akey(x) === k); if (j >= 0) WA.splice(j, 1);
+    else { OW.push(it); have.set(k, it); o++; }
+    wish.delete(k);
   });
   want.forEach(it => {
-    const k = akey(it);
-    if (OW.some(x => akey(x) === k)) return;
-    const cur = WA.find(x => akey(x) === k);
+    const k = akey(it), cur = wish.get(k); if (have.has(k)) return;
     if (cur) { if (!editionOf(cur) && it.ed) cur.ed = it.ed; }
-    else { WA.push(it); w++; }
+    else { wish.set(k, it); w++; }
   });
-  OW.sort((a, b) => (b.at || 0) - (a.at || 0)); WA.sort((a, b) => (b.at || 0) - (a.at || 0));
+  const newest = (a: {at?: number}, b: {at?: number}) => (b.at || 0) - (a.at || 0); OW.sort(newest); fill(WA, [...wish.values()].sort(newest));
   sv("own", OW); sv("want", WA); emit("vinyl");
   return {own: o, want: w};
 }
 /** pochette retrouvée pour un disque qui n'en avait pas d'affichable (scan, Discogs) : gardée, sans rien changer d'autre */
-export function setCover(al: Pick<Album, "a" | "t">, cover: string) { const k = akey(al as Album); [...OW, ...WA].forEach(x => { if (akey(x) === k) x.cover = cover; }); sv("own", OW); sv("want", WA); }
+export function setCover(al: Pick<Album, "a" | "t">, cover: string) { const o = ownedEntry(al), w = wantedEntry(al); if (o) { o.cover = cover; sv("own", OW); } if (w) { w.cover = cover; sv("want", WA); } }
 /** met à jour les infos d'alerte d'un disque de la wishlist (prévenir si remis en vente, dernier prix vu, alerte) */
 export function patchWanted(al: Pick<Album, "a" | "t">, patch: Partial<Pick<Wanted, "restock" | "last" | "hit">>, quiet = false) {
-  const it = WA.find(x => akey(x) === akey(al)); if (!it) return;
+  const it = wantedEntry(al); if (!it) return;
   Object.assign(it, patch); sv("want", WA); if (!quiet) emit("vinyl");
 }
 export function setTarget(al: Album, v: number) {
-  const it = WA.find(x => akey(x) === akey(al)); if (!it) return;
+  const it = wantedEntry(al); if (!it) return;
   it.target = v > 0 ? v : null;
   if (it.last) delete it.last.under;              // nouveau prix visé : on réévalue à la prochaine vérification
   if (it.hit && it.hit.kind === "price") it.hit = null;
@@ -303,7 +311,7 @@ export interface Spin { k: string; at: number }
 const SPINS: Spin[] = [], dayAt = (t: number) => new Date(t).toDateString();
 keep("spins", "vinyl", () => fill(SPINS, cleanSpins(ld<unknown>("spins", null))));
 export const spins = (): readonly Spin[] => SPINS;
-export const spunToday = (al: Pick<Album, "a" | "t">, now = Date.now()) => SPINS.some(s => s.k === akey(al) && dayAt(s.at) === dayAt(now));
+export const spunToday = (al: Pick<Album, "a" | "t">, now = Date.now()) => { const k = akey(al); return SPINS.some(s => s.k === k && dayAt(s.at) === dayAt(now)); };
 /** note qu'on vient de le poser ; un second appui le même jour l'annule. Rend vrai s'il est noté. */
 export function toggleSpin(al: Pick<Album, "a" | "t">, now = Date.now()) {
   const k = akey(al), i = SPINS.findIndex(s => s.k === k && dayAt(s.at) === dayAt(now)); if (i >= 0) SPINS.splice(i, 1); else { SPINS.unshift({k, at: now}); if (SPINS.length > 3000) SPINS.length = 3000; }

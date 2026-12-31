@@ -51,13 +51,14 @@ function nextAsk(full: boolean, tried: Set<string>): (() => Promise<unknown>) | 
 export function askPrices(a: Asker): Promise<boolean> {
   askers.set(a, a.most ?? Infinity);
   return run ||= (async () => {
+    await null;                                                                     // rien à demander : elle finirait avant d'être notée dans `run`, et plus aucune ne partirait
     const tried = new Set<string>(); let mute = 0;
     try {
       for (;;) {
         const wait = [...askers].filter(([x, n]) => n > 0 && x.alive()).map(([x]) => x), full = wait.some(x => x.full), ask = wait.length ? nextAsk(full, tried) : null;
         if (!ask) return true;
         try { await ask(); mute = 0; } catch (e) { if (++mute >= (full ? 3 : 1)) return false; }
-        askers.forEach((n, x) => { askers.set(x, n - 1); if (x.alive()) x.step(); });
+        askers.forEach((n, x) => { if (!x.alive()) { askers.delete(x); return; } askers.set(x, n - 1); x.step(); });
       }
     } finally { askers.clear(); run = null; }
   })();

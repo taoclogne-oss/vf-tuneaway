@@ -5,7 +5,7 @@ import path from "node:path";
 /* --- Discogs et MusicBrainz simulés : on compte les appels et on contrôle les réponses --- */
 const net = vi.hoisted(() => ({calls: [] as {url: string; at: number}[], master: 42 as number | null, mbFail: false, mute: false}));
 vi.mock("../src/services/data", async real => ({...await real<object>(),
-  bareTitle: (s: string) => s.replace(/\s*\(.*?\)/g, ""), appleArtistCover: async () => { throw new Error("wikidata 429"); }, appleCover: async (_a: string, t: string) => t === "Esperanto" ? "https://is1-ssl.mzstatic.com/esp/600x600bb.jpg" : null,
+  appleArtistCover: async () => { throw new Error("wikidata 429"); }, appleCover: async (_a: string, t: string) => t === "Esperanto" ? "https://is1-ssl.mzstatic.com/esp/600x600bb.jpg" : null,
   appleUrl: () => "https://music.apple.com/fr/album/1", artistSongs: async () => [], STALE: "remplacée",
   findAny: async (q: string) => ({artists: [], tracks: [], albums: /kind of blue/i.test(q) ? [{id: "dz9", t: "Autre chose", a: "Miles Davis", cover: "https://cdn-images.dzcdn.net/non.jpg"}, {id: "dz1", t: "Kind of Blue", a: "Miles Davis", cover: "https://cdn-images.dzcdn.net/oui.jpg"}] : []}),
   resolveItem: async () => null,
@@ -486,6 +486,11 @@ describe("Mes vinyles : ce que coûterait de tout racheter", () => {
     expect([await p, asks()]).toEqual([true, 4]);                                          // rien n'a pu être gardé : chaque prix demandé une fois, pas en boucle
     net.mute = true; const q = sh.askPrices({alive: () => true, step: () => {}, full: true}); await settle(90000); expect(await q).toBe(false); expect(sh.asking()).toBe(false);
     net.mute = false; const r = sh.askPrices({alive: () => true, step: () => {}}); await settle(60000); expect(await r).toBe(true); expect(sh.shelfValue(sh.shelfItems()).unknown).toBe(0);
+  });
+  it("les prix : tout est déjà là, la file se referme ; un vinyle ajouté ensuite a son prix", async () => {
+    vi.resetModules(); const store = await import("../src/core/store"), sh = await import("../src/features/etagere/value");
+    expect(await sh.askPrices({alive: () => true, step: () => {}})).toBe(true); expect(sh.asking()).toBe(false);
+    store.setOwnedEdition({t: "D1", a: "X"} as never, ED(1, "C1")); const p = sh.askPrices({alive: () => true, step: () => {}}); await settle(20000); expect(await p).toBe(true); expect(sh.shelfValue(sh.shelfItems()).unknown).toBe(0); expect(sh.asking()).toBe(false);
   });
   it("la page ouverte pendant que la Collection demande : les prix y arrivent, puis le bouton de mise à jour", async () => {
     const {st} = await freshShop(); for (let i = 1; i <= 16; i++) st.setOwnedEdition({t: "D" + i, a: "X"} as never, ED(i, "C" + i));

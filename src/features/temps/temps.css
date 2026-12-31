@@ -73,4 +73,14 @@
 @media (max-width:350px){.rtm-y{font-size:60px}.rtm-card{width:226px}.rtm-tt span{font-size:var(--fs-xs)}.rtm-top{padding-left:12px;padding-right:12px}}
 @media (min-width:700px){.rtm-y{font-size:128px}.rtm-top{max-width:640px;margin:0 auto;background:none}.rtm-low{max-width:900px;margin:0 auto}
   .rtm-cards{padding:0 34px;scroll-padding:0 34px;-webkit-mask:linear-gradient(90deg,transparent,#000 32px calc(100% - 32px),transparent);mask:linear-gradient(90deg,transparent,#000 32px calc(100% - 32px),transparent)}}
+/* téléphone couché : une seule ligne en haut (« Ce que le monde écoutait en 1990 »), puis les chansons et la règle, sans rien qui se chevauche */
+@media (max-height:500px){
+  .rtm-top{padding-top:calc(var(--st) + 8px);padding-bottom:0;align-items:center;background:none}.rtm-top>button{margin-bottom:0}
+  .rtm-tt{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:0 12px}
+  .rtm-y{margin-left:0;font-size:46px;letter-spacing:-.05em}.rtm-play{width:48px;height:48px;justify-self:end}
+  .rtm-low{padding-top:6px}.rtm-apple{height:22px}
+  .rtm-rule{height:46px}.rtm-ink i{top:4px}.rtm-ink i.ten::after{top:27px}.rtm-now{height:34px}
+  .rtm-cards{padding:0 max(34px,env(safe-area-inset-right,0px)) 0 max(34px,env(safe-area-inset-left,0px))}
+}
+@media (max-height:340px){.rtm-top{padding-top:4px}.rtm-y{font-size:38px}.rtm-play{width:44px;height:44px}.rtm-low{padding-top:2px}.rtm-apple{height:20px}}
 @media (prefers-reduced-motion:reduce){.rtm{animation:none}.rtm.playing .rtm-pin.on::before{animation:none}.rtm-pin .cov{transition:opacity .2s}}

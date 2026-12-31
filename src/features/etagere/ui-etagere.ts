@@ -9,7 +9,6 @@ import "../genres/genres.css";
 import "./etagere.css";
 import {btn, closeSheet, cover, el, emptyState, eur, ICON, sec, svgBtn, toast} from "../../core/dom";
 import {editionOf, isOwned, log, onChange, owned, SET, saveSet, spunToday, toggleOwned, toggleSpin} from "../../core/store";
-import {ukey} from "../../core/util";
 import type {Album} from "../../core/types";
 import {NAV} from "../../app/nav";
 import {lamp} from "../../app/aura";
@@ -19,7 +18,7 @@ import {albumSheet} from "../../shared/ui-common";
 import {P, on, warmDisc} from "../platine/player";
 import {DISCOGS_GAP_MS, price, priceCached, type Price} from "../../services/discogs";
 import {importSheet} from "../shop/ui-import";
-import {dgsAttrLink, editionLine, listSearch, myCover, playRow, row2, withDgsLink, type ListQ} from "../shop/rows";
+import {dgsAttrLink, editionLine, hit, listSearch, myCover, playRow, row2, withDgsLink, type ListQ} from "../shop/rows";
 import {calm} from "../genres/disc";
 import {shareFile} from "../../shared/poster";
 import {famName, shelfOf, sureYear, tintOf, veinOf} from "./mine";
@@ -143,7 +142,7 @@ export function openEtagere() {
   const book = el("section", "mvy-list"); let inner: HTMLElement | null = null, q = "", cells: [HTMLElement, Rec<Album>][] = [];
   const costs = () => cells.forEach(([em, r]) => { const c = isOwned(r.al) ? costText(r) : ""; em.textContent = c; em.hidden = !c; em.classList.toggle("none", lowOf(r) == null); });
   const rows = () => {
-    if (!inner) return; cells = []; const k = ukey(q), L = sorted(list(), by).filter(r => !k || ukey(r.al.t + r.al.a).includes(k) || ukey(r.al.a + r.al.t).includes(k)); inner.replaceChildren(...L.map(r => {
+    if (!inner) return; cells = []; const L = sorted(list(), by).filter(r => hit(r.al, q)); inner.replaceChildren(...L.map(r => {
       const al = r.al, e = isOwned(al) ? edOf(r) : null, b = btn("lrow", null, () => NAV.shop(al)), c = el("em", "mvy-p"), d = row2(al.t, al.a); d.appendChild(el("small", "", e ? editionLine(e) : isOwned(al) ? T("édition non précisée") : T("Mis de côté"))); if (by === "asleep") d.lastElementChild!.textContent = history(r);
       b.append(myCover(al), d, c); cells.push([c, r]); return playRow(b, al, ctxOf); })); costs();
     if (!L.length && !q) inner.appendChild(emptyState({icon: ICON.vinyl, title: T("Aucun vinyle pour l'instant"), text: ""}));

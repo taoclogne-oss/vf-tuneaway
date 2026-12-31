@@ -150,7 +150,8 @@ export const settingsOpen = () => !!now;
 export function refreshSettings() { now?.draw(); }
 export function openSettings(page: Page | "" = "") {
   if (now) { now.page = page; now.draw(); return; }
-  const layer = openLayer("stg", T("Réglages"), {back: () => up(), closed: () => { now = null; }, relang: () => { layer.w.setAttribute("aria-label", T("Réglages")); draw(); }}), w = layer.w, left = el("div", "stg-l"), right = el("div", "stg-r"); w.append(left, right);
+  const mq = matchMedia("(min-width:900px)"), flip = () => draw();
+  const layer = openLayer("stg", T("Réglages"), {back: () => up(), closed: () => { now = null; mq.removeEventListener?.("change", flip); }, relang: () => { layer.w.setAttribute("aria-label", T("Réglages")); draw(); }}), w = layer.w, left = el("div", "stg-l"), right = el("div", "stg-r"); w.append(left, right);
   let was: Page | "" | null = null, root = 0;
   const me = now = {layer, page, draw: () => draw()};
   /** un pas en arrière ; faux = il n'y a plus de page à fermer */
@@ -173,5 +174,5 @@ export function openSettings(page: Page | "" = "") {
   };
   right.addEventListener("click", () => { if (wide()) setTimeout(() => { if (now === me) drawList(me.page); }); });
   draw(); left.querySelector<HTMLElement>(".ib")?.focus({preventScroll: true});
-  const mq = matchMedia("(min-width:900px)"), flip = () => { if (now === me) draw(); else mq.removeEventListener?.("change", flip); }; mq.addEventListener?.("change", flip);
+  mq.addEventListener?.("change", flip);
 }

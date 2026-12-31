@@ -36,6 +36,22 @@ describe("relire une mémoire abîmée", () => {
   });
 });
 
+describe("des milliers de disques", () => {
+  const D = (i: number) => ({id: String(i), a: "Artiste " + i % 700, t: "Album " + i, cover: null, year: 1980, src: "apple"}) as never;
+  it("savoir si un disque est à soi ne relit pas toute la liste à chaque fois", async () => {
+    const L = Array.from({length: 1500}, (_, i) => ({...(D(i) as object), at: i})), s = await store({own: L, side: L.slice(0, 300), want: [{...L[0], t: "Voulu", target: null}]}); expect(s.isOwned(D(3))).toBe(true);
+    const n = vi.spyOn(String.prototype, "normalize"); for (let i = 0; i < 1500; i++) if (!s.isOwned(D(i)) || s.isSide(D(i)) !== i < 300) throw new Error("disque " + i); const calls = n.mock.calls.length; n.mockRestore(); expect(calls).toBeLessThan(2e4);
+    /* l'index suit chaque changement */
+    s.toggleOwned(D(7)); expect(s.isOwned(D(7))).toBe(false); s.toggleOwned(D(9999)); expect([s.isOwned(D(9999)), s.owned().length]).toEqual([true, 1500]);
+    s.toggleSide(D(8000)); expect(s.isSide(D(8000))).toBe(true); s.toggleHeart(D(4), {i: 1, t: "Un"}); expect([s.isHeart(D(4), {i: 1, t: "Un"}), s.isHeart(D(4))]).toEqual([true, false]);
+  });
+  it("importer une grande collection : tout arrive une seule fois, les plus récents d'abord, et la wishlist se vide de ce qu'on a", async () => {
+    const s = await store({own: [{...(D(1) as object), at: 5}], want: [{...(D(2) as object), target: 20, at: 1}, {...(D(9000) as object), target: null, at: 2}]}), L = Array.from({length: 1500}, (_, i) => ({...(D(i) as object), at: i, ed: {id: i, y: 1980, c: "", label: "", catno: "", fmt: ""}})) as never[];
+    const n = vi.spyOn(String.prototype, "normalize"), r = s.mergeVinyl(L, [D(3), D(9000), D(9001)] as never[]), calls = n.mock.calls.length; n.mockRestore(); expect(calls).toBeLessThan(2e4); expect(r).toEqual({own: 1499, want: 1});
+    expect([s.owned().length, s.owned()[0].at, s.wanted().map(x => x.t).sort()]).toEqual([1500, 1499, ["Album 9000", "Album 9001"]]); expect(s.ownedEntry(D(1))!.ed!.id).toBe(1); expect([s.isWanted(D(2)), s.isOwned(D(2))]).toEqual([false, true]);
+  });
+});
+
 describe("la même appli ouverte deux fois", () => {
   const other = (k: string, v: unknown) => { localStorage.setItem("ph17:" + k, JSON.stringify(v)); window.dispatchEvent(new StorageEvent("storage", {key: "ph17:" + k})); };
   it("ce que l'autre fenêtre ajoute n'est jamais effacé par celle-ci", async () => {

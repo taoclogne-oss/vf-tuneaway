@@ -9,7 +9,7 @@
    · Disques enregistrés autrefois avec Deezer (« dz… ») : même identifiant, pistes retrouvées chez Apple par titre + artiste.
    ===================================================================== */
 const CONFIG = {source: typeof location !== "undefined" && new URLSearchParams(location.search).has("mock") ? "mock" : "itunes", cacheDays: 7, timeoutMs: 6000};
-import {rng, hashStr, wait, ukey} from "../core/util";
+import {rng, hashStr, wait, ukey, bareTitle, tkey, enough} from "../core/util";
 import {t as T} from "../i18n/i18n";
 import {fetchT} from "./net";
 import {SELECTION_APPLE} from "../data/selection-apple";
@@ -114,9 +114,6 @@ export const COMPILATION = /best of|greatest|collection|essential|anthology|hits
 /** la page Apple Music d'un disque : la sienne, sinon celle du morceau en cours, sinon la recherche */
 export const appleUrl = (al, tr) => { const ok = u => /^https:\/\/(music|itunes)\.apple\.com\//.test(u || "") ? u : null; return ok(al && al.url) || ok(tr && tr.url) || "https://music.apple.com/fr/search?term=" + enc(((al && al.a) || "") + " " + ((al && al.t) || "")); };
 
-const tkey = s => ukey(String(s || "").replace(/\s*[([].*?[)\]]/g, ""));
-/** « Lovers Logic (2019 Remaster) » → « Lovers Logic » : la mention entre parenthèses empêche souvent de trouver le disque */
-export const bareTitle = s => String(s || "").replace(/\s*[([].*?[)\]]/g, "").trim() || String(s || "");
 export const artistOk = (found, want) => {
   const f = ukey(found), w = ukey(want); if (!f || !w) return false;
   const parts = String(want || "").split(/\s+|&| and | et /).map(ukey).filter(x => x.length >= 3);
@@ -136,7 +133,7 @@ const FIND = new Map();
 const trackOf = (r, cc) => ({id: r.trackId, t: String(r.trackName || "").slice(0, 100), a: String(r.artistName || "").slice(0, 80), src: safeUrl(r.previewUrl), al: albumOf(r, cc)});
 /** only : "album" = les albums seulement ; "artist" = s'il n'y a pas d'artiste à ce nom dans les titres, on demande la liste des artistes */
 export function findAny(q, limit = 6, only = "", tag = "find") {
-  const k = String(q || "").trim().toLowerCase(); if (k.length < 2) return Promise.resolve({artists: [], albums: [], tracks: []});
+  const k = String(q || "").trim().toLowerCase(); if (!enough(k)) return Promise.resolve({artists: [], albums: [], tracks: []});
   const key = (only === "album" ? "album|" : only === "artist" ? "artist|" : "") + limit + "|" + k, hit = FIND.get(key); if (hit && Date.now() - hit.at < 600e3) return hit.p;
   if (tag) drop(tag);
   const p = (async () => {

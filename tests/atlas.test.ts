@@ -16,7 +16,7 @@ vi.mock("../src/features/atlas/globe", () => ({
   }
 }));
 vi.mock("../src/services/data", () => ({
-  unpack: () => null, readyDisco: async () => null,appleUrl: () => "https://music.apple.com/fr/album/1", artistSongs: async () => [], STALE: "remplacée", appleCover: async () => null, appleArtistCover: async () => null, bareTitle: (s: string) => s, 
+  unpack: () => null, readyDisco: async () => null,appleUrl: () => "https://music.apple.com/fr/album/1", artistSongs: async () => [], STALE: "remplacée", appleCover: async () => null, appleArtistCover: async () => null, 
   resolveItem: async (it: {a: string; t: string; y: number}) => ({id: "x" + it.t, t: it.t, a: it.a, year: it.y, src: "apple", cover: null}),
   resolvedSync: () => false, loadArtist: async () => [], itunesDown: () => false, srcOf: () => "apple",
   albumTracks: async () => [{i: 0, n: 1, disc: 1, t: "Piste 1", ms: 200000, src: "https://audio.test/p.m4a", id: "t0"}],

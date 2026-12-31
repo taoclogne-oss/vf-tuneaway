@@ -23,7 +23,7 @@ import {checkAlerts, unseenAlerts, markAlertsSeen} from "./alerts";
 import {P} from "../platine/player";
 import {albumSheet} from "../../shared/ui-common";
 import {poster, foot, round, COP, text, clip, jpg, shareFile, drawable, loadPic, INK, MUT, FILL} from "../../shared/poster";
-import {slow} from "../../core/util";
+import {enough, slow} from "../../core/util";
 import {kinds, nextToAsk, cheapest, traits, flat, place, type Kind, type Offer} from "./offers";
 import {dayShelf} from "./rayon";
 import {freshCount, newsStrip} from "../sorties/strip";
@@ -137,7 +137,7 @@ function drawCompare(body: HTMLElement) {
   inp.addEventListener("input", () => {
     clearTimeout(tm);
     tm = setTimeout(async () => {
-      const q = inp.value.trim(), my = ++tok; res.textContent = ""; LAST = {q, list: null, top: 0}; if (q.length < 2) return;
+      const q = inp.value.trim(), my = ++tok; res.textContent = ""; LAST = {q, list: null, top: 0}; if (!enough(q)) return;
       res.appendChild(el("p", "muted", T("Recherche…")));
       let web: WebFound | null = null, list: Album[] | null = null;
       const w = findAll(q).then(d => { web = d; if (my !== tok) return; if (LAST.q === q) LAST.web = d; if (d.artists.length || d.tracks.length) show(list, d); }, () => {});

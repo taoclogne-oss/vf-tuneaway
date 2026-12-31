@@ -12,7 +12,7 @@ import {resolveItem, resolvedSync, albumTracks, loadArtist, findAny} from "../..
 import {SCENE_F, WORLD_ARTISTS} from "../../data/artistes";
 import {WORLD, worldById, familyOf, worldPhoto, activeIn, type WorldGenre} from "../../data/mondial";
 import {COUNTRIES as COUNTRIES_JS} from "../../data/countries";
-import {ukey} from "../../core/util";
+import {enough, ukey} from "../../core/util";
 import {VEDETTES, VEDETTE_ERA, SCENE_FAM} from "../../data/vedettes";
 import {nameKey, nameRank, rankOf, type NameKey, type WebFound} from "../artist/find";
 import {openSearch} from "../search/ui-search";
@@ -109,7 +109,7 @@ export {nameRank};
 /** tout ce qui correspond, sans accents ni majuscules ni espaces en trop : genres, pays, artistes, albums */
 export function searchCatalog(q: string, fam: string | null = null): CatHits {
   const k = ukey(q), out: CatHits = {genres: searchGenres(q, fam), countries: [], artists: [], albums: []};
-  if (k.length < 2) return out;
+  if (!enough(q)) return out;
   const rank = (name: string) => nameRank(name, k), best = <X, Y>(L: X[], r: (x: X) => number, get: (x: X) => Y) => { const B: Y[][] = [[], [], [], [], []]; for (const x of L) { const n = r(x); if (n) B[n].push(get(x)); } return [...B[4], ...B[3], ...B[2]]; };   // listes déjà rangées par nom : il ne reste qu'à trier par ressemblance
   if (!LAND) { const per = new Map<string, number>(); for (const g of WORLD) per.set(g.pays, (per.get(g.pays) || 0) + 1); for (const sc of SCENES10) per.set(sc.pays, (per.get(sc.pays) || 0) + 1); LAND = [...per].map(([c, n]) => ({c, n, name: cn(c), a: nameKey(cn(c)), b: nameKey(COUNTRY_NAME[c] || "")})).sort((a, b) => byFr(a.name, b.name)); }
   out.countries = best(LAND, x => Math.max(rankOf(x.a, k), rankOf(x.b, k)), ({c, name, n}) => ({c, name, n}));

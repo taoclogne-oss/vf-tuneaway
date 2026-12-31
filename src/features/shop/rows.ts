@@ -4,8 +4,8 @@
    ===================================================================== */
 import {btn, cover, el, ICON, link, sec, svgBtn, toast} from "../../core/dom";
 import {akey, setCover, type VinylEdition} from "../../core/store";
-import {ukey} from "../../core/util";
-import {appleArtistCover, appleCover, bareTitle, findAny, resolveItem, searchAlbumsAny} from "../../services/data";
+import {bareTitle, enough, ukey} from "../../core/util";
+import {appleArtistCover, appleCover, findAny, resolveItem, searchAlbumsAny} from "../../services/data";
 import {mbAlbum} from "../../services/liner";
 import {drawable, loadPic} from "../../shared/poster";
 import {hear} from "../../shared/hear";
@@ -81,7 +81,7 @@ export function playRow(row: HTMLElement, al: Album, ctx: () => {ctx: unknown} =
 /* ---------- recherche dans la wishlist et la collection : d'abord les siens, puis de quoi en ajouter d'un geste ---------- */
 export interface ListQ { q: string; found: Album[] | null }
 export interface ListOpts { S: ListQ; mine(): Album[]; draw(box: HTMLElement, q: string): void; /** ce qu'on dit et ce qu'on fait en ajoutant un disque trouvé */ add(al: Album): void; addName(t: string): string; open(al: Album): void; /** boutons sous la recherche */ acts: HTMLElement[] }
-export const hit = (al: Pick<Album, "a" | "t">, q: string) => { const k = ukey(q); return !k || ukey(al.t + al.a).includes(k) || ukey(al.a + al.t).includes(k); };
+export const hit = (al: Pick<Album, "a" | "t">, q: string) => { const k = ukey(q); return !k || [al.t + al.a, al.a + al.t, al.a, al.t].some(x => ukey(x).includes(k)); };
 export function listSearch(body: HTMLElement, {S, mine, draw, add, addName, open, acts}: ListOpts) {
   const s = el("label", "search"); s.innerHTML = ICON.search;
   const inp = el("input"); inp.type = "search"; inp.placeholder = T("Artiste ou album…"); inp.enterKeyHint = "search"; inp.autocomplete = "off"; inp.setAttribute("aria-label", T("Chercher un disque")); inp.value = S.q;
@@ -102,7 +102,7 @@ export function listSearch(body: HTMLElement, {S, mine, draw, add, addName, open
   const paint = () => { box.textContent = ""; two.hidden = !!S.q || !acts.length; wipe.hidden = !inp.value; draw(box, S.q); showFound(); };
   let tm: ReturnType<typeof setTimeout> | undefined, tok = 0;
   inp.addEventListener("input", () => {
-    S.q = inp.value.trim(); S.found = null; clearTimeout(tm); const my = ++tok; paint(); if (S.q.length < 2) return;
+    S.q = inp.value.trim(); S.found = null; clearTimeout(tm); const my = ++tok; paint(); if (!enough(S.q)) return;
     tm = setTimeout(async () => { const q = S.q; try { const L = await searchAny(q); if (my !== tok || S.q !== q) return; S.found = L; if (more.isConnected) showFound(); } catch (e) { if (my === tok) more.replaceChildren(el("p", "muted", T("Recherche impossible pour l'instant (réseau ?)."))); } }, SEARCH_DEBOUNCE_MS);
   });
   inp.addEventListener("keydown", e => { if (e.key === "Enter") inp.blur(); });

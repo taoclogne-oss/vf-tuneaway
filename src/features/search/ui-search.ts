@@ -9,7 +9,7 @@ import "./search.css";
 import {el, btn, svgBtn, ICON, openSheet, focusField, toast, cover} from "../../core/dom";
 import {slim} from "../../core/store";
 import type {Album} from "../../core/types";
-import {ukey} from "../../core/util";
+import {enough, ukey} from "../../core/util";
 import {FAMILIES} from "../../data/mondial";
 import {popularite} from "../../data/artistes";
 import {numberOf} from "../../data/numeros";
@@ -186,9 +186,9 @@ export function openSearch(d: Deps) {
 
   const draw = () => {
     clearTimeout(wtimer); wtok++; seer?.disconnect(); res.textContent = ""; web.textContent = ""; wipe.hidden = !inp.value;
-    const q = inp.value, n = ukey(q).length, fam = d.fam();
-    if (n >= 2) { typed(q); return; }
-    if (n === 1 || fam || all) { const L = d.catalog(q, fam).genres; if (L.length) family(fam, L); else { res.appendChild(el("p", "sq-nil", T("Aucun genre trouvé."))); families(res); } return; }
+    const q = inp.value, fam = d.fam();
+    if (enough(q)) { typed(q); return; }
+    if (ukey(q) || fam || all) { const L = d.catalog(q, fam).genres; if (L.length) family(fam, L); else { res.appendChild(el("p", "sq-nil", T("Aucun genre trouvé."))); families(res); } return; }
     home();
   };
   inp.addEventListener("input", () => { lastQ = inp.value; draw(); top(); });

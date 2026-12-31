@@ -6,11 +6,11 @@
    · Fin de face → le disque se retourne tout seul (bras écarté, disque retourné, bras reposé, musique). Reprise exacte après fermeture. Écran verrouillé (MediaSession, ±15 s).
    ===================================================================== */
 import {albumTracks, refreshTrack, forgetTracks} from "../../services/data";
+import {tkey} from "../../core/util";
 import {SET, saveSet, saveResume, loadResume, clearResume, logPlay, markSeen, slim} from "../../core/store";
 import type {Album, Side, Track} from "../../core/types";
 import {sidesOf} from "./sides";
 import {createPreviewEngine, type Engine} from "./engine";
-import {ukey} from "../../core/util";
 import {discKey, findVideos, playlistOf} from "../../data/youtube";
 import {dial} from "../../services/net";
 import {t as T} from "../../i18n/i18n";
@@ -161,7 +161,7 @@ export async function load(al: Album, opts: LoadOpts = {}) {
   if (wantsFull()) { setState("loading", ""); await lookFull(al, tr); if (tok !== loadTok) return false; } else void peekFull(al);
   if (!tr.some(canPlay)) { setState("ready", T("Pas d'extrait pour ce disque.")); emit("load", al); return false; }
   /* disque enregistré du temps de Deezer : l'ordre des pistes peut avoir changé, le morceau est retrouvé par son titre */
-  const bare = (s: string) => ukey(s.replace(/\s*[([].*?[)\]]/g, "")), n = start?.n, exact = n && P.tracks[start.i]?.t !== n ? P.tracks.findIndex(t => t.t === n) : -1, same = exact >= 0 ? exact : n && P.tracks[start.i]?.t !== n ? P.tracks.findIndex(t => bare(t.t) === bare(n)) : -1;
+  const n = start?.n, exact = n && P.tracks[start.i]?.t !== n ? P.tracks.findIndex(t => t.t === n) : -1, same = exact >= 0 ? exact : n && P.tracks[start.i]?.t !== n ? P.tracks.findIndex(t => tkey(t.t) === tkey(n)) : -1;
   const at = start && same >= 0 ? {...start, i: same} : start;
   if (at && P.tracks[at.i]) { P.i = at.i; P.side = Math.max(0, sideOfTrack(at.i)); P.pendingSeek = fit(P.tracks[at.i], at.t || 0); P.started = !opts.autoplay; }
   else if (isRadio()) { P.i = showcase(tr); P.side = Math.max(0, sideOfTrack(P.i)); }
