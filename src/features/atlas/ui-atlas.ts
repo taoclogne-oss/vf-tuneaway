@@ -176,6 +176,7 @@ export function mountAtlas(view: HTMLElement) {
     onAim: sc => { if (!time) aimed(() => aimAny(sc && sc.id, aim, ret)); },
     onAimWorld: g => { if (g && !time) aimed(() => aimAny(g.id, aim, ret)); },
     onPickWorld: g => { if (!time) openAny(g.id); },
+    onTap: (x, y) => !!time?.tap(x, y),
     onTouch: () => { touches++; landed(); stopPreview(); },
     canIdle: () => !sheetIsOpen() && !touches && !time,           // touché une fois, il ne bouge plus tout seul : les points restent sous le doigt
     onFocus: code => { if (time) { if (code && !time.land(code)) { toast(T("Pas de chanson de ce pays cette année-là")); setTimeout(() => { if (time) G?.reset(); }, 0); } return; } fchip.textContent = ""; fchip.classList.toggle("on", !!code); if (code) { const x = svgBtn("", ICON.x, T("Revenir au monde"), () => G?.reset()); const n = btn("fc-n", null, () => openCountry(code)); n.append(el("span", "", landName(code))); n.insertAdjacentHTML("beforeend", ICON.right); n.dataset.c = code; fchip.append(n, x); } }

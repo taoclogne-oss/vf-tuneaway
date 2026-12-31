@@ -30,6 +30,8 @@ interface Mark extends Tag { _p?: [number, number] | null; _sub?: string; _tw?: 
 type GScene = Scene & Mark;
 type GWorld = WorldGenre & Mark;
 export interface GlobeCallbacks {
+  /** quelque chose est posé sur le globe à cet endroit (Remonter le temps) : vrai = c'est pris, le globe ne cherche pas plus loin */
+  onTap?(x: number, y: number): boolean;
   onPick(sc: Scene, x: number, y: number): void;
   onPickMany?(list: Scene[], x: number, y: number): void;
   /** une scène (ou, au zoom, un genre mondial) entre dans le viseur central — ou en sort : null */
@@ -335,7 +337,7 @@ export function createGlobe(host: HTMLElement, scenesIn: Scene[], cb: GlobeCallb
   let hovT = 0;
   function hoverAt(e: PointerEvent) { const now = performance.now(); if (now - hovT < 90) return; hovT = now; const [x, y] = local(e.clientX, e.clientY); st.hover = countryAt(x, y); }
   function tap(X: number, Y: number) {
-    const [x, y] = local(X, Y), rr = st.k > 3 ? 24 : 20;
+    const [x, y] = local(X, Y), rr = st.k > 3 ? 24 : 20; if (cb.onTap?.(x, y)) return;
     const d = (sc: GScene) => Math.hypot(sc._p![0] - x, sc._p![1] - y);
     const hits = scenes.filter(sc => sc._p && d(sc) < rr).sort((a, b) => d(a) - d(b));
     if (hits.length > 1 && cb.onPickMany && Math.hypot(hits[0]._p![0] - hits[1]._p![0], hits[0]._p![1] - hits[1]._p![1]) < 12) { cb.onPickMany(hits, X, Y); return; }
