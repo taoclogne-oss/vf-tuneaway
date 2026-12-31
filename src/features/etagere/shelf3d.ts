@@ -17,7 +17,10 @@ export const TURN = 68, SPAN = 6;
 const ease = (u: number) => u * u * (3 - 2 * u);
 export interface Pose { x: number; z: number; r: number; /** 0 = de face, 1 = rangé */ k: number }
 /** où se tient un disque, selon sa distance à celui de devant (pur : testé) */
-export function pose(d: number, s: number): Pose { const a = Math.abs(d), g = Math.sign(d), k = ease(Math.min(1, a)); return {x: g * (k * s * .61 + Math.max(0, a - 1) * s * .15), z: -k * s * .40, r: -g * k * TURN, k}; }
+export function pose(d: number, s: number): Pose {
+  const a = Math.abs(d), g = Math.sign(d), k = ease(Math.min(1, a)), m = 4 * k * (1 - k);   // m : à mi-chemin, on s'écarte un peu et on pivote un peu plus tôt, pour que celui qui part et celui qui arrive ne se touchent jamais
+  return {x: g * (k * s * .61 + m * s * .12 + Math.max(0, a - 1) * s * .15), z: -k * s * .40, r: -g * (k + m * .18) * TURN, k};
+}
 /** quel disque est sous ce point ? x = distance au milieu, en pixels (pur : testé) */
 export function under(x: number, s: number): number { const a = Math.abs(x); return a < s * .47 ? 0 : Math.sign(x) * (1 + Math.max(0, Math.floor((a - s * .70) / (s * .134)))); }
 
