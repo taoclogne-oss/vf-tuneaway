@@ -6,6 +6,7 @@
 import "./atlas.css";
 import {el, btn, svgBtn, link, ICON, phono, cover, openSheet, closeSheet, sheetIsOpen, onSheetClosed, toast} from "../../core/dom";
 import * as CUR from "../discovery/curation";
+import {trialTag} from "../../app/version";
 import {createGlobe, type Globe, type FocusOpts} from "./globe";
 import {pinchGlobeOnly} from "./pinch";
 import {resolveItem, resolvedSync, albumTracks, loadArtist, findAny} from "../../services/data";
@@ -135,7 +136,7 @@ export function mountAtlas(view: HTMLElement) {
   view.textContent = "";
   const wrap = el("div", "atlas"); view.appendChild(wrap);
   const gh = el("div", "gholder"); wrap.appendChild(gh);
-  const top = el("header", "a-top"); const brand = el("div", "brand"), bk = el("div", "kick"); brand.append(phono(), bk); top.appendChild(brand);
+  const top = el("header", "a-top"); const brand = el("div", "brand"), bk = el("div", "kick"); brand.append(phono(), bk); const tag = trialTag(); if (tag) brand.firstElementChild!.appendChild(tag); top.appendChild(brand);
   wrap.appendChild(top);
   /* recherche de genre (+ filtre par famille) */
   const find = svgBtn("glass a-find", ICON.search, T("Rechercher"), () => searchSheet()); wrap.appendChild(find);
