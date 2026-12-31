@@ -148,7 +148,7 @@ export function mountAtlas(view: HTMLElement) {
   const fchip = el("div", "fchip"); wrap.appendChild(fchip);
 
   /* en bas : une seule barre pour voyager (au hasard, en avion, dans le temps) ; les deux lieux à visiter, Musée et Défi, dans les coins que la planète laisse vides */
-  const dock = el("div", "a-dock"), trip = el("div", "a-trip"), words: [HTMLElement, () => string][] = [];
+  const dock = el("div", "a-dock"), trip = el("div", "a-trip"), words: [HTMLElement, () => string][] = tag ? [[tag, () => T("Essai")]] : [];
   const key = (cls: string, icon: string, name: () => string, act: () => void) => { const b = btn(cls, null, act), s = el("span", "", name()); b.innerHTML = icon; b.appendChild(s); words.push([s, name]); return b; };
   /* le musée est chargé à la demande */
   const mus = key("a-place dock-musee", ICON.museum, () => T("Musée"), () => { stopPreview(); void import("../musee/ui-musee").then(m => m.openMusee()).catch(() => toast(T("Le musée n'a pas pu s'ouvrir : vérifie ta connexion."))); });

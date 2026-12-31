@@ -60,7 +60,7 @@ export const sv = (k: string, v: unknown): boolean => { turn++; const s = JSON.s
 const raw = <T>(key: string, d: T): T => { try { const v = JSON.parse(localStorage.getItem(key) || "null"); return v == null ? d : v; } catch (e) { return d; } };
 
 /* ---------- abonnements (les écrans se redessinent quand la collection change) ---------- */
-type What = "side" | "crates" | "vinyl" | "log" | "heart" | "review" | "follow" | "me";
+type What = "side" | "crates" | "vinyl" | /** la couleur d'une édition, ou le choix de son style : la collection n'a pas bougé */ "press" | "log" | "heart" | "review" | "follow" | "me";
 /** `outside` : écrit par une autre fenêtre de Tuneaway ; à redessiner, mais c'est elle qui prévient les services en ligne */
 type Sub = (what: What, outside: boolean) => void;
 const subs = new Set<Sub>();
@@ -298,7 +298,7 @@ export function mergeVinyl(own: Owned[], want: Wanted[]): {own: number; want: nu
 /** complète une édition qu'on possède ou qu'on cherche : sa couleur, ou le choix de garder son propre style sur la platine */
 export function patchEdition(id: number, patch: Pick<VinylEdition, "col" | "plain">) {
   let hit = false; for (const [L, k] of [[OW, "own"], [WA, "want"]] as [Slim[], string][]) { let n = 0; L.forEach(it => { const e = editionOf(it as Owned); if (e && e.id === id) { Object.assign(e, patch); n++; } }); if (n) { sv(k, L); hit = true; } }
-  if (hit) emit("vinyl", !("plain" in patch));   // une couleur apprise n'est pas un disque de plus : rien à renvoyer à Discogs
+  if (hit) emit("press");   // pas « vinyl » : la couleur arrive pendant qu'on regarde, aucune page ne doit se redessiner sous le doigt, et rien n'est à renvoyer à Discogs
 }
 /** pochette retrouvée pour un disque qui n'en avait pas d'affichable (scan, Discogs) : gardée, sans rien changer d'autre */
 export function setCover(al: Pick<Album, "a" | "t">, cover: string) { const o = ownedEntry(al), w = wantedEntry(al); if (o) { o.cover = cover; sv("own", OW); } if (w) { w.cover = cover; sv("want", WA); } }

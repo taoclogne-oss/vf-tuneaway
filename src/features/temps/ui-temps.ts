@@ -10,10 +10,11 @@ import {SET, saveSet} from "../../core/store";
 import {NAV} from "../../app/nav";
 import {hearNow} from "../../shared/hear";
 import {albumSheet} from "../../shared/ui-common";
-import {P, on, tapPlay, unlock} from "../platine/player";
+import {P, enqueue, on, tapPlay, unlock} from "../platine/player";
 import {bacOwn} from "../bac/ui-bac";
 import {listStream} from "../genres/crate";
 import {appleLink, calm} from "../genres/disc";
+import {coverAt} from "../genres/faces";
 import {landName} from "../genres/info";
 import {t as T, tn} from "../../i18n/i18n";
 import type {Album} from "../../core/types";
@@ -51,16 +52,20 @@ export function openTime(host: TimeHost, first?: number | null): TimeMode {
   const drop = () => { if (!grab) return; const m = grab.moved; grab = null; held = false; rule.classList.remove("drag"); if (m) { slide(at(), false); rule.addEventListener("click", e => e.stopImmediatePropagation(), {capture: true, once: true}); setTimeout(() => rule.dispatchEvent(new Event("scroll")), 0); } }; rule.addEventListener("pointerup", drop); rule.addEventListener("pointercancel", drop);
 
   /* ---------- les chansons de l'année ---------- */
+  /* une petite image suffit, la même pour le globe et la carte ; elle n'est pas gardée hors ligne (sw.js) : une année en montre cent, elles chasseraient celles de la collection */
+  const art = (h: Hit) => cover({...h.al, cover: coverAt(h.al, 200)});
+  /** on touche un disque : celui qu'on entend s'arrête ou reprend, un autre part */
+  const touch = (i: number, k?: number) => { if (P.al !== hits[i].al || P.state === "end" || P.state === "ready") start(i, k); else if (P.state !== "loading") tapPlay(); };
   const card = (h: Hit, i: number) => {
-    const c = el("div", "rtm-card"), m = btn("rtm-main", null, () => { if (i === cur && P.al === h.al && P.state !== "end" && P.state !== "ready") { if (P.state !== "loading") tapPlay(); } else start(i); }), pic = cover(h.al), tx = el("div"); pic.appendChild(el("i", "rtm-ic"));
+    const c = el("div", "rtm-card"), m = btn("rtm-main", null, () => touch(i)), pic = art(h), tx = el("div"); pic.appendChild(el("i", "rtm-ic"));
     tx.append(el("small", "", landName(h.cc)), el("b", "", h.al.hit || h.al.t), el("span", "", h.al.a)); m.append(pic, tx); c.append(m, svgBtn("hb", ICON.vinyl, T("Fiche du disque") + " : " + h.al.t, () => albumSheet(h.al, {ctx: ctx()}))); return c;
   };
   const extra = (icon: string, name: string, act: () => void) => { const b = btn("pill rtm-more", null, act); b.innerHTML = icon; b.appendChild(el("span", "", name)); return b; };
-  const pin = (h: Hit) => { const b = el("i", "rtm-pin" + (h.al.hit ? "" : " more")); b.appendChild(cover(h.al)); return b; };   // le doigt passe au travers : on tourne le globe partout, et c'est lui qui dit où on a touché (tap)
+  const pin = (h: Hit) => { const b = el("i", "rtm-pin" + (h.al.hit ? "" : " more")); b.appendChild(art(h)); return b; };   // le doigt passe au travers : on tourne le globe partout, et c'est lui qui dit où on a touché (tap)
   const apple = el("div", "rtm-apple");
   const draw = () => {
     acts.replaceChildren(extra(ICON.crate, T("Remplir le bac"), fill), extra(ICON.share, T("Partager {0}", {0: y}), share)); cards.replaceChildren(...hits.map(card)); cards.scrollLeft = 0; pins.replaceChildren(...hits.map(pin)); paint(); const a = y;
-    void fillYear(a).then(l => { if (dead || y !== a || l === hits) return; const n = hits.length; hits = l; cards.append(...l.slice(n).map((h, i) => card(h, n + i))); pins.append(...l.slice(n).map(pin)); if (P.al && mine() >= 0) cur = mine(); paint(); });
+    void fillYear(a).then(l => { if (dead || y !== a || l === hits) return; const n = hits.length; hits = l; if (mine() >= 0) enqueue(l.slice(n).map(h => h.al)); cards.append(...l.slice(n).map((h, i) => card(h, n + i))); pins.append(...l.slice(n).map(pin)); if (P.al && mine() >= 0) cur = mine(); paint(); });
   };
   const paint = () => {
     const i = mine(), live = i >= 0 && living(), now = i >= 0 ? hits[i] : null; SPOT.now = i; play.innerHTML = live ? ICON.pause : ICON.play; play.setAttribute("aria-label", (live ? T("Mettre en pause") : T("Écouter")) + " : " + y); w.classList.toggle("playing", i >= 0 && P.state === "playing");
@@ -73,10 +78,11 @@ export function openTime(host: TimeHost, first?: number | null): TimeMode {
     const s = G.state, dl = Math.abs(((h.ll[0] - s.lon + 540) % 360) - 180), d = Math.hypot(dl, h.ll[1] - s.lat); G.flyTo(h.ll[0], Math.max(-38, Math.min(56, h.ll[1])), k, ms + d * 5, undefined, d > 50 ? Math.min(.5, d / 260) : 0);
   };
   const start = (i: number, k?: number) => { const rest = [...hits.slice(i + 1), ...hits.slice(0, i)].map(h => h.al); hearNow(key(i), {al: hits[i].al, ctx: ctx(), queue: rest}); show(i, k); paint(); };
-  play.addEventListener("click", () => { const i = mine(); if (i >= 0 && P.state !== "ready" && P.state !== "end") { if (P.state !== "loading") tapPlay(); } else start(P.state === "end" || i < 0 ? 0 : i); });
+  play.addEventListener("click", () => { const i = mine(); touch(P.state === "end" || i < 0 ? 0 : i); });
   function set(a: number, sound: boolean) { y = near(a); hits = ofYear(y); cur = 0; SET.year = y; saveSet(); say(y); draw(); if (sound) start(0); }
 
-  const fill = () => { const l = hits.map(h => ({...h.al, why: landName(h.cc)})), a = y; bacOwn({label: () => String(a), kick: () => tn(new Set(hits.map(h => h.cc)).size, "{n} pays", "{n} pays"), stream: given => listStream(l, given)}); NAV.go("bac"); };
+  /** le bac prend toute l'année : s'ils arrivent encore, on attend un peu les disques */
+  const fill = async () => { const a = y; await Promise.race([fillYear(a), new Promise(ok => setTimeout(ok, 2500))]); if (dead || y !== a || NAV.view() !== "atlas") return; const l = ofYear(a).map(h => ({...h.al, why: landName(h.cc)})); bacOwn({label: () => String(a), kick: () => tn(new Set(l.map(h => h.cc2)).size, "{n} pays", "{n} pays"), stream: given => listStream(l, given)}); NAV.go("bac"); };
   const share = async () => {
     const url = location.origin + location.pathname.replace(/[^/]*$/, "") + yearHash(y), text = T("Ce que le monde écoutait en {0}", {0: y});
     try { if (navigator.share) { await navigator.share({text, url}); return; } } catch (e) { if ((e as DOMException)?.name === "AbortError") return; }
@@ -96,7 +102,7 @@ export function openTime(host: TimeHost, first?: number | null): TimeMode {
     close() { if (dead) return; dead = true; cancelAnimationFrame(raf); clearTimeout(rest); offs.forEach(f => f()); document.removeEventListener("keydown", onKey); w.remove(); wrap.classList.remove("in-time"); host.leave(); giveBack(from); },
     go(a) { slide(a, false); if (near(a) !== y) set(a, false); },
     land(cc) { const i = hits.findIndex((h, j) => h.cc === cc && (hits[cur].cc !== cc || j !== cur)); if (i >= 0) { start(i, Math.max(ZOOM, G.state.k)); return true; } if (hits[cur].cc !== cc) return false; show(cur); return true; },
-    tap(x, y) { const i = under(SPOT.at, SPOT.kind, x, y); if (i < 0) return false; if (i === mine() && living()) tapPlay(); else start(i, Math.max(ZOOM, G.state.k)); return true; }
+    tap(x, y) { const i = under(SPOT.at, SPOT.kind, x, y); if (i < 0) return false; touch(i, Math.max(ZOOM, G.state.k)); return true; }
   };
   document.addEventListener("keydown", onKey); wrap.classList.add("in-time"); wrap.appendChild(w); say(y); draw(); slide(y, false); G.flyTo(G.state.lon, 22, FAR, 900); loop(); year.focus({preventScroll: true});
   return me;

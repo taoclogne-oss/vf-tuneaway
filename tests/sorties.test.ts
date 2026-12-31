@@ -47,7 +47,7 @@ describe("sorties : ce qu'on montre", () => {
     const from = (y: number): Out[] => Array.from({length: 9}, (_, i): Out => ({al: al("y" + (y - i), "a" + i), d: (y - i) + "-01-02", kind: "album", w: i}));
     expect(lately(from(2025), 9, NOW).map(x => x.d.slice(0, 4))).toEqual(["2025", "2024", "2023", "2022"]); expect(lately(from(2012), 9, NOW).map(x => x.d.slice(0, 4))).toEqual(["2012", "2011", "2010"]);
   });
-  it("les singles restent à part, soixante au plus", () => { expect(lately(Array.from({length: 90}, (_, i) => many(1, i, "single", i % 20)[0]), 90, NOW)).toHaveLength(60); });
+  it("les singles restent à part ; deux cents au plus, comme les disques (soixante ne couvraient que deux mois de pop)", () => { const L = (n: number) => lately(Array.from({length: n}, (_, i) => many(1, i, "single", i % 20)[0]), n, NOW); expect(L(90)).toHaveLength(90); expect(L(260)).toHaveLength(200); });
   it("un vrai label, pas un inconnu qui se publie seul ni de la musique au kilomètre", () => {
     expect([["℗ 2026 Stunt Records, Sundance Music", "Fredrik Lundin & Bobo Stenson", "Full Circle"], ["℗ 2026 Heilung, under exclusive license to Season of Mist", "Heilung", "Sagas"], ["℗ 2026 10302836 Records DK", "promptgenix", "Digital Delta"], ["℗ 2026 Queen Butterfly", "Queen Butterfly", "Perfect"], ["℗ 2026 Starlight Society Records", "The Manhattan Starlight", "Christmas Cocktails"], ["", "X", "Y"]].map(([p, a, t]) => byLabel(p, a, t))).toEqual([true, true, false, false, false, false]);
   });

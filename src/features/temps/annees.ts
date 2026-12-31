@@ -25,12 +25,15 @@ export function hitsOf(y: number): Hit[] {
 /* Les disques de l'année partout sur le globe (public/temps/<année>.json, fabriqué par tools/temps/5-disques.mjs) : lus quand on arrive sur l'année, chacun dans la ville de l'artiste.
    at = la ville des chansons choisies à la main (0 = le milieu du pays) ; d = [numéro Apple, disque, année, pochette, boutique, format, artiste, pays, lon, lat] */
 type Row = [number, string, number, string, string, string, string, string, number, number]; interface YearFile { at: ([number, number] | 0)[]; d: Row[] }
-const FULL = new Map<number, Hit[]>();
+const FULL = new Map<number, Hit[]>(), BUSY = new Map<number, Promise<Hit[]>>();
 /** tout ce qu'on a de l'année pour l'instant : les chansons, puis les disques s'ils sont déjà arrivés */
 export const ofYear = (y: number): Hit[] => FULL.get(y) || hitsOf(y);
 /** va chercher les disques de l'année ; hors ligne, il reste les chansons */
-export async function fillYear(y: number): Promise<Hit[]> {
-  const had = FULL.get(y); if (had) return had;
+export function fillYear(y: number): Promise<Hit[]> {
+  const had = FULL.get(y); if (had) return Promise.resolve(had); let p = BUSY.get(y);   // demandée deux fois en même temps : une seule réponse, les mêmes objets
+  if (!p) { p = askYear(y).finally(() => BUSY.delete(y)); BUSY.set(y, p); } return p;
+}
+async function askYear(y: number): Promise<Hit[]> {
   try {
     const r = await fetchT("temps/" + y + ".json", {}, 8000); if (!r.ok) return hitsOf(y); const f = await r.json() as YearFile, l = hitsOf(y).map((h, i) => ({...h, ll: f.at[i] || h.ll}));
     for (const x of f.d) { const al = unpack(x.slice(0, 7), x[6]) as Album | null; if (al) l.push({cc: x[7], ll: [x[8], x[9]], al: {...al, cc2: x[7]}}); }

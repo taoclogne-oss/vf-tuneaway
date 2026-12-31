@@ -60,9 +60,9 @@ export interface Tag { _box?: Box | null; _on?: boolean }
  * Lesquels se montrent : entiers dans l'écran (110 px en haut pour l'en-tête, 150 en bas pour le dock) et sans se toucher.
  * Un nom déjà là passe avant les autres et se laisse frôler (3 px) : rien ne clignote quand la carte glisse.
  */
-export function showTags(L: readonly Tag[], screen: {w: number; h: number}, placed: Box[], max = Infinity) {
-  let n = 0; const was = L.filter(t => t._on), rest = L.filter(t => !t._on);
-  for (const [group, slack] of [[was, 3], [rest, 0]] as const) for (const t of group) {
+export function showTags(L: readonly Tag[], screen: {w: number; h: number}, placed: Box[], max = Infinity, lead: readonly unknown[] = []) {
+  let n = 0; const one = L.filter(t => lead.includes(t)), was = L.filter(t => t._on && !one.includes(t)), rest = L.filter(t => !t._on && !one.includes(t));
+  for (const [group, slack] of [[one, 3], [was, 3], [rest, 0]] as const) for (const t of group) {
     const b = t._box; t._on = false; if (!b || n >= max || b[0] < 6 || b[2] > screen.w - 6 || b[1] < 110 || b[3] > screen.h - 150) continue;
     if (placed.some(o => overlaps([b[0] + slack, b[1] + slack, b[2] - slack, b[3] - slack], o))) continue; t._on = true; placed.push(b); n++;
   }

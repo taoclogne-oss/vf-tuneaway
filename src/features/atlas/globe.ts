@@ -199,7 +199,7 @@ export function createGlobe(host: HTMLElement, scenesIn: Scene[], cb: GlobeCallb
     showTags(scenes, {w, h}, placed); scenes.forEach(fade);
     const wa = worldAlpha(st.k), named = st.k >= K_WORLD_LABELS;
     for (const g of world) { g._p = wa > 0 && !hideW(g) && visible(g.ll) ? proj(g.ll) as [number, number] | null : null; g._box = named && g._p && !dimW(g) ? labelBox(g._p, g._side!, g._tw!, THW) : null; }
-    showTags(world, {w, h}, placed, WORLD_LABELS_MAX); world.forEach(fade);
+    showTags(world, {w, h}, placed, WORLD_LABELS_MAX, [st.aim, world.find(g => g.id === st.activeWorld)]); world.forEach(fade);
     c.textAlign = "center"; c.textBaseline = "middle";
     if (st.k >= 2 || st.hover) {
       c.font = `500 ${Math.min(11, 8.5 + st.k * .2)}px ${SANS}`;

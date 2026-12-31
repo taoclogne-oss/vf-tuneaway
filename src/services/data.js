@@ -249,7 +249,7 @@ export const recentOf = async (ams, limit, prio = 3, tag = "news") => !ams.lengt
 /** les meilleures ventes d'un pays, tous genres (genre = 0) ou dans un genre d'Apple : cent disques au plus, avec leur date exacte et leur rang (r, 0 = le premier). C'est un flux public, pas une recherche : il ne compte pas dans la limite. */
 export async function chartOf(cc, genre) {
   if (CONFIG.source === "mock") return []; if (offline()) throw new Error("apple");
-  const d = await viaFetch("https://itunes.apple.com/" + cc + "/rss/topalbums/limit=100" + (genre ? "/genre=" + genre : "") + "/json", 9000), L = d && d.feed && d.feed.entry, at = x => x && x.attributes || {}, say = x => String(x && x.label || "");
+  const d = await viaFetch("https://itunes.apple.com/" + cc + "/rss/topalbums/limit=100" + (genre ? "/genre=" + genre : "") + "/json", 9000); if (!d || !d.feed) throw new Error("apple"); const L = d.feed.entry, at = x => x && x.attributes || {}, say = x => String(x && x.label || "");
   return (Array.isArray(L) ? L : L ? [L] : []).map((x, r) => {
     const who = at(x["im:artist"]).href || "", al = albumOf({collectionId: +at(x.id)["im:id"], collectionName: say(x["im:name"]), artistName: say(x["im:artist"]), artworkUrl100: say((x["im:image"] || []).slice(-1)[0]).replace(/\/\d+x\d+bb\.\w+$/, "/100x100bb.jpg"), releaseDate: say(x["im:releaseDate"]), collectionViewUrl: say(x.id).split("?")[0], trackCount: +say(x["im:itemCount"]) || 0, primaryGenreName: at(x.category).label}, cc.toUpperCase());
     return {al, d: say(x["im:releaseDate"]).slice(0, 10), am: +(/\/(\d+)(?:\?|$)/.exec(who) || [])[1] || 0, n: +say(x["im:itemCount"]) || 0, p: say(x.rights), r, g: +at(x.category)["im:id"] || 0};

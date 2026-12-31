@@ -68,7 +68,7 @@
 @media (min-width:1080px){.seg.mu-sort{margin-left:auto;margin-right:auto}}
 .mu-sort button{flex:1 1 0}
 /* l'enfilade : un couloir ; la toile du fond est de face, sous sa lampe, les autres filent sur les murs (enfilade.ts) */
-.mu-enf{--h:clamp(214px,min(74vw,44svh),410px);position:relative;height:calc(var(--h) + 62px);margin-top:4px;container-type:inline-size}
+.mu-enf{--h:clamp(214px,min(74vw,44svh),410px);position:relative;height:calc(var(--h) + 62px);margin-top:4px;container-type:inline-size;overflow-x:clip}   /* les toiles du fond et la lampe dépassent des bords : la page, elle, ne glisse pas de côté */
 /* la lumière de la lampe sur le mur, puis la ligne où le mur touche le sol */
 .mu-enf::before{content:"";position:absolute;left:50%;top:-70px;width:min(150vw,900px);height:calc(var(--h) + 130px);transform:translateX(-50%);background:radial-gradient(closest-side,rgb(255 238 214 / .2),transparent);pointer-events:none}
 .mu-enf-s{position:absolute;left:50%;top:14px;width:0;height:var(--h);perspective:760px;perspective-origin:50% 46%;transform-style:preserve-3d;pointer-events:none}

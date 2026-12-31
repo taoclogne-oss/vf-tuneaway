@@ -432,6 +432,7 @@ describe("globe : calculs de caméra et d'étiquettes", () => {
     expect(show(tag(200, 760))).toEqual([false]);                             // derrière le dock
     expect(show(tag(350, 400))).toEqual([false]);                             // coupé par le bord
     const a = tag(200, 400), b = tag(205, 402); b._on = true; m.showTags([a, b], screen, []); expect([a._on, b._on]).toEqual([false, true]);   // celui qu'on lisait déjà reste
+    m.showTags([a, b], screen, [], 9, [a]); expect([a._on, b._on]).toEqual([true, false]);   // le genre visé passe devant
     expect(m.sceneSub({lieu: "Tokyo · Shibuya", annees: "1989 – 2001"})).toBe("Tokyo · 1989–2001");
   });
   it("un nom de genre a une place et n'en bouge plus : le même côté du point, où que soit la carte et quel que soit le zoom", async () => {

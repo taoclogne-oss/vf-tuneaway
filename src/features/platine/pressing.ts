@@ -16,10 +16,10 @@ export const editionHeld = (al?: Album | null): VinylEdition | null => editionOf
 export const pressOf = (al?: Album | null): VinylStyle | null => pressStyle(editionHeld(al)?.col);
 /* une édition rangée avant que l'appli sache lire les couleurs : on demande sa fiche une fois, sans gêner ce que la personne regarde */
 const asked = new Set<number>();
-export async function learnPress(al?: Album | null): Promise<boolean> {
-  const e = editionHeld(al); if (!e || e.col !== undefined || asked.has(e.id) || navigator.onLine === false || rests.discogs.on()) return false; asked.add(e.id);
-  try { const r = await release(e.id, {catno: e.catno, label: e.label, y: e.y}, true); if (r.col === undefined) return false; patchEdition(e.id, {col: r.col}); return !!pressStyle(r.col); }
-  catch (err) { if (!/ 4/.test((err as Error).message)) asked.delete(e.id); return false; }   // « introuvable » est une réponse ; un silence, non : on redemandera
+export async function learnPress(al?: Album | null): Promise<void> {
+  const e = editionHeld(al); if (!e || e.col !== undefined || asked.has(e.id) || navigator.onLine === false || rests.discogs.on()) return; asked.add(e.id);
+  try { const r = await release(e.id, {catno: e.catno, label: e.label, y: e.y}, true); if (r.col !== undefined) patchEdition(e.id, {col: r.col}); }
+  catch (err) { if (/ 404/.test((err as Error).message)) patchEdition(e.id, {col: ""}); else asked.delete(e.id); }   // « introuvable » est une réponse, on la retient ; un refus passager ou un silence, non : on redemandera
 }
 /** l'écran Platine habille le disque posé ; en le quittant, le style choisi revient (c'est lui que montrent les Réglages) */
 export function dressDisc(seen: boolean) {

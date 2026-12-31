@@ -74,7 +74,7 @@ function shared(L: readonly Out[], artists: number): Out[] {
 /** les derniers mois ; quand il s'est peu passé de choses, on remonte plus loin (cinq ans au plus) ; et toujours les trois derniers disques, plutôt qu'une page vide */
 export function lately(all: readonly Out[], artists: number, now = new Date(), months = 18, min = 12, max = 200): Out[] {
   const L = shared(all, artists), ago = (m: number) => iso(new Date(now.getFullYear(), now.getMonth() - m, now.getDate()));
-  const one = (single: boolean) => { const A = L.filter(x => (x.kind === "single") === single), upTo = (d: string) => A.filter(x => x.d >= d).length; return A.slice(0, Math.min(single ? 60 : max, Math.max(upTo(ago(months)), Math.min(min, upTo(ago(60))), single ? 0 : 3))); };
+  const one = (single: boolean) => { const A = L.filter(x => (x.kind === "single") === single), upTo = (d: string) => A.filter(x => x.d >= d).length; return A.slice(0, Math.min(max, Math.max(upTo(ago(months)), Math.min(min, upTo(ago(60))), single ? 0 : 3))); };
   return [...one(false), ...one(true)].sort(recent);
 }
 

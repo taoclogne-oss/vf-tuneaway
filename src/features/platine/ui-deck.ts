@@ -14,6 +14,7 @@ import {playWanted, unlock, P, on, toggle, tapPlay, next, prev, skipDisc, goSide
 import {openListen, closeListen, ICON_LISTEN} from "./listen-out";
 import {openPressage} from "./vinyl-panel";
 import {dressDisc} from "./pressing";
+import {onVinyl} from "./vinyl-style";
 import {startRadio, stopRadio, stationFor, wholeAlbum, sleepSheet, sleepLeft, initRadio, WORLD_FM} from "./radio";
 import {openFinish, onModel} from "./finish-panel";
 import {SET, saveSet, isHeart, toggleHeart, onChange, isOwned, toggleOwned, isWanted, toggleWanted} from "../../core/store";
@@ -107,7 +108,7 @@ export function mountDeck(view: HTMLElement) {
   on("error", (m: string) => toast(m));
   on("advance", (al: Album) => { if (!isRadio() && !(isTrail() && document.querySelector(".layer.ra"))) toast(flying() ? T("Escale suivante : {0}", {0: al.t}) : T("Disque suivant · {0}", {0: al.t})); });
   on("queue", () => { drawNext(); updTrack(); }); initRadio();
-  onChange(w => { if (w === "heart") updHeart(); if (w === "vinyl") { updMine(); dressDisc(stage.seen()); } });   // retiré depuis l'onglet Coups de cœur : le cœur s'éteint
+  onChange(w => { if (w === "heart") updHeart(); if (w === "vinyl") updMine(); if (w === "vinyl" || w === "press") dressDisc(stage.seen()); }); onVinyl(() => dressDisc(stage.seen()));   // retiré depuis l'onglet Coups de cœur : le cœur s'éteint
   onModel(m => { settle(m); setSkate(DECK.skate); render(); });   // autre platine : même disque, même lecture
   render();
 }

@@ -6,10 +6,10 @@
 import {el, btn, openSheet, toast} from "../../core/dom";
 import {FINISHES, PRESETS, VINYL_DEFAULT, OPACITY_MIN, loadVinyl, saveVinyl, applyVinyl, onVinyl, withFinish, withPreset, hasOpacity, hasSecond, miniMask, rgba, type VinylStyle, type Preset} from "./vinyl-style";
 import {t as T, tk} from "../../i18n/i18n";
-import {patchEdition} from "../../core/store";
+import {onChange, patchEdition} from "../../core/store";
 import {pressName, pressStyle} from "./press-color";
 import {editionHeld} from "./pressing";
-import {P} from "./player";
+import {P, on} from "./player";
 
 /** fond d'une pastille : la première couleur (la seconde passe par le même motif que le disque) ; sans motif, un aperçu en CSS */
 export function chipBg(s: VinylStyle): string {
@@ -101,13 +101,15 @@ export function openPressage() {
 export function vinylPanel() {
   let s = loadVinyl(), saveT: ReturnType<typeof setTimeout> | undefined;
   /* un vinyle qu'on possède dans une édition en couleur : la sienne d'abord ; choisir un style la remplace, pour ce disque seulement */
-  const ed = editionHeld(P.al), real = ed && pressStyle(ed.col), worn = () => !!real && !ed!.plain, mine = real ? btn("vyp-mine", null, () => { if (worn()) return; clearTimeout(saveT); saveVinyl(s); patchEdition(ed!.id, {plain: false}); draw(); }) : null;
+  let ed: ReturnType<typeof editionHeld> = null, real: VinylStyle | null = null; const worn = () => !!real && !ed!.plain, mine = btn("vyp-mine", null, () => { if (worn()) return; clearTimeout(saveT); saveVinyl(s); patchEdition(ed!.id, {plain: false}); });
+  /** l'édition du disque posé : relue quand le disque change, ou quand sa couleur arrive */
+  const held = () => { ed = editionHeld(P.al); real = ed && pressStyle(ed.col); mine.hidden = !real; if (real) { const tx = el("span"); tx.append(el("b", "", T("Ton édition")), document.createTextNode(pressName(ed!.col))); mine.replaceChildren(miniDisc(real), tx); } };
   const root = el("div", "sh-pad vyp");
   const head = el("div", "vyp-head"), ttl = el("div");
   ttl.append(el("h2", "sh-h", T("Style du disque")));
   const reset = btn("lnk vyp-reset", T("Réinitialiser"), () => { set({...VINYL_DEFAULT}); toast(T("Retour au noir classique")); });
   head.append(ttl, reset); root.appendChild(head);
-  if (mine) { const tx = el("span"); tx.append(el("b", "", T("Ton édition")), document.createTextNode(pressName(ed!.col))); mine.append(miniDisc(real!), tx); root.appendChild(mine); }
+  root.appendChild(mine);
 
   /* les 8 matières (la rangée défile : celle qu'on choisit vient au milieu) */
   const center = (smooth: boolean) => {
@@ -140,7 +142,7 @@ export function vinylPanel() {
   /** met le panneau à jour sans le reconstruire (on ne casse jamais un glissement en cours) */
   function draw() {
     fins.querySelectorAll<HTMLButtonElement>("button").forEach(b => { const on = !worn() && b.dataset.f === s.finish; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
-    mine?.classList.toggle("on", worn()); mine?.setAttribute("aria-pressed", String(worn())); desc.hidden = worn();
+    mine.classList.toggle("on", worn()); mine.setAttribute("aria-pressed", String(worn())); desc.hidden = worn();
     const f = FINISHES.find(x => x[0] === s.finish)!;
     desc.textContent = T(f[2]) + " · " + T(f[3]);
     drawChips(); chips.hidden = worn() || !PRESETS[s.finish].length;
@@ -154,7 +156,7 @@ export function vinylPanel() {
     clearTimeout(saveT);
     if (live) saveT = setTimeout(() => saveVinyl(s), 400); else saveVinyl(s);
   }
-  draw();
+  const again = () => { held(); draw(); }, offs = [on("load", again), onChange(w => { if (w === "press" || w === "vinyl") again(); })]; again();
   requestAnimationFrame(() => center(false));
-  openSheet(root, {clear: true, closeButton: true, onClose: () => { clearTimeout(saveT); saveVinyl(s); }});
+  openSheet(root, {clear: true, closeButton: true, onClose: () => { offs.forEach(f => f()); clearTimeout(saveT); saveVinyl(s); }});
 }
