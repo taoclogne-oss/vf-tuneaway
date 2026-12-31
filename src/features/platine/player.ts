@@ -94,7 +94,7 @@ function showcase(tr: Track[]) {
 }
 const kindOf = () => (P.ctx as {kind?: string} | null)?.kind;
 export const isRadio = () => kindOf() === "radio";
-/** une suite de disques, un morceau chacun, avec une fin (« Racines » : d'un genre à l'autre) */
+/** une suite de disques, un morceau chacun, avec une fin (Mélangeur, Remonter le temps) */
 export const isTrail = () => kindOf() === "trail";
 /** ajoute des disques à la suite ; replace = repart d'une file vide */
 export function enqueue(list: Album[], replace = false) { if (replace) P.queue = []; P.queue.push(...list); emit("queue"); save(); }
@@ -137,7 +137,8 @@ export function warmDisc(al: Album) {
   return albumTracks(al, -5).then((tr: Track[]) => { const t = tr[sidesOf(tr)[0]?.idx.find(i => tr[i].src) ?? -1]; if (t && !c?.saveData && P.al !== al) engine.warm?.(t); }).catch(() => {});
 }
 export async function load(al: Album, opts: LoadOpts = {}) {
-  const tok = ++loadTok; wanted = false; refused = null; aside = !!opts.aside; cutAt = 0; missed = opts.at; clearTimeout(backT); engine.pause(); clearTimeout(startT); turning = chained = waiting = false; flipEnd = outEnd = 0;
+  const start: LoadOpts["at"] = opts.at || (al.hit ? {i: -1, n: al.hit} : undefined);   // un disque choisi pour UN morceau commence par lui
+  const tok = ++loadTok; wanted = false; refused = null; aside = !!opts.aside; cutAt = 0; missed = start; clearTimeout(backT); engine.pause(); clearTimeout(startT); turning = chained = waiting = false; flipEnd = outEnd = 0;
   P.al = al; P.tracks = []; P.sides = []; P.side = 0; P.i = -1; P.started = false; P.pendingSeek = null;
   if (opts.queue) P.queue = opts.queue.slice(); if (opts.ctx !== undefined) P.ctx = opts.ctx;
   setState("loading", ""); emit("load", al); if (!offline()) dial();
@@ -160,8 +161,8 @@ export async function load(al: Album, opts: LoadOpts = {}) {
   if (wantsFull()) { setState("loading", ""); await lookFull(al, tr); if (tok !== loadTok) return false; } else void peekFull(al);
   if (!tr.some(canPlay)) { setState("ready", T("Pas d'extrait pour ce disque.")); emit("load", al); return false; }
   /* disque enregistré du temps de Deezer : l'ordre des pistes peut avoir changé, le morceau est retrouvé par son titre */
-  const bare = (s: string) => ukey(s.replace(/\s*[([].*?[)\]]/g, "")), same = opts.at?.n && P.tracks[opts.at.i]?.t !== opts.at.n ? P.tracks.findIndex(t => bare(t.t) === bare(opts.at!.n!)) : -1;
-  const at = opts.at && same >= 0 ? {...opts.at, i: same} : opts.at;
+  const bare = (s: string) => ukey(s.replace(/\s*[([].*?[)\]]/g, "")), n = start?.n, exact = n && P.tracks[start.i]?.t !== n ? P.tracks.findIndex(t => t.t === n) : -1, same = exact >= 0 ? exact : n && P.tracks[start.i]?.t !== n ? P.tracks.findIndex(t => bare(t.t) === bare(n)) : -1;
+  const at = start && same >= 0 ? {...start, i: same} : start;
   if (at && P.tracks[at.i]) { P.i = at.i; P.side = Math.max(0, sideOfTrack(at.i)); P.pendingSeek = fit(P.tracks[at.i], at.t || 0); P.started = !opts.autoplay; }
   else if (isRadio()) { P.i = showcase(tr); P.side = Math.max(0, sideOfTrack(P.i)); }
   else { P.side = 0; P.i = firstPlayable(0); }

@@ -1,6 +1,6 @@
 import {beforeEach, describe, expect, it, vi} from "vitest";
 import type {Album} from "../src/core/types";
-import {dayOf, iso, kindOf, lately, leaves, plain, short, since, tidy, when, type Out, type Row, type Want} from "../src/features/sorties/agenda";
+import {dayOf, iso, kindOf, lately, leaves, plain, said, short, since, tagOf, tidy, when, type Out, type Row, type Want} from "../src/features/sorties/agenda";
 import {setLang} from "../src/i18n/i18n";
 
 const NOW = new Date(2026, 11, 30, 10); let id = 1000;
@@ -107,5 +107,13 @@ describe("sorties : ses artistes", () => {
   });
   it("ce qui est arrivé depuis la dernière visite", async () => {
     const {unseen, markSeen} = await import("../src/features/sorties/news"), x = (i: string): Out => ({al: {id: i} as Album, d: "2026-12-01", kind: "album", w: 0}); expect(unseen([x("1")])).toEqual([]); markSeen([x("1")]); expect(unseen([x("2"), x("1")]).map(y => y.al.id)).toEqual(["2"]);
+  });
+});
+describe("sorties : ce qu'un collectionneur cherche", () => {
+  const out = (t: string, d: string, kind: Out["kind"] = "album"): Out => ({al: al(t, "x"), d, kind, w: 0});
+  it("neuf, réédition, remaster, live : la bonne étiquette", () => { expect([out("A", "2026-12-01"), out("A (Remastered 2026)", "2026-12-01", "again"), out("A (Deluxe Edition)", "2026-12-01", "again"), out("A (Live)", "2026-12-01", "live"), out("A", "2026-12-01", "ep")].map(tagOf)).toEqual(["new", "remaster", "again", "live", "new"]); });
+  it("la date telle qu'on la dit", () => {
+    expect([said("2026-12-30", NOW), said("2026-12-29", NOW), said("2026-12-31", NOW), said("2026-12-25", NOW), said("2027-01-09", NOW)]).toEqual(["Aujourd’hui", "Hier", "Demain", "Vendredi", "Dans 10 jours"]);
+    expect(said("2026-10-16", NOW)).toMatch(/16 oct/); expect(said("2027-03-05", NOW)).toMatch(/5 mars/);
   });
 });

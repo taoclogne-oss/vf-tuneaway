@@ -5,7 +5,7 @@ import {appleAff} from "../money/money";
 import {t as T} from "../../i18n/i18n";
 import type {Album} from "../../core/types";
 import {coverAt, faceOf} from "./faces";
-import {info} from "./graph";
+import {info} from "./info";
 
 export function genreDisc(id: string, px: number, cls = "", /** longue liste : l'image n'est demandée qu'en approchant */ lazy = false): HTMLElement {
   const d = el("i", "ra-d" + (cls ? " " + cls : "")), al = faceOf(id); d.setAttribute("aria-hidden", "true"); d.style.setProperty("--a", info(id)?.color || "#888");

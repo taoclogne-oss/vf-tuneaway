@@ -4,7 +4,7 @@
    Dessous : la semaine en pochettes, les genres découverts en disques, les succès avec leur vraie progression.
    Le dessin des tampons : stamp.ts ; ce qu'il y a dessus : visits.ts (calcul pur, testés) ; l'image à partager : share.ts.
    ===================================================================== */
-import "../racines/racines.css";
+import "../genres/genres.css";
 import "./passport.css";
 import {el, btn, svgBtn, ICON, cover, sec} from "../../core/dom";
 import {SET, saveSet, explore, log, weekStats, profile, type LogEntry} from "../../core/store";
@@ -17,8 +17,8 @@ import {logRow, historySheet} from "../collection/history";
 import {recapCard} from "../collection/ui-recap";
 import {pickForReview} from "../community/ui-community";
 import {openCountry} from "../country/ui-country";
-import {genreDisc, snug, calm, whereShort} from "../racines/disc";
-import {info} from "../racines/graph";
+import {genreDisc, snug, calm, whereShort} from "../genres/disc";
+import {info} from "../genres/info";
 import {doorOf, myVisits, words} from "./mine";
 import {drawPaper, drawStamp, lookOf} from "./stamp";
 import {daysOf, freshSince, machineLines, PER, type Visit} from "./visits";

@@ -40,7 +40,7 @@ export function bound(c: RGB, max = LIGHT_MAX): RGB {
 }
 /** d'où vient la lumière, écran par écran : hauteur du foyer (0 = haut), portée vers le bas, force */
 const SPOT: Record<string, [y: number, reach: number, k: number]> = {bac: [.40, .92, 1], deck: [.26, .86, 1], shop: [.02, .62, .92], comm: [.30, .84, .85], coll: [.02, .60, .85], prof: [.10, .60, .95],
-  recap: [.20, .88, 1], tq: [.24, .84, 1], quiz: [.30, .90, 1], poster: [.16, 1.12, 1], musee: [.26, .95, 1], racines: [.46, .94, 1], alb: [.30, 1.1, 1]};
+  recap: [.20, .88, 1], tq: [.24, .84, 1], quiz: [.30, .90, 1], poster: [.16, 1.12, 1], musee: [.26, .95, 1], page: [.46, .94, 1], alb: [.30, 1.1, 1]};
 
 /** peint le champ dans un tableau RGBA de w × h */
 export function field(g: Grid, out: Uint8ClampedArray, w: number, h: number, view = "deck") {

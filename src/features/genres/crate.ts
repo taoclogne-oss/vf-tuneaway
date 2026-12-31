@@ -1,4 +1,4 @@
-/* Un bac sur mesure : quelques disques de chaque genre, dans l'ordre voulu, chacun avec sa raison d'être là. Toujours les artistes vérifiés du genre. */
+/* Un bac sur mesure : quelques disques de chaque genre, ou une liste toute prête, dans l'ordre voulu, chacun avec sa raison d'être là. */
 import {makeStream, sceneById, type Stream} from "../discovery/discover";
 import {akey} from "../../core/store";
 import type {Album} from "../../core/types";
@@ -26,4 +26,13 @@ export function mixStream(parts: Part[], given: string[] = [], seenOk = true): S
 export function listStream(list: Album[], given: string[] = []): Stream {
   const out = new Set(given), left = list.filter(al => !out.has(akey(al)) && !!out.add(akey(al))), st = {sc: sceneById(left[0]?.sc || "") || sceneById("bossa")!, dec: null, adv: 0, seenOk: true, done: !left.length, give() { /* */ }} as unknown as Stream;
   st.next = async (n = 1) => { const got = left.splice(0, n); if (!left.length) st.done = true; return got; }; return st;
+}
+/** d'abord une liste choisie, puis un autre flux quand elle est finie (préparé seulement à ce moment-là, sans redonner les mêmes) */
+export function thenStream(first: Stream, then: (had: string[]) => Stream): Stream {
+  let cur = first, second = false; const had: string[] = [], st = {...first, done: false} as Stream;
+  st.next = async (n = 1) => {
+    let got = await cur.next(n); if (!got.length && cur.done && !second) { second = true; cur = then(had); got = await cur.next(n); }
+    got.forEach(al => had.push(akey(al))); st.done = second && cur.done; return got;
+  };
+  return st;
 }

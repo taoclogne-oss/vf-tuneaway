@@ -118,14 +118,15 @@ describe("écran Collection", () => {
     st.toggleSide(AL("Timely!!", "Anri"));
     st.setOwnedEdition(AL("Discovery", "Daft Punk"), {id: 5, y: 2014, c: "Europe", label: "Parlophone", catno: "V2940", fmt: "LP"});
     ui.showColl("bib");
-    /* trois sections l'une sous l'autre (plus de 3e niveau de puces), chacune avec son compteur */
+    /* les vinyles d'abord, une seule fois ; puis des sections l'une sous l'autre, chacune avec son compteur */
     const secs = [...V.querySelectorAll<HTMLElement>(".bibsec")].map(s => s.querySelector("h2")!.textContent + " " + s.querySelector("span")!.textContent);
-    expect(secs).toEqual(["Coups de cœur 1", "Mis de côté 1", "Mes vinyles 1"]);
+    expect(secs).toEqual(["Mes vinyles 1", "Coups de cœur 1", "Mis de côté 1"]);
     expect(V.querySelector(".bibchips")).toBeNull();
     expect(V.querySelector(".hlist .hmain > div > b")!.textContent).toBe("Sparkle");
     expect(V.querySelector(".grid3 .am b")!.textContent).toBe("Timely!!");
-    expect(V.querySelector(".lrow > div > span")!.textContent).toBe("Daft Punk · 2014 · Europe · Parlophone");
-    (V.querySelector(".lrow") as HTMLButtonElement).click(); expect(calls.shop[0].t).toBe("Discovery");
+    expect([...V.querySelectorAll(".mv-tx > *")].map(x => x.textContent)).toEqual(["Discovery", "Daft Punk · 1980", "2014 · Europe · Parlophone · V2940"]);   // le disque de devant et son édition
+    expect(V.querySelectorAll(".lrow").length).toBe(0);                                  // la liste n'est plus répétée sous le rayon
+    (V.querySelector(".mv-tx") as HTMLButtonElement).click(); expect(calls.shop[0].t).toBe("Discovery");
     [...V.querySelectorAll<HTMLButtonElement>(".seg.coll button")].find(b => b.textContent!.startsWith("Playlists"))!.click();
     ({ui, V} = await freshColl()); ui.showColl();
     expect(V.querySelector(".seg.coll button.on")!.textContent).toMatch(/^Playlists/);   // mémorisé (ph17:set)

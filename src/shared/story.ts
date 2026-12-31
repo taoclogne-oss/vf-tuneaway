@@ -2,7 +2,7 @@
    Trois étages fixes : le fil en haut, la page au milieu (elle seule défile), ce qu'on entend et les boutons en bas.
    Une page montre un objet, en grand ; il tourne ou s'allume pendant son extrait. */
 import "../features/collection/recap.css";
-import "../features/racines/racines.css";
+import "../features/genres/genres.css";
 import "./story.css";
 import {geoInterpolate} from "d3-geo";
 import {el, btn, svgBtn, link, outArrow, ICON} from "../core/dom";

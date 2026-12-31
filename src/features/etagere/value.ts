@@ -1,5 +1,5 @@
 /* =====================================================================
-   MA COLLECTION (Shop) : combien coûterait au minimum de racheter tes éditions aujourd'hui, et tes disques
+   CE QUE VAUT MON ÉTAGÈRE : combien coûterait au minimum de racheter tes éditions aujourd'hui, et tes disques
    les plus chers / les plus recherchés. Ce n'est PAS une cote : c'est la somme des plus bas prix en vente
    sur Discogs (hors frais de port, prix de moins de 6 h) pour chacune de tes éditions précises.
    ===================================================================== */
