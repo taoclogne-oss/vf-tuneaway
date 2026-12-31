@@ -8,6 +8,7 @@ import {findAny, STALE} from "../../services/data";
 import {sceneById} from "../discovery/discover";
 import {enough, ukey} from "../../core/util";
 import {hearts, owned} from "../../core/store";
+import {front} from "../../core/front";
 import {t as T, tk, tn, nb, quote, fmtDate} from "../../i18n/i18n";
 import {answers, addAnswer, removeAnswer, nextQuestion, answeredToday, questionById, onTastes, openYear, openDay, ofYear, portrait, shortTitle, PORTRAIT_MIN, WHY_MAX, TEXT_MAX, type Answer, type Kind, type Question} from "./tastes";
 import {hear, hush, hearing, onEnded, wake} from "../../shared/clip";
@@ -48,9 +49,8 @@ export function openTastes() {
   if (layer) return;
   const w = el("section", "tq"); w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true"); w.setAttribute("aria-label", T("Mes goûts"));
   (document.getElementById("app") || document.body).appendChild(w); layer = w; const glow = lamp(w, "tq");   // l'écran prend la lumière de la réponse
-  const under = ["views", "mini", "tabs"].map(id => document.getElementById(id)).filter((n): n is HTMLElement => !!n); under.forEach(n => { n.inert = true; });
-  const top = el("header", "tq-top"), kick = el("span", "kick"), body = el("div", "tq-body"), foot = el("div", "tq-foot"); let timer: ReturnType<typeof setTimeout> | undefined, tok = 0;
-  const end = () => { clearTimeout(timer); tok++; hush(); w.remove(); layer = null; under.forEach(n => { n.inert = false; }); document.removeEventListener("keydown", key); };
+  const off = front(w), top = el("header", "tq-top"), kick = el("span", "kick"), body = el("div", "tq-body"), foot = el("div", "tq-foot"); let timer: ReturnType<typeof setTimeout> | undefined, tok = 0;
+  const end = () => { clearTimeout(timer); tok++; hush(); off(); w.remove(); layer = null; document.removeEventListener("keydown", key); };
   const key = (e: KeyboardEvent) => { if (e.key === "Escape" && !sheetIsOpen() && !document.querySelector(".recap")) { e.preventDefault(); end(); } };
   document.addEventListener("keydown", key);
   top.append(kick, svgBtn("ib", ICON.x, T("Fermer"), end)); w.append(top, body, foot);

@@ -12,7 +12,7 @@ import type {Album, Side, Track} from "../../core/types";
 import {sidesOf} from "./sides";
 import {createPreviewEngine, type Engine} from "./engine";
 import {discKey, findVideos, playlistOf} from "../../data/youtube";
-import {dial} from "../../services/net";
+import {dial, retryNow} from "../../services/net";
 import {t as T} from "../../i18n/i18n";
 
 export {sidesOf};
@@ -58,7 +58,7 @@ const firstPlayable = (s: number) => { const side = P.sides[s]; if (!side) retur
 /* ---------- déverrouillage audio (iOS : le son doit naître d'un geste) + craquement superposé ---------- */
 let actx: AudioContext | null = null, crG: GainNode | null = null, crP: StereoPannerNode | null = null, skate = 2;
 export function unlock() {
-  engine.unlock();
+  engine.unlock(); retryNow();
   if (!actx) {
     try {
       const AC = window.AudioContext || (window as unknown as {webkitAudioContext: typeof AudioContext}).webkitAudioContext;

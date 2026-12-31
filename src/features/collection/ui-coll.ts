@@ -10,11 +10,14 @@ import "./coll.css";
 import {light} from "../../app/aura";
 import {el, btn, svgBtn, ICON, cover, openSheet, closeSheet, late, toast, sec, infoNote, emptyState} from "../../core/dom";
 import {side, crates, newCrate, saveCrates, crateLink, toggleInCrate, log, SET, saveSet, onChange, akey,
-  owned, hearts, profile, saveProfile, exportData, checkBackup, importData, type Crate, type SharedCrate} from "../../core/store";
+  owned, hearts, profile, saveProfile, exportData, checkBackup, importData, type Crate, type Heart, type SharedCrate} from "../../core/store";
 import {resolveItem} from "../../services/data";
 import {COUNTRIES} from "../../data/countries";
 import {albumSheet, typoSleeve} from "../../shared/ui-common";
-import {drawHearts} from "../hearts/ui-hearts";
+import {whenQuiet} from "../../shared/quiet";
+import {unroll} from "../../shared/unroll";
+import {when} from "../../shared/when";
+import {heartRow} from "../hearts/ui-hearts";
 import {myProgress, XP_RULES, GRADES, tierOf} from "./progress";
 import {NAV} from "../../app/nav";
 import {slow} from "../../core/util";
@@ -36,8 +39,10 @@ export const cname = (c: string) => countryName(c, CNAME[c === "GB" ? "UK" : c] 
 let V: HTMLElement | null = null, openId: string | null = null;
 let tab: Tab = SET.collTab === "crates" ? "crates" : "bib";
 let shelf: Shelf = "hearts";
+/** les longues listes de cet écran */
+const LONG = {hearts: unroll<Heart>(), side: unroll<Album>(), crate: unroll<Album>()};
 export function mountColl(view: HTMLElement) {
-  V = view; onChange(() => { if (NAV.view() === "coll") showColl(); });
+  V = view; onChange(() => { if (NAV.view() === "coll") whenQuiet(view, () => { if (NAV.view() === "coll") showColl(); }); });
 }
 /** ouvre Collection (t : onglet ; les anciens noms « side » et « hearts » ouvrent la Bibliothèque) */
 export function showColl(t?: string) {
@@ -47,7 +52,7 @@ export function showColl(t?: string) {
     else if (t === "bib" || t === "crates") tab = t;
     openId = null; SET.collTab = tab; saveSet();
   }
-  const view = V, st0 = view.scrollTop; view.textContent = "";
+  const view = V, st0 = view.scrollTop; view.textContent = ""; Object.values(LONG).forEach(l => l.end());
   const h = el("header", "vhead"), tt = el("div"); tt.append(el("h1", "", T("Collection"))); h.appendChild(tt);
   const me = btn("co-me", null, () => NAV.go("prof")); me.setAttribute("aria-label", T("Profil")); me.appendChild(avatar()); h.appendChild(me); view.appendChild(h);
   const seg = el("div", "seg coll");
@@ -148,7 +153,7 @@ export function editProfile(then?: () => void) {
       if (had && had.pseudo !== nm.value.trim()) {
         const bad = c.pseudoError(nm.value);
         try { if (bad) throw new Error(bad); await c.saveMyProfile({pseudo: nm.value}); void import("../community/ui-public").then(m => m.invalidateFeed()).catch(() => { /* le fil se rechargera à sa prochaine ouverture */ }); }
-        catch (e) { if ((e as {status?: number}).status !== 0 || bad) { msg.textContent = (e as Error).message; busy = false; msg.scrollIntoView?.({block: "center"}); return; } }
+        catch (e) { if ((e as {status?: number}).status !== 0 || bad) { msg.textContent = bad || c.whyNot(e); busy = false; msg.scrollIntoView?.({block: "center"}); return; } }
       }
     }
     busy = false;
@@ -167,6 +172,8 @@ export function editProfile(then?: () => void) {
 const BIB_LIMIT: Record<Kept, number> = {hearts: 4, side: 6};
 let openShelf: Kept | null = null;
 type Order = "t" | "a" | "y"; let order: Order = "t";
+/** ce qu'on a tapé dans « Filtrer… » et dans « Nouvelle playlist » : l'écran peut se redessiner, le texte reste */
+let needle = "", draft = "";
 function drawBib(b: HTMLElement) {
   const H = hearts(), L = side(), O = owned();
   /* mes vinyles : le rayon en relief, le disque de devant et son prix ; « Tout voir » donne la liste, les prix, le tri */
@@ -181,30 +188,30 @@ function drawBib(b: HTMLElement) {
   }
   const head = (id: Kept, title: string, n: number) => {
     const h = sec("", title, n || null); h.classList.add("bibsec"); h.dataset.shelf = id;
-    if (n > BIB_LIMIT[id]) h.appendChild(btn("lnk", openShelf === id ? T("Réduire") : T("Tout voir"), () => { openShelf = openShelf === id ? null : id; showColl(); }));
+    if (n > BIB_LIMIT[id]) h.appendChild(btn("lnk", openShelf === id ? T("Réduire") : T("Tout voir"), () => { openShelf = openShelf === id ? null : id; needle = ""; showColl(); }));
     b.appendChild(h);
   };
   const cap = <X extends {a: string; year?: number | null; y0?: number | null}>(id: Kept, list: X[]) => openShelf !== id ? list.slice(0, BIB_LIMIT[id]) : order === "a" ? list.slice().sort((x, y) => x.a.localeCompare(y.a, locale(), {sensitivity: "base"})) : order === "y" ? list.slice().sort((x, y) => (x.y0 || x.year || 9999) - (y.y0 || y.year || 9999)) : list;
-  /* section dépliée : trier, et chercher parmi ce qui est affiché */
-  const sorter = (id: Kept, items: () => HTMLElement[]) => {
-    if (openShelf !== id) return;
+  /** une section : ses premiers éléments ; dépliée, tous, avec de quoi trier et chercher dans ce qui est écrit sur les lignes (`words`) */
+  const fill = <X extends {a: string; year?: number | null; y0?: number | null}>(id: Kept, all: X[], box: HTMLElement, words: (x: X) => string, paint: (L: X[], same: string) => void) => {
+    const L = cap(id, all); if (openShelf !== id) { b.appendChild(box); paint(L, ""); return; }
     const row = el("div", "bibtools"), inp = el("input"), seg = el("div", "togs"); inp.type = "search"; inp.placeholder = T("Filtrer…"); inp.setAttribute("aria-label", T("Filtrer cette liste")); inp.autocomplete = "off"; inp.enterKeyHint = "search";
     const plain = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-    inp.addEventListener("input", () => { const q = plain(inp.value.trim()); items().forEach(n => { n.hidden = !!q && !plain(n.textContent || "").includes(q); }); });
+    let known: string[] | null = null; const sift = () => { const q = plain(needle.trim()); if (q) known ||= L.map(x => plain(words(x))); paint(q ? L.filter((_, i) => known![i].includes(q)) : L, order + "|" + q); };
+    inp.value = needle; inp.addEventListener("input", () => { needle = inp.value; sift(); });
     ([["t", T("Récents")], ["a", T("Artiste")], ["y", T("Année")]] as [Order, string][]).forEach(([o, l]) => seg.appendChild(btn("tog" + (order === o ? " on" : ""), l, () => { order = o; showColl(); })));
-    row.append(inp, seg); b.appendChild(row);
+    row.append(inp, seg); b.append(row, box); sift();
   };
   const hint = (txt: string) => b.appendChild(el("p", "empty sm bibhint", txt));
   /* coups de cœur (morceaux) */
   head("hearts", T("Coups de cœur"), H.length);
-  if (H.length) { const box = el("div"); sorter("hearts", () => [...box.querySelectorAll<HTMLElement>(".hrow")]); drawHearts(box, undefined, cap("hearts", H)); b.appendChild(box); }
+  if (H.length) { const box = el("div", "hlist"); fill("hearts", H, box, x => [x.tr?.t, x.t, x.a, when(x.at)].join(" "), (L, same) => LONG.hearts.draw(box, V!, L, heartRow, same)); }
   else hint(T("Pendant l'écoute, touche le cœur à gauche de « Précédent » : le morceau arrive ici."));
   /* mis de côté (disques) */
   head("side", T("Mis de côté"), L.length);
   if (L.length) {
-    const g = el("div", "grid3"); sorter("side", () => [...g.children] as HTMLElement[]);
-    cap("side", L).forEach(it => { const al = it as unknown as Album; const c = btn("acard", null, () => albumSheet(al, {ctx: {kind: "side", ...lbl(tk("Mis de côté"))}})); c.appendChild(cover(al)); const m = el("div", "am"); m.append(el("b", "", al.t), el("span", "", al.a)); c.appendChild(m); g.appendChild(c); });
-    b.appendChild(g);
+    const g = el("div", "grid3"), card = (al: Album) => { const c = btn("acard", null, () => albumSheet(al, {ctx: {kind: "side", ...lbl(tk("Mis de côté"))}})); c.appendChild(cover(al)); const m = el("div", "am"); m.append(el("b", "", al.t), el("span", "", al.a)); c.appendChild(m); return c; };
+    fill("side", L as unknown as Album[], g, x => x.t + " " + x.a, (N, same) => LONG.side.draw(g, V!, N, card, same));
   } else hint(T("Touche le marque-page à droite de « Suivant » sur la platine pour garder un disque ici."));
   b.appendChild(el("div", "bibgap"));
   b.appendChild(infoNote(T("Hors ligne : pochettes et notes oui, l'écoute non."), T("Les pochettes et les notes restent consultables hors ligne. L'écoute, elle, demande du réseau (les extraits ne peuvent pas être stockés).")));
@@ -217,9 +224,9 @@ let jumpTo: Shelf | null = null;
 function drawCrates(b: HTMLElement) {
   const C = crates();
   if (openId) { const c = C.find(x => x.id === openId); if (c) { drawCrate(b, c); return; } openId = null; }
-  const f = el("form", "inrow"), inp = el("input"); inp.placeholder = T("Nouvelle playlist (ex. Jazz dimanche matin)"); inp.maxLength = 40; inp.setAttribute("aria-label", T("Nom de la nouvelle playlist"));
+  const f = el("form", "inrow"), inp = el("input"); inp.placeholder = T("Nouvelle playlist (ex. Jazz dimanche matin)"); inp.maxLength = 40; inp.setAttribute("aria-label", T("Nom de la nouvelle playlist")); inp.value = draft; inp.addEventListener("input", () => { draft = inp.value; });
   const ok = btn("pill cop", T("Créer")); ok.type = "submit"; f.append(inp, ok);
-  f.addEventListener("submit", e => { e.preventDefault(); const n = inp.value.trim(); if (!n) return; newCrate(n); showColl(); }); b.appendChild(f);
+  f.addEventListener("submit", e => { e.preventDefault(); const n = inp.value.trim(); if (!n) return; draft = ""; newCrate(n); showColl(); }); b.appendChild(f);
   if (!C.length) b.appendChild(emptyState({icon: ICON.crate, title: T("Une playlist d'albums, rien qu'à toi"), text: T("Une humeur, un voyage, une soirée… Tu peux l'envoyer à un ami : il reçoit un lien.")}));
   const grid = el("div", "crts"); if (C.length) b.appendChild(grid);
   C.forEach(c => {
@@ -248,12 +255,12 @@ function drawCrate(b: HTMLElement, c: Crate) {
   const del = btn("lnk crt-del", T("Supprimer"), () => { if (!armed) { armed = true; del.textContent = T("Confirmer ?"); return; } const i = crates().indexOf(c); if (i >= 0) crates().splice(i, 1); saveCrates(); openId = null; showColl(); });
   acts.append(play, btn("pill", T("Partager"), () => shareCrate(c))); b.appendChild(acts);
   if (!c.items.length) { b.append(el("p", "empty sm", T("Playlist vide. Sur un disque : bouton « Playlist » → cette playlist.")), del); return; }
-  c.items.forEach(it => {
-    const al = it as unknown as Album, r = el("div", "lrow"), d = el("div"); d.append(el("b", "", al.t), el("span", "", al.a + (al.year ? " · " + al.year : "")));
+  const list = el("div"); b.append(list, del);
+  LONG.crate.draw(list, V!, c.items as unknown as Album[], al => {
+    const r = el("div", "lrow"), d = el("div"); d.append(el("b", "", al.t), el("span", "", al.a + (al.year ? " · " + al.year : "")));
     r.append(cover(al), d, svgBtn("ib", ICON.x, T("Retirer"), e => { e.stopPropagation(); toggleInCrate(c, al); showColl(); }));
-    r.addEventListener("click", () => albumSheet(al)); b.appendChild(r);
-  });
-  b.appendChild(del);
+    r.addEventListener("click", () => albumSheet(al)); return r;
+  }, c.id);
 }
 async function shareCrate(c: Crate) {
   const url = crateLink(c), text = T("Ma playlist « {0} » sur Tuneaway", {0: c.name});
@@ -285,7 +292,7 @@ export async function doExport() {
 export function askImport(text: string) {
   let x: unknown; try { x = JSON.parse(text); } catch (e) { toast(T("Ce fichier n'est pas lisible")); return; }
   const c = checkBackup(x); if (!c.ok) { toast(c.why); return; }
-  const at = String((x as {at?: string}).at || "").slice(0, 10);
+  const on = String((x as {at?: string}).at || "").slice(0, 10), at = isFinite(+new Date(on)) ? on : "";
   const root = el("div", "sh-pad");
   root.append(el("h2", "sh-h", T("Remplacer tes données ?")),
     el("p", "sh-sub", (at ? T("Sauvegarde du {0}", {0: fmtDate(at)}) : T("Sauvegarde")) + " · " + T("{0} éléments. Les données actuelles de ce téléphone seront remplacées (pense à exporter d'abord si besoin).", {0: c.keys.length})));

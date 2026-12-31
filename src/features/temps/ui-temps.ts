@@ -5,6 +5,7 @@
    ===================================================================== */
 import "./temps.css";
 import {btn, cover, el, ICON, sheetIsOpen, svgBtn, toast} from "../../core/dom";
+import {giveBack} from "../../core/front";
 import {SET, saveSet} from "../../core/store";
 import {NAV} from "../../app/nav";
 import {hearNow} from "../../shared/hear";
@@ -26,7 +27,7 @@ export interface TimeHost { wrap: HTMLElement; globe: Globe; /** rend l'Atlas co
 export interface TimeMode { close(): void; go(y: number): void; /** pays touché sur le globe */ land(cc: string): boolean }
 
 export function openTime(host: TimeHost, first?: number | null): TimeMode {
-  const {wrap, globe: G} = host; let y = near(first || Number(SET.year) || 1990), hits = hitsOf(y), cur = 0, dead = false, raf = 0, held = false, rest: ReturnType<typeof setTimeout> | undefined;
+  const {wrap, globe: G} = host, from = document.activeElement as HTMLElement | null; let y = near(first || Number(SET.year) || 1990), hits = hitsOf(y), cur = 0, dead = false, raf = 0, held = false, rest: ReturnType<typeof setTimeout> | undefined;
   const w = el("section", "rtm"); w.setAttribute("role", "dialog"); w.setAttribute("aria-label", T("Remonter le temps"));
   const top = el("header", "rtm-top"), year = el("h1", "rtm-y"), pins = el("div", "rtm-pins"), low = el("div", "rtm-low"), cards = el("div", "rtm-cards"), rule = el("div", "rtm-rule"), play = btn("rtm-play cop", null), title = el("div", "rtm-tt");
   title.append(el("span", "", T("Ce que le monde écoutait en")), year); year.tabIndex = -1; top.append(svgBtn("ib rtm-x", ICON.x, T("Fermer"), () => me.close()), title, play); low.append(cards, rule); w.append(pins, top, low);
@@ -90,7 +91,7 @@ export function openTime(host: TimeHost, first?: number | null): TimeMode {
   const offs = [on("state", paint), on("load", (al: Album) => { const i = hits.findIndex(h => h.al === al); if (i >= 0 && i !== cur) show(i); paint(); })];
   const onKey = (e: KeyboardEvent) => { if (e.key !== "Escape" || sheetIsOpen() || document.querySelector(".layer") || NAV.view() !== "atlas") return; e.preventDefault(); me.close(); };
   const me: TimeMode = {
-    close() { if (dead) return; dead = true; cancelAnimationFrame(raf); clearTimeout(rest); offs.forEach(f => f()); document.removeEventListener("keydown", onKey); w.remove(); wrap.classList.remove("in-time"); host.leave(); },
+    close() { if (dead) return; dead = true; cancelAnimationFrame(raf); clearTimeout(rest); offs.forEach(f => f()); document.removeEventListener("keydown", onKey); w.remove(); wrap.classList.remove("in-time"); host.leave(); giveBack(from); },
     go(a) { slide(a, false); if (near(a) !== y) set(a, false); },
     land(cc) { const i = hits.findIndex((h, j) => h.cc === cc && (hits[cur].cc !== cc || j !== cur)); if (i < 0) return false; start(i); return true; }
   };

@@ -88,7 +88,7 @@ const PAGES: Record<Page, (b: HTMLElement) => void> = {
   discogs(b) { drawDiscogs(b, () => NAV.refresh()); },
   sauvegarde(b) {
     const row = rowIn(b), file = el("input"); file.type = "file"; file.accept = "application/json,.json"; file.hidden = true;
-    file.addEventListener("change", async () => { const f = file.files && file.files[0]; file.value = ""; if (f) askImport(await f.text()); });
+    file.addEventListener("change", () => { const f = file.files && file.files[0]; file.value = ""; if (f) f.text().then(askImport, () => toast(T("Ce fichier n'est pas lisible"))); });
     row(T("Exporter mes données"), T("Un fichier « .json » à garder (Fichiers, iCloud, mail…)."), btn("pill", T("Exporter"), () => void doExport()));
     row(T("Importer une sauvegarde"), T("Remplace les données de ce téléphone par celles du fichier."), btn("pill ghost", T("Importer"), () => file.click()));
     b.append(accountUser() ? infoNote(T("Tes données sont dans ton compte."), T("Collection, playlists, coups de cœur, passeport, profil : tout est gardé dans ton compte, le même sur tous tes appareils. Le fichier exporté reste une sécurité de plus, rien qu'à toi."))

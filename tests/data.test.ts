@@ -134,6 +134,21 @@ describe("Apple en panne : jamais retenu comme « introuvable »", () => {
     const n = seen.length; expect(D.itunesDown()).toBe(true); await expect(D.searchAlbumsAny("z z")).rejects.toBeTruthy(); expect(seen).toHaveLength(n);
     await vi.advanceTimersByTimeAsync(16000); expect(D.itunesDown()).toBe(false);
   });
+  it("les sorties (grosse question) : deux silences de 9 s et on le dit ; un refus, lui, est redemandé ; une réponse lente mais commencée est attendue", async () => {
+    let n = 0, slow = false; const D = await svc(), over = async (ms: number) => { let end = 0; const t = Date.now(); const p = D.recentOf([1], 5).then(r => { end = Date.now() - t; return r.length; }, () => { end = Date.now() - t; return "raté"; }); await vi.advanceTimersByTimeAsync(ms); return [await Promise.race([p, "encore"]), Math.round(end / 1000)]; };
+    vi.stubGlobal("fetch", (_u: string, o: RequestInit) => { n++; return slow ? Promise.resolve({ok: true, json: () => new Promise(r => setTimeout(() => r({results: []}), 11000))}) : new Promise((_ok, ko) => o.signal!.addEventListener("abort", () => ko(new DOMException("trop long", "AbortError")))); });
+    expect(await over(25000)).toEqual(["raté", 19]); expect(n).toBe(2);
+    await vi.advanceTimersByTimeAsync(20000); slow = true; expect(await over(25000)).toEqual([0, 11]);
+    const seen = apple(() => 403); expect((await over(25000))[0]).toBe("raté"); expect(seen).toHaveLength(3);
+  });
+  it("pendant la pause, un geste redemande vraiment : « Réessayer », et les morceaux d'un artiste qu'on ouvre", async () => {
+    let bad: unknown = undefined; const seen = apple(() => bad), D = await svc(), {retryNow} = await import("../src/services/net"), soon = async (f: () => Promise<unknown>) => { let r: unknown = "rien en 14 s"; f().then(x => { r = x; }, () => { r = "raté"; }); for (let i = 0; i < 56 && r === "rien en 14 s"; i++) await vi.advanceTimersByTimeAsync(250); return r; };
+    expect(await soon(() => D.recentOf([1], 5))).toBe("raté"); const n = seen.length; bad = {results: []};
+    expect(await soon(() => D.recentOf([2], 5))).toBe("raté"); expect(seen).toHaveLength(n); expect(D.itunesDown()).toBe(true);   // demandé par l'appli : elle attend
+    expect(await soon(() => D.artistSongs(9))).toEqual([]); expect(seen).toHaveLength(n + 1); expect(D.itunesDown()).toBe(false);
+    bad = undefined; expect(await soon(() => D.recentOf([3], 5))).toBe("raté"); const m = seen.length; bad = {results: []}; expect(D.itunesDown()).toBe(true);
+    retryNow(); expect(await soon(() => D.recentOf([4], 5))).toEqual([]); expect(seen).toHaveLength(m + 1);
+  });
   it("ouverte hors ligne : pas noté comme une panne d'Apple", async () => {
     const D = await svc(), net = vi.spyOn(navigator, "onLine", "get").mockReturnValue(false); expect(D.itunesDown()).toBe(true); net.mockRestore(); expect(D.itunesDown()).toBe(false);
   });

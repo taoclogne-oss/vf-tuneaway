@@ -4,6 +4,7 @@
    sur Discogs (hors frais de port, prix de moins de 6 h) pour chacune de tes éditions précises.
    ===================================================================== */
 import {owned, editionOf, type VinylEdition} from "../../core/store";
+import {rests} from "../../services/net";
 import {price, release, priceCached, releaseCached, type Price, type ReleaseInfo} from "../../services/discogs";
 import type {Album} from "../../core/types";
 
@@ -32,7 +33,7 @@ export const missing = (items: ShelfItem[]) => items.filter(x => x.ed && (!x.p |
 /* ---------- la file des prix ----------
    Le rayon de la Collection, la page « Mes vinyles » et son bouton « Mettre à jour » veulent les mêmes prix : une seule file, une demande à la fois.
    Chacun est prévenu à chaque réponse, même arrivé en cours de route. */
-/** `most` : combien de prix au plus ; `full` : la fiche de l'édition aussi (combien la veulent), et on insiste si Discogs se tait */
+/** `most` : combien de prix au plus ; `full` : la fiche de l'édition aussi (combien la veulent) */
 export interface Asker { alive(): boolean; step(): void; most?: number; full?: boolean }
 const askers = new Map<Asker, number>(); let run: Promise<boolean> | null = null;
 /** des prix sont en train d'arriver */
@@ -52,12 +53,12 @@ export function askPrices(a: Asker): Promise<boolean> {
   askers.set(a, a.most ?? Infinity);
   return run ||= (async () => {
     await null;                                                                     // rien à demander : elle finirait avant d'être notée dans `run`, et plus aucune ne partirait
-    const tried = new Set<string>(); let mute = 0;
+    const tried = new Set<string>();
     try {
       for (;;) {
         const wait = [...askers].filter(([x, n]) => n > 0 && x.alive()).map(([x]) => x), full = wait.some(x => x.full), ask = wait.length ? nextAsk(full, tried) : null;
         if (!ask) return true;
-        try { await ask(); mute = 0; } catch (e) { if (++mute >= (full ? 3 : 1)) return false; }
+        try { await ask(); } catch (e) { if (rests.discogs.on()) return false; }          // une édition retirée de Discogs n'arrête pas les suivantes ; Discogs muet, si
         askers.forEach((n, x) => { if (!x.alive()) { askers.delete(x); return; } askers.set(x, n - 1); x.step(); });
       }
     } finally { askers.clear(); run = null; }

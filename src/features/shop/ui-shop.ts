@@ -15,6 +15,7 @@ import {el, btn, svgBtn, link, outArrow, ICON, cover, toast, eur, sec, openSheet
 import {searchAlbumsAny, findAny} from "../../services/data";
 import {amazonTag, amazonUrl, shopAff} from "../money/money";
 import {mbAlbum} from "../../services/liner";
+import {rests} from "../../services/net";
 import {versions, price, priceCached, release, classify, byBarcode, searchEditions, otherFormats, pressedCached, sellUrl, shopTerm, CAT, SHOPS, SHOP_KIND, type ClassedEdition, type Cat, type ShopKind, type Price, type BarcodeHit} from "../../services/discogs";
 import {eanOk, digits, startCamera, type CameraScan, type CamError, releaseCamera} from "./scanner";
 import {isOwned, toggleOwned, isWanted, toggleWanted, wanted, setTarget, onChange, akey, SET, saveSet, side, hearts, viewed, markViewed, recent, log,
@@ -22,6 +23,8 @@ import {isOwned, toggleOwned, isWanted, toggleWanted, wanted, setTarget, onChang
 import {checkAlerts, unseenAlerts, markAlertsSeen} from "./alerts";
 import {P} from "../platine/player";
 import {albumSheet} from "../../shared/ui-common";
+import {whenQuiet} from "../../shared/quiet";
+import {unroll} from "../../shared/unroll";
 import {poster, foot, round, COP, text, clip, jpg, shareFile, drawable, loadPic, INK, MUT, FILL} from "../../shared/poster";
 import {enough, slow} from "../../core/util";
 import {kinds, nextToAsk, cheapest, traits, flat, place, type Kind, type Offer} from "./offers";
@@ -51,7 +54,7 @@ let V: HTMLElement | null = null, curAl: Album | null = null;
 export const ALERT_FIRST_CHECK_MS = 6000;
 export function mountShop(view: HTMLElement) {
   V = view;
-  onChange(w => { if (w === "vinyl" && NAV.view() === "shop" && !curAl) { const y = view.scrollTop; renderShop(); view.scrollTop = y; } });
+  onChange(w => { if (w === "vinyl") redraw(); });
   setTimeout(() => runChecks(false), ALERT_FIRST_CHECK_MS);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") runChecks(false); });
   updateBadges();
@@ -65,8 +68,13 @@ export async function runChecks(force: boolean) {
     const first = unseenAlerts()[0];
     toast(hits.length > 1 ? T("{0} alertes dans ta wishlist vinyle", {0: hits.length}) : first ? alertText(first) : T("Alerte dans ta wishlist vinyle"));
   }
-  if (NAV.view() === "shop" && !curAl && tabNow() === "wish") renderShop();
+  if (tabNow() === "wish") redraw();
   return hits;
+}
+/** l'accueil a changé tout seul : à la même hauteur, et jamais sous les doigts de quelqu'un qui écrit */
+function redraw() {
+  const view = V, here = () => !!view && NAV.view() === "shop" && !curAl; if (!view || !here()) return;
+  whenQuiet(view, () => { if (!here()) return; const y = view.scrollTop; renderShop(); view.scrollTop = y; });
 }
 const alertText = (it: Wanted) => it.hit!.kind === "price" ? T("Alerte : {0} dès {1}", {0: it.t, 1: eur(it.hit!.low!)}) + (it.target ? T(" (prix visé {0})", {0: eur(it.target)}) : "") : T("Remis en vente : {0}", {0: it.t}) + (it.hit!.low != null ? T(" dès {0}", {0: eur(it.hit!.low)}) : "");
 /** pastille sur l'onglet Shop (alertes non vues) */
@@ -134,23 +142,24 @@ function drawCompare(body: HTMLElement) {
     if (songs.length) { res.appendChild(sec("", T("Titres"))); songs.forEach(x => { const r = btn("lrow", null, () => { keepTop(); showShop(x.al); }); r.append(cover(x.al), row2(x.t, x.a + " · " + x.al.t)); res.appendChild(r); }); }
   };
   let tm: ReturnType<typeof setTimeout> | undefined, tok = 0;
-  inp.addEventListener("input", () => {
-    clearTimeout(tm);
+  const look = (ms: number) => {
+    const q = inp.value.trim(), my = ++tok; clearTimeout(tm); LAST = {q, list: null, top: 0};
     tm = setTimeout(async () => {
-      const q = inp.value.trim(), my = ++tok; res.textContent = ""; LAST = {q, list: null, top: 0}; if (!enough(q)) return;
+      res.textContent = ""; if (!enough(q)) return;
       res.appendChild(el("p", "muted", T("Recherche…")));
       let web: WebFound | null = null, list: Album[] | null = null;
       const w = findAll(q).then(d => { web = d; if (my !== tok) return; if (LAST.q === q) LAST.web = d; if (d.artists.length || d.tracks.length) show(list, d); }, () => {});
       try { list = await searchAny(q); } catch (e) { await w; if (my !== tok) return; list = web ? (web as WebFound).albums : null; if (!list) { res.replaceChildren(el("p", "muted", T("Recherche impossible pour l'instant (réseau ?)."))); return; } }
       if (my !== tok) return; if (LAST.q === q && list.length) LAST.list = list; show(list, web);
-    }, SEARCH_DEBOUNCE_MS);
-  });
+    }, ms);
+  };
+  inp.addEventListener("input", () => look(SEARCH_DEBOUNCE_MS));
   inp.addEventListener("keydown", e => { if (e.key === "Enter") inp.blur(); });
   /* raccourcis tirés de TES listes (rien d'inventé) : masqués pendant une recherche */
   const quick = el("div", "shop-quick"); body.appendChild(quick);
   const mode = () => { quick.hidden = inp.value.trim().length >= 2; wipe.hidden = !inp.value; };
   inp.addEventListener("input", mode);
-  if (LAST.list) { inp.value = LAST.q; show(LAST.list, LAST.web || null); }
+  inp.value = LAST.q; if (LAST.list) show(LAST.list, LAST.web || null); else if (LAST.q) look(0);   // quittée avant la réponse : la recherche reprend
   mode();
   /* les sorties, en grand : c'est ce qu'un collectionneur vient voir en premier */
   quick.appendChild(newsStrip(topFam(), () => toTab("news")));
@@ -291,7 +300,7 @@ function drawHit(card: HTMLElement, h: BarcodeHit) {
 
 /** « il y a 5 min », « il y a 3 h », « il y a 2 j » */
 export const ago = (t: number, now = Date.now()) => { const m = Math.max(0, Math.round((now - t) / 60000)); return m < 1 ? T("à l'instant") : m < 60 ? T("il y a {0} min", {0: m}) : m < 1440 ? T("il y a {0} h", {0: Math.round(m / 60)}) : T("il y a {0} j", {0: Math.round(m / 1440)}); };
-const WISHQ: ListQ = {q: "", found: null};
+const WISHQ: ListQ = {q: "", found: null}, WISHES = unroll<Wanted>();
 function drawWish(body: HTMLElement) {
   const imp = btn("big ghost", null, () => importSheet("wish")), acts = [imp]; imp.innerHTML = ICON.plus + "<span>" + T("Importer une liste") + "</span>";
   if (wanted().length) { const share = btn("big ghost wshare", null, () => shareWishSheet()); share.innerHTML = ICON.share + "<span>" + T("Partager ma wishlist") + "</span>"; acts.push(share); }
@@ -306,21 +315,22 @@ function wishRows(body: HTMLElement, q: string) {
     const now = btn("pill", T("Vérifier maintenant"), async () => { now.disabled = true; now.textContent = T("Vérification…"); await runChecks(true); if (now.isConnected) { now.disabled = false; now.textContent = T("Vérifier maintenant"); } });
     head.appendChild(now); body.appendChild(head);
   }
-  W.forEach(it => {
-    const al = it as unknown as Album, ed = editionOf(it), alert = it.hit, last = it.last;
-    const r = el("div", "wrow" + (alert && !alert.seen ? " alert" : "")), c = myCover(al, true), d = row2(al.t, al.a + (ed ? " · " + editionLine(ed) : ""));
+  const list = el("div"), fresh = new Set(W.filter(x => x.hit && !x.hit.seen));   // relevées avant d'être marquées comme vues, plus bas
+  const row = (it: Wanted) => {
+    const al = it as unknown as Album, ed = editionOf(it), alert = it.hit, last = it.last, now = fresh.has(it), two = document.createDocumentFragment();
+    const r = el("div", "wrow" + (now ? " alert" : "")), c = myCover(al, true), d = row2(al.t, al.a + (ed ? " · " + editionLine(ed) : ""));
     const ti = el("input", "tgt"); ti.type = "number"; ti.inputMode = "decimal"; ti.step = "0.5"; ti.min = "0"; ti.placeholder = T("Prix visé €"); ti.setAttribute("aria-label", T("Prix visé"));
     if (it.target) ti.value = String(it.target);
     ti.addEventListener("change", () => setTarget(al, parseFloat(ti.value)));
     c.addEventListener("click", () => showShop(al)); d.addEventListener("click", () => showShop(al));
-    r.append(c, d, ti); body.appendChild(r);
+    r.append(c, d, ti); two.appendChild(r);
     /* ligne d'état : alerte, dernier prix vu, « prévenir si remis en vente » — ou choisir l'édition */
     const st = el("div", "wstate");
     const pr = pressedCached(al.a, al.t);
     if (pr && !pr.vinyl && pr.formats.length) st.appendChild(el("span", "wchip", noVinylText(pr.formats)));
     else if (!ed) st.appendChild(btn("lnk", T("Choisis l'édition pour activer les alertes ›"), () => showShop(al)));
     else {
-      if (alert) st.appendChild(el("span", "wchip " + alert.kind, alert.kind === "price" ? T("Sous ton prix visé") + (alert.seen ? "" : T(" · nouveau")) : T("De nouveau en vente") + (alert.seen ? "" : T(" · nouveau"))));
+      if (alert) st.appendChild(el("span", "wchip " + alert.kind, (alert.kind === "price" ? T("Sous ton prix visé") : T("De nouveau en vente")) + (now ? T(" · nouveau") : "")));
       /* prix Discogs de moins de 6 h seulement (conditions Discogs) : plus vieux, on n'affiche plus le montant */
       const pc = priceCached(ed.id);
       st.appendChild(el("span", "wprice", pc ? (pc.low != null && pc.n > 0 ? T("dès {0} · {1} en vente", {0: eur(pc.low), 1: pc.n}) : T("aucune en vente")) : last ? T("prix à revérifier") : T("prix pas encore vérifié")));
@@ -329,8 +339,9 @@ function wishRows(body: HTMLElement, q: string) {
       });
       st.appendChild(rs);
     }
-    body.appendChild(st);
-  });
+    two.appendChild(st); return two;
+  };
+  body.appendChild(list); WISHES.draw(list, V!, W, row, q);
   body.appendChild(withDgsLink(el("p", "attr"), T("Prix : Data provided by Discogs."), "https://www.discogs.com/"));
   /* elles sont affichées : elles ne sont plus « nouvelles » (l'étiquette reste jusqu'au prochain affichage) */
   markAlertsSeen(); updateBadges();
@@ -498,7 +509,7 @@ async function renderAlbum(al: Album) {
     budget += more; if (running) return; running = true;
     while (budget > 0) {
       const v = nextToAsk(ks, open, asked, home?.id); if (!v) break; budget--; asked.add(v.id); busy = v.id; cell(v.id);
-      try { const p = await price(v.id); known.set(v.id, p); checked++; } catch (e) { /* ce prix-là manque : on passe au suivant */ }
+      try { const p = await price(v.id); known.set(v.id, p); checked++; } catch (e) { if (rests.discogs.on()) budget = 0; }   // ce prix-là manque : au suivant, sauf si Discogs ne répond plus
       if (!eds.isConnected) return; busy = null; cell(v.id); tile(ks.find(k => k.id === v.cat)!); crown();
     }
     running = false; over = true; ks.forEach(tile); crown();

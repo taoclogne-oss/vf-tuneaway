@@ -11,7 +11,7 @@
 const CONFIG = {source: typeof location !== "undefined" && new URLSearchParams(location.search).has("mock") ? "mock" : "itunes", cacheDays: 7, timeoutMs: 6000};
 import {rng, hashStr, wait, ukey, bareTitle, tkey, enough} from "../core/util";
 import {t as T} from "../i18n/i18n";
-import {fetchT} from "./net";
+import {fetchT, rests} from "./net";
 import {SELECTION_APPLE} from "../data/selection-apple";
 import {WORLD_ARTISTS} from "../data/artistes";
 import {ARTISTS} from "../data/artists";
@@ -66,33 +66,36 @@ export function bump(tag, prio = -1) { let n = 0; lim.queue.forEach(j => { if (j
 export const STALE = "remplacée";
 function drop(tag) { const L = lim.queue.filter(j => j.tag === tag); lim.queue = lim.queue.filter(j => j.tag !== tag); L.forEach(j => j.rej(new Error(STALE))); }
 
-/* ---------- Apple ne répond pas : on arrête d'insister un moment (15 s, puis 30 s, 1 min, 2 min), sans jamais le retenir d'une ouverture à l'autre ---------- */
+/* ---------- Apple ne répond pas : on arrête d'insister un moment (net.ts) ---------- */
 export const net = {err: ""};
-const down = {until: 0, n: 0};
+const rest = rests.apple;
 try { localStorage.removeItem("vb8:itdown"); } catch (e) { /* ancien repère de panne (12 h) : supprimé avec Deezer */ }
-const markDown = () => { if (offline() || Date.now() < down.until) return; down.until = Date.now() + Math.min(120000, 15000 * 2 ** down.n++); };
-export const itunesDown = () => offline() || Date.now() < down.until;
+const markDown = () => { if (!offline()) rest.fail(); };
+export const itunesDown = () => offline() || rest.on();
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-async function viaFetch(url, ms) {
-  const ac = typeof AbortController !== "undefined" ? new AbortController() : null, to = setTimeout(() => ac && ac.abort(), ms);
-  try { const r = await fetch(url, {mode: "cors", signal: ac ? ac.signal : undefined}); if (!r.ok) throw new Error("http " + r.status); return await r.json(); } finally { clearTimeout(to); }
+/** ms = le temps de tout recevoir ; mute = sans le moindre début de réponse au bout de ce temps, on n'attend pas la fin */
+async function viaFetch(url, ms, mute = ms) {
+  const ac = typeof AbortController !== "undefined" ? new AbortController() : null, stop = () => ac && ac.abort(), all = setTimeout(stop, ms), head = setTimeout(stop, mute);
+  try { const r = await fetch(url, {mode: "cors", signal: ac ? ac.signal : undefined}); clearTimeout(head); if (!r.ok) throw new Error("http " + r.status); return await r.json(); } finally { clearTimeout(all); clearTimeout(head); }
 }
-/** une question à Apple ; il refuse parfois une demande au hasard : 3 essais espacés, chacun compté dans la limite */
+/** les grosses questions (ms) : Apple met 3 à 6 s avant de commencer à répondre */
+const MUTE_MS = 9000;
+/** une question à Apple ; il refuse parfois une demande au hasard : 3 essais espacés, chacun compté dans la limite. Une grosse question restée deux fois sans réponse n'est pas reposée. */
 async function ask(path, prio = 0, tag = "", asked = false, ms = 0) {
-  /* asked = la personne vient de taper une recherche : essayé même pendant la pause qui suit un refus */
+  /* asked = la personne vient de taper une recherche ou d'ouvrir une page : essayé même pendant la pause qui suit un refus */
   const paused = () => offline() || !asked && itunesDown();
   if (paused()) throw new Error(net.err || "apple");
-  const url = "https://itunes.apple.com/" + path; let last;
+  const url = "https://itunes.apple.com/" + path; let last, mute = 0;
   for (let k = 0; k < 3; k++) {
-    try { const d = await limited(() => k < 2 || ms ? viaFetch(url, ms || (k ? 6000 : 4000)) : jsonp(url), prio, tag); net.err = ""; down.n = 0; down.until = 0; return d; }
-    catch (e) { last = e; if (e && e.message === STALE) throw e; net.err = String(e && e.message || e); if (paused()) break; if (k < 2) await sleep(k ? 1500 : 500); }
+    try { const d = await limited(() => k < 2 || ms ? ms ? viaFetch(url, ms, MUTE_MS) : viaFetch(url, k ? 6000 : 4000) : jsonp(url), prio, tag); net.err = ""; rest.ok(); return d; }
+    catch (e) { last = e; if (e && e.message === STALE) throw e; net.err = String(e && e.message || e); if (paused() || ms && e && e.name === "AbortError" && mute++) break; if (k < 2) await sleep(k ? 1500 : 500); }
   }
   markDown(); throw last;
 }
 /** « Tester la connexion » (Réglages › Écoute) */
 export async function probe() {
   const out = [], t = performance.now();
-  try { const d = await limited(() => viaFetch("https://itunes.apple.com/search?term=jack+johnson&entity=song&limit=1&country=FR", 6000), NOW - 1, "probe"); down.n = 0; down.until = 0; out.push(["Apple Music", T("ok ({0} résultat, {1} ms)", {0: d.resultCount || 0, 1: Math.round(performance.now() - t)}), true]); } catch (e) { out.push(["Apple Music", T("échec : {0}", {0: e && e.message}), false]); }
+  try { const d = await limited(() => viaFetch("https://itunes.apple.com/search?term=jack+johnson&entity=song&limit=1&country=FR", 6000), NOW - 1, "probe"); rest.ok(); out.push(["Apple Music", T("ok ({0} résultat, {1} ms)", {0: d.resultCount || 0, 1: Math.round(performance.now() - t)}), true]); } catch (e) { out.push(["Apple Music", T("échec : {0}", {0: e && e.message}), false]); }
   try { await fetch("https://is1-ssl.mzstatic.com/image/thumb/Music/v4/00/00/00/00000000-0000-0000-0000-000000000000/x.jpg", {mode: "no-cors"}); out.push([T("images Apple"), T("joignables"), true]); } catch (e) { out.push([T("images Apple"), T("échec : {0}", {0: e && e.message}), false]); }
   return out;
 }
@@ -370,7 +373,7 @@ export function forgetTracks(al) { const k = "ph17t:" + String(al.id || ""); trM
 const topMem = new Map();
 export function artistSongs(am, limit = 12) {
   if (topMem.has(am)) return topMem.get(am);
-  const p = ask("lookup?id=" + am + "&entity=song&limit=" + limit + "&country=FR", NOW - 1, "top").then(d => rows(d).filter(r => r.wrapperType === "track" && r.trackName).map(r => trackOf(r, "FR")).filter(x => x.al));
+  const p = ask("lookup?id=" + am + "&entity=song&limit=" + limit + "&country=FR", NOW - 1, "top", true).then(d => rows(d).filter(r => r.wrapperType === "track" && r.trackName).map(r => trackOf(r, "FR")).filter(x => x.al));
   topMem.set(am, p); p.catch(() => topMem.delete(am)); return p;
 }
 

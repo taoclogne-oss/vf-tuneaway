@@ -33,7 +33,7 @@ export function drawPass(b: HTMLElement) {
 let paper = "", making = false;
 function needPaper(box: HTMLElement) {
   const put = () => box.style.setProperty("--paper", `url("${paper}")`); if (paper) { put(); return; } if (making) return; making = true;
-  setTimeout(() => { const cv = document.createElement("canvas"); cv.width = 882; cv.height = 1100; const c = cv.getContext("2d"); if (!c) { making = false; return; } drawPaper(c, cv.width, cv.height);
+  setTimeout(() => { const cv = document.createElement("canvas"); cv.width = 882; cv.height = 1100; const c = cv.getContext("2d", {willReadFrequently: true}); if (!c) { making = false; return; } drawPaper(c, cv.width, cv.height);
     cv.toBlob(x => { making = false; if (!x) return; paper = URL.createObjectURL(x); document.querySelectorAll<HTMLElement>(".pb").forEach(p => p.style.setProperty("--paper", `url("${paper}")`)); }, "image/jpeg", .93); }, 0);
 }
 /* ---------- les tampons déjà encrés : redessiner l'écran ne les redessine pas ---------- */

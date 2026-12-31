@@ -7,6 +7,7 @@
    · Le bilan de l'année s'ouvre le 31 décembre (openYear), à partir de 5 réponses dans l'année ; il reste lisible ensuite.
    · Mémoire sur ce téléphone : ph17:tastes.
    ===================================================================== */
+import {isObj, time} from "../../core/clean";
 import {keep, ld, sv} from "../../core/store";
 import {tk} from "../../i18n/i18n";
 import {dayKey} from "../quiz/quiz";
@@ -14,6 +15,7 @@ import {MORE} from "./questions";
 
 /** ce qu'on répond : un morceau, un artiste, un genre de l'Atlas, ou quelques mots */
 export type Kind = "song" | "artist" | "genre" | "text";
+const KINDS: readonly unknown[] = ["song", "artist", "genre", "text"] satisfies Kind[];
 export interface Question { id: string; k: Kind; /** la question */ q: string; /** le titre court, dans le bilan */ s: string }
 const Q = (id: string, k: Kind, q: string, s: string): Question => ({id, k, q, s});
 /* l'ordre compte : les quatre sortes de réponses alternent. On AJOUTE à la fin, on ne change jamais un identifiant. */
@@ -56,8 +58,15 @@ export interface Answer { q: string; at: number; k: Kind; t: string; a?: string;
 interface Mem { list: Answer[] }
 /** relit la mémoire sans jamais planter sur une donnée abîmée */
 export function clean(x: unknown): Mem {
-  const m = (x && typeof x === "object" ? x : {}) as Partial<Mem>;
-  return {list: (Array.isArray(m.list) ? m.list : []).filter(a => a && byId.has(a.q) && typeof a.t === "string" && a.t && Number.isFinite(a.at))};
+  const L: unknown[] = isObj(x) && Array.isArray(x.list) ? x.list : [], list: Answer[] = [];
+  for (const a of L) {
+    if (!isObj(a) || typeof a.t !== "string" || !a.t || !time(a.at)) continue; const q = byId.get(a.q as string); if (!q) continue;
+    const o = {...a}; if (!KINDS.includes(o.k)) o.k = q.k;
+    for (const k of ["a", "g", "why", "cover"]) if (o[k] != null && typeof o[k] !== "string") delete o[k];
+    for (const k of ["am", "dz"]) if (o[k] != null && !Number.isFinite(o[k])) delete o[k];
+    list.push(o as unknown as Answer);
+  }
+  return {list};
 }
 const M: Mem = {list: []}, subs = new Set<() => void>();
 keep("tastes", null, () => { M.list = clean(ld<unknown>("tastes", null)).list; subs.forEach(f => f()); });

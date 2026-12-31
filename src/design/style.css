@@ -18,7 +18,10 @@ svg{display:block}
 i,em{font-style:normal}
 /* caché = caché, quel que soit l'affichage donné par l'écran (le mini-lecteur, lui, s'efface en douceur) */
 [hidden]:not(#mini){display:none!important}
-:focus-visible{outline:2.5px solid var(--cop2);outline-offset:3px}
+/* le cadre du clavier : seulement quand on s'en sert (core/front.ts pose « keys »). Un titre choisi par un script (écran qui s'ouvre) n'en a jamais */
+:focus-visible{outline:none}
+:where(.keys) :focus-visible{outline:2.5px solid var(--cop2);outline-offset:3px}
+:is(h1,h2):focus{outline:none}
 input:focus-visible,textarea:focus-visible{outline:none}
 #app{position:fixed;inset:0;height:100dvh;overflow:hidden}
 

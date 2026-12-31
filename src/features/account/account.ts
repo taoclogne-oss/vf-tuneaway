@@ -11,7 +11,7 @@
    ===================================================================== */
 import type {SupabaseClient} from "@supabase/supabase-js";
 import {SUPABASE_URL, SUPABASE_KEY} from "./config";
-import {putRaw, KEY_PREFIX, ONB, saveOnb, onWrite, exportData} from "../../core/store";
+import {putRaw, replaceRaw, KEY_PREFIX, ONB, saveOnb, onWrite, exportData} from "../../core/store";
 import {mergeData, baseOf, differs, type Base, type Data} from "./merge";
 import {toast} from "../../core/dom";
 import {t as T, getLang, setLang, onLang, isLang} from "../../i18n/i18n";
@@ -188,20 +188,11 @@ async function download(): Promise<{data: Record<string, unknown>; meta: Meta} |
   if (!obj || typeof obj !== "object" || Array.isArray(obj)) throw new Error("copie illisible");
   return {data: obj as Record<string, unknown>, meta: {rev: row.rev, saved_at: row.saved_at, device: row.device}};
 }
-/** met ce téléphone à la version du compte (réglages de l'appareil et reprise de lecture gardés), puis recharge l'app */
+/** met ce téléphone à la version du compte (réglages de l'appareil et reprise de lecture gardés), puis recharge l'app ; si la place manque, rien ne change */
 function applyCopy(d: Data, meta: Meta, dirty: boolean) {
   const mine = (k: string) => k.startsWith(P) && !LOCAL_ONLY.has(k.slice(P.length));
-  const before: [string, string][] = [];
-  for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && mine(k)) before.push([k, localStorage.getItem(k) || ""]); }
-  try {
-    before.forEach(([k]) => { if (!(k in d)) localStorage.removeItem(k); });
-    Object.keys(d).forEach(k => { if (mine(k)) putRaw(k, JSON.stringify(d[k])); });
-  } catch (e) {
-    /* plus de place sur le téléphone : on remet tout comme avant */
-    Object.keys(d).forEach(k => { if (mine(k)) localStorage.removeItem(k); });
-    before.forEach(([k, v]) => { try { localStorage.setItem(k, v); } catch (x) { /* */ } });
-    throw e;
-  }
+  const here: string[] = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && mine(k)) here.push(k); }
+  replaceRaw(Object.fromEntries(Object.entries(d).filter(([k]) => mine(k))), here);
   settled(meta.rev, dirty);
   try { sessionStorage.setItem(RESTORED, "1"); const v = document.querySelector("#views .view.on")?.id.slice(2); if (v) sessionStorage.setItem("ph17auth:vue", v); } catch (e) { /* */ }
   reloadApp();

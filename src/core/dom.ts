@@ -1,6 +1,7 @@
 /* Petits outils d'interface partagés : éléments, icônes, logo, pochettes, feuille, toast. */
 import type {Album} from "./types";
 import {logoImg} from "./logo";
+import {front} from "./front";
 import {t as T, fmtEur} from "../i18n/i18n";
 
 export const $ = (id: string) => document.getElementById(id)!;
@@ -118,7 +119,7 @@ export function cover(al: CoverLike | null | undefined, big?: boolean, cls?: str
 }
 
 /* ---------- feuille (panneau qui monte du bas) ---------- */
-let sheetClose: (() => void) | null = null;
+let sheetClose: (() => void) | null = null, sheetOff: (() => void) | null = null;
 /** prévenu quand la dernière fiche se referme (même si elle en a remplacé une autre : fiche d'un disque ouverte depuis une scène) */
 const sheetClosed = new Set<() => void>();
 export const onSheetClosed = (fn: () => void) => { sheetClosed.add(fn); };
@@ -136,7 +137,8 @@ export function openSheet(node: Node, opts: {tall?: boolean; half?: boolean; fin
   s.classList.remove("moved");
   s.onscroll = () => { s.classList.toggle("moved", s.scrollTop > 3); if (opts.half && s.scrollTop > 30 && s.classList.contains("half")) { s.classList.remove("half"); s.classList.add("tall"); } };   // moved : le contenu s'efface sous la poignée
   /* clear : pas de voile sombre (réglage à voir en direct derrière la fiche, ex. le pressage du disque) */
-  const scrim = $("scrim"); scrim.classList.toggle("clear", !!opts.clear); scrim.classList.add("on"); sheetClose = opts.onClose || null; document.body.classList.add("sheeted");
+  const scrim = $("scrim"), name = kind?.querySelector("h1,h2,h3")?.textContent; scrim.classList.toggle("clear", !!opts.clear); scrim.classList.add("on"); sheetClose = opts.onClose || null; document.body.classList.add("sheeted");
+  if (name) s.setAttribute("aria-label", name); else s.removeAttribute("aria-label"); sheetOff = front(s);
   /* glisser vers le bas pour fermer : la fiche suit le doigt 1:1, le voile s'éclaircit au même rythme ;
      elle se ferme si on la descend assez, OU d'un coup rapide ; vers le haut, elle résiste (élastique) */
   let y0: number | null = null, dy = 0, t0 = 0, h = 1, pid = -1;
@@ -185,7 +187,7 @@ export function sheetDismiss(dy: number, ms: number, h: number) {
 }
 export function closeSheet() {
   const s = $("sheet"); if (!s.classList.contains("on")) return;
-  s.classList.remove("on"); s.setAttribute("aria-hidden", "true"); $("scrim").classList.remove("on"); document.body.classList.remove("sheeted");
+  s.classList.remove("on"); s.setAttribute("aria-hidden", "true"); $("scrim").classList.remove("on"); document.body.classList.remove("sheeted"); sheetOff?.(); sheetOff = null;
   const f = sheetClose; sheetClose = null; if (f) f();
   sheetClosed.forEach(fn => fn());
 }

@@ -28,6 +28,10 @@ describe("Mélangeur : les données", () => {
   it("les couleurs des disques sont toutes différentes", () => { expect(new Set(BASES.map(b => b.c)).size).toBe(BASES.length); });
 });
 describe("Mélangeur : trouver un mélange", () => {
+  it("au hasard, plusieurs fois de suite : on fait le tour des mélanges avant d'en réentendre un", () => {
+    const rich = allMixes().filter(m => m.lines.length >= 5).length; let now = pairKey("rap", "rock"); const seen = new Set<string>(); for (let i = 0; i < 400 && !seen.has(now); i++) { seen.add(now); const m = lucky(now); now = pairKey(m.a, m.b); }
+    expect(rich).toBeGreaterThan(60); expect(seen.size).toBeGreaterThanOrEqual(rich - 1);
+  });
   it("au hasard : bien fourni, jamais celui qu'on vient d'entendre", () => { for (let i = 0; i < 40; i++) { const m = lucky(pairKey("rap", "rock"), () => i / 40); expect(m.lines.length).toBeGreaterThanOrEqual(5); expect(pairKey(m.a, m.b)).not.toBe(pairKey("rap", "rock")); } });
   it("depuis la fiche d'un genre : sa recette s'il est né d'un mélange, sinon le son qui lui ressemble", () => {
     const r = recipe("raprock")!; expect([r.a, r.b].sort()).toEqual(["rap", "rock"]); expect(mixName(r)).toBe("Rap rock"); expect(crateOf(r)).toBe("raprock");

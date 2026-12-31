@@ -101,6 +101,11 @@ describe("sorties : ses artistes", () => {
     const asked = answer(); localStorage.setItem("ph17:heart", JSON.stringify([H("Zebra Trio", 1), H("Yak Yak", 2)])); const {news, kept} = await import("../src/features/sorties/news"), n = await news("mine");
     expect(asked).toHaveLength(2); expect(asked[1]).toContain("sort=recent"); expect(n.L.map(x => x.al.t)).toEqual(["Neuf 72", "Neuf 71"]); expect(kept("mine")!.L).toHaveLength(2); await news("mine"); expect(asked).toHaveLength(2);
   });
+  it("l'accueil du Shop quitté puis rouvert pendant l'attente : la nouvelle rangée montre tout de suite ce qui est déjà arrivé", async () => {
+    answer(); let end!: (n: null) => void; const D = await import("../src/services/data"); vi.spyOn(D, "artistNum").mockImplementation((() => new Promise(r => { end = r; })) as never);   // un artiste inconnu : sa recherche passe après, et traîne
+    localStorage.setItem("ph17:heart", JSON.stringify([H("Zebra Trio", 1), {...H("Tout à fait inconnu", 2), id: ""}])); const {newsStrip} = await import("../src/features/sorties/strip"), put = () => { const s = newsStrip("pop", () => {}); document.body.replaceChildren(s); return s; }, shown = (s: HTMLElement) => vi.waitFor(() => expect(s.querySelectorAll(".so-card")).toHaveLength(1));
+    await shown(put()); await vi.waitFor(() => expect(end).toBeTypeOf("function")); await shown(put()); end(null); document.body.replaceChildren();
+  });
   it("Apple en panne : l'erreur est dite, rien n'est gardé", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => { throw new Error("réseau"); })); const D = await import("../src/services/data"); vi.spyOn(D, "recentOf").mockRejectedValue(new Error("apple")); vi.spyOn(D, "ownersOf").mockResolvedValue([{id: "901", am: 5}]);
     localStorage.setItem("ph17:heart", JSON.stringify([H("Zebra Trio", 1)])); const {news, kept} = await import("../src/features/sorties/news"); await expect(news("mine")).rejects.toThrow(); expect(kept("mine")).toBeNull();

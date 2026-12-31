@@ -9,7 +9,7 @@
    ⚠ Les clés « ph17:… » ne changent JAMAIS : tes données doivent survivre à toutes les versions.
    ===================================================================== */
 import {REFUSED} from "./memory";
-import {cleanCrates, cleanDates, cleanDiscs, cleanExplore, cleanFollows, cleanHearts, cleanLog, cleanOwned, cleanPast, cleanProfile, cleanReviews, cleanSet, cleanSpins, cleanWanted, fill, isObj, refill} from "./clean";
+import {cleanCrates, cleanDates, cleanDiscs, cleanExplore, cleanFollows, cleanHearts, cleanLog, cleanOwned, cleanPast, cleanProfile, cleanResume, cleanReviews, cleanSet, cleanSpins, cleanWanted, fill, isObj, refill} from "./clean";
 import {ukey} from "./util";
 import {t as T} from "../i18n/i18n";
 import type {Album} from "./types";
@@ -37,6 +37,13 @@ export function freeCopies(): boolean {
 /** écrire une donnée importante : si la mémoire est pleine, on fait de la place et on recommence */
 export function putRaw(key: string, v: string): void {
   for (;;) { try { localStorage.setItem(key, v); return; } catch (e) { if (!freeCopies()) throw e; } }
+}
+/** remplacer plusieurs données d'un coup : toutes, ou aucune (sauvegarde importée, copie du compte). `gone` : celles qui s'en vont.
+    On vide d'abord, le nouveau contenu tient souvent dans la place de l'ancien ; si elle manque quand même, tout redevient comme avant. */
+export function replaceRaw(next: Record<string, unknown>, gone: readonly string[] = []): void {
+  const keys = Object.keys(next), was = [...new Set([...gone, ...keys])].map(k => [k, localStorage.getItem(k)] as const);
+  try { was.forEach(([k]) => localStorage.removeItem(k)); keys.forEach(k => putRaw(k, JSON.stringify(next[k]))); }
+  catch (e) { keys.forEach(k => localStorage.removeItem(k)); was.forEach(([k, v]) => { if (v != null) putRaw(k, v); }); throw e; }
 }
 /* ---------- retrouver un disque dans une liste, même de 3 000 vinyles (import) : l'index se refait à la première question qui suit un changement ---------- */
 let turn = 0;
@@ -421,11 +428,11 @@ export function checkBackup(x: unknown): {ok: true; keys: string[]} | {ok: false
   if (LISTS.some(k => b.data![P + k] != null && !Array.isArray(b.data![P + k]))) return {ok: false, why: T("Ce fichier est abîmé : rien n'a été remplacé.")};
   return {ok: true, keys};
 }
-/** remplace tes données par celles de la sauvegarde (clés ph17: seulement) ; l'app se recharge ensuite */
+/** remplace tes données par celles de la sauvegarde (clés ph17: seulement), ou ne touche à rien ; l'app se recharge ensuite */
 export function importData(x: unknown): number {
   const c = checkBackup(x); if (!c.ok) throw new Error(c.why);
   const data = (x as {data: Record<string, unknown>}).data;
-  c.keys.forEach(k => putRaw(k, JSON.stringify(data[k])));
+  try { replaceRaw(Object.fromEntries(c.keys.map(k => [k, data[k]]))); } catch (e) { throw new Error(T("Pas assez de place sur cet appareil : rien n'a été remplacé."), {cause: e}); }
   catchUp(); wrote("*");   // jusqu'au rechargement, rien ne doit réécrire les anciennes listes
   return c.keys.length;
 }
@@ -434,6 +441,6 @@ export function importData(x: unknown): number {
 /** t = position (s) ; d = durée de la piste (s), absente dans les reprises écrites par la v18 */
 export interface Resume { al: Slim & {dzId?: unknown; appleId?: unknown}; i: number; n?: string; t: number; d?: number; side: number; ctx: unknown; queue: Slim[]; at?: number }
 export const RESUME_DAYS = 45;
-export const loadResume = (): Resume | null => { const r = ld<Resume | null>("resume", null); return r && Date.now() - (r.at || 0) < RESUME_DAYS * 864e5 ? r : null; };
+export const loadResume = (): Resume | null => { const r = cleanResume(ld<unknown>("resume", null)); return r && Date.now() - (r.at || 0) < RESUME_DAYS * 864e5 ? r : null; };
 export const saveResume = (r: Resume) => sv("resume", {...r, at: Date.now()});
 export const clearResume = () => { try { localStorage.removeItem(P + "resume"); } catch (e) { /* */ } };

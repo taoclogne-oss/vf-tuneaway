@@ -5,6 +5,7 @@
    « Quel disque ce soir ? » fait tourner le rayon jusqu'à un disque oublié et dit pourquoi (soir.ts). « Je le pose » note que le vrai vinyle tourne.
    Prix : le moins cher en vente sur Discogs pour l'édition précise, moins de 6 h, jamais une cote (value.ts).
    ===================================================================== */
+import {daysAgo} from "../../core/util";
 import "../genres/genres.css";
 import "./etagere.css";
 import {btn, closeSheet, cover, el, emptyState, eur, ICON, sec, svgBtn, toast} from "../../core/dom";
@@ -14,9 +15,11 @@ import {NAV} from "../../app/nav";
 import {lamp} from "../../app/aura";
 import {hear} from "../../shared/hear";
 import {openLayer} from "../../shared/layer";
+import {unroll} from "../../shared/unroll";
 import {albumSheet} from "../../shared/ui-common";
 import {P, on, warmDisc} from "../platine/player";
 import {DISCOGS_GAP_MS, price, priceCached, type Price} from "../../services/discogs";
+import {rests} from "../../services/net";
 import {importSheet} from "../shop/ui-import";
 import {dgsAttrLink, editionLine, hit, listSearch, myCover, playRow, row2, withDgsLink, type ListQ} from "../shop/rows";
 import {calm} from "../genres/disc";
@@ -36,7 +39,7 @@ const ctx = () => ({kind: "shelf", label: T("Mes vinyles")}), ctxOf = () => ({ct
 const months = (m: number) => m >= 12 ? tn(Math.floor(m / 12), "Pas sorti depuis un an", "Pas sorti depuis {n} ans") : tn(m, "Pas sorti depuis un mois", "Pas sorti depuis {n} mois");
 const because = (w: Why) => w.id === "never" ? T("Jamais sorti de l'étagère") : w.id === "asleep" ? months(w.months) : w.id === "birthday" ? T("Il a {n} ans cette année", {n: w.years}) : w.id === "vein" ? T("Comme ce que tu écoutes en ce moment") : T("Pour changer");
 /** « il y a 8 mois », « hier », dans la langue de l'appli */
-function ago(t: number, now = Date.now()) { const f = new Intl.RelativeTimeFormat(locale(), {numeric: "auto"}), d = Math.round((+new Date(new Date(now).toDateString()) - +new Date(new Date(t).toDateString())) / 864e5), m = Math.floor((now - t) / MONTH); return d < 14 ? f.format(-d, "day") : d < 60 ? f.format(-Math.round(d / 7), "week") : m < 12 ? f.format(-m, "month") : f.format(-Math.floor(m / 12), "year"); }
+function ago(t: number, now = Date.now()) { const f = new Intl.RelativeTimeFormat(locale(), {numeric: "auto"}), d = daysAgo(t, now), m = Math.floor((now - t) / MONTH); return d < 14 ? f.format(-d, "day") : d < 60 ? f.format(-Math.round(d / 7), "week") : m < 12 ? f.format(-m, "month") : f.format(-Math.floor(m / 12), "year"); }
 const history = (r: Rec) => r.last ? tn(r.n, "Sorti une fois", "Sorti {n} fois") + " · " + ago(r.last) : T("Jamais sorti");
 
 /* ---------- le prix d'un vinyle ---------- */
@@ -83,9 +86,11 @@ export function vinylShelf(): HTMLElement {
     const e = el("div", "mvy-none"), acts = el("div", "co-ways"); e.append(el("i", "mvy-ghost"), el("b", "", T("Range tes vinyles ici"))); acts.append(btn("pill cop", T("Scanner un vinyle"), () => { SET.shopTab = "scan"; saveSet(); NAV.shop(null); }), btn("pill ghost", T("Importer une liste"), () => importSheet("coll"))); e.appendChild(acts); box.appendChild(e); return box;
   }
   const by = (ORDERS.some(o => o[0] === SET.shelfBy) ? SET.shelfBy : "color") as By, foot = el("div", "mvy-foot"), draw = (wait = false) => { foot.replaceChildren(sumLine(wait), dgsAttrLink("https://www.discogs.com/")); foot.hidden = !own.some(r => cost(r)) && !wait; }, f = front({moved: draw});
-  box.append(f.box, foot); f.set(sorted(own, by)); draw(true); let seen = false;
+  /* « en cours » seulement s'il y a un prix à attendre : sinon le rayon grandissait une seconde à chaque cœur retiré, et la liste sautait sous le doigt */
+  const due = () => !rests.discogs.on() && own.some(r => edOf(r) && !cost(r));
+  box.append(f.box, foot); f.set(sorted(own, by)); draw(due()); let seen = false;
   const alive = () => { if (box.isConnected) { seen = true; return true; } if (seen) f.end(); return !seen; }, watch = setInterval(() => { if (!alive()) clearInterval(watch); }, 1500);
-  setTimeout(() => { if (alive()) void askPrices({alive, step: () => { draw(true); f.again(); }, most: 12}).then(() => { if (alive()) draw(); }); }, 900); return box;
+  setTimeout(() => { if (alive()) void askPrices({alive, step: () => { draw(due()); f.again(); }, most: 12}).then(() => { if (alive()) draw(); }); }, 900); return box;
 }
 
 /* ---------- « Tout voir » ---------- */
@@ -140,17 +145,19 @@ export function openEtagere() {
 
   /* ---------- la liste : chercher, ajouter, importer ---------- */
   const book = el("section", "mvy-list"); let inner: HTMLElement | null = null, q = "", cells: [HTMLElement, Rec<Album>][] = [];
-  const costs = () => cells.forEach(([em, r]) => { const c = isOwned(r.al) ? costText(r) : ""; em.textContent = c; em.hidden = !c; em.classList.toggle("none", lowOf(r) == null); });
-  const rows = () => {
-    if (!inner) return; cells = []; const L = sorted(list(), by).filter(r => hit(r.al, q)); inner.replaceChildren(...L.map(r => {
-      const al = r.al, e = isOwned(al) ? edOf(r) : null, b = btn("lrow", null, () => NAV.shop(al)), c = el("em", "mvy-p"), d = row2(al.t, al.a); d.appendChild(el("small", "", e ? editionLine(e) : isOwned(al) ? T("édition non précisée") : T("Mis de côté"))); if (by === "asleep") d.lastElementChild!.textContent = history(r);
-      b.append(myCover(al), d, c); cells.push([c, r]); return playRow(b, al, ctxOf); })); costs();
+  const tell = ([em, r]: [HTMLElement, Rec<Album>]) => { const c = isOwned(r.al) ? costText(r) : ""; em.textContent = c; em.hidden = !c; em.classList.toggle("none", lowOf(r) == null); }, costs = () => cells.forEach(tell);
+  const line = (r: Rec<Album>) => {
+    const al = r.al, e = isOwned(al) ? edOf(r) : null, b = btn("lrow", null, () => NAV.shop(al)), c = el("em", "mvy-p"), d = row2(al.t, al.a); d.appendChild(el("small", "", e ? editionLine(e) : isOwned(al) ? T("édition non précisée") : T("Mis de côté"))); if (by === "asleep") d.lastElementChild!.textContent = history(r);
+    b.append(myCover(al), d, c); cells.push([c, r]); tell([c, r]); return playRow(b, al, ctxOf);
+  };
+  const roll = unroll<Rec<Album>>(60), rows = () => {
+    if (!inner) return; const L = sorted(list(), by).filter(r => hit(r.al, q)); cells = []; roll.draw(inner, body, L, line, by + "|" + q);
     if (!L.length && !q) inner.appendChild(emptyState({icon: ICON.vinyl, title: T("Aucun vinyle pour l'instant"), text: ""}));
   };
   const imp = btn("big ghost", null, () => importSheet("coll")), scan = btn("big ghost", null, () => { SET.shopTab = "scan"; saveSet(); layer.close(); NAV.shop(null); }); imp.innerHTML = ICON.plus + "<span>" + T("Importer une liste") + "</span>"; scan.innerHTML = ICON.vinyl + "<span>" + T("Scanner un vinyle") + "</span>";
   const redo = () => { ({own, all} = shelfOf()); if (!list().length) { layer.close(); return; } n.textContent = String(list().length); f.set(sorted(list(), by)); value(); rows(); };
   body.append(chips, book, val, hot); drawBy(); f.set(sorted(list(), by)); n.textContent = String(list().length); value();
   listSearch(book, {S: Q, mine: () => owned() as unknown as Album[], draw: (box, s) => { inner = el("div", "olist"); q = s; box.appendChild(inner); rows(); }, open: al => NAV.shop(al), addName: t => T("Ajouter {0} à mes vinyles", {0: t}), add: al => { toggleOwned(al); toast(T("Ajouté à tes vinyles")); }, acts: [imp, scan]});
-  offs.push(onChange(what => { if (what === "vinyl" || what === "side" || what === "heart") redo(); }));
+  offs.push(roll.end, onChange(what => { if (what === "vinyl" || what === "side" || what === "heart") redo(); }));
   void askPrices({alive, step: () => { value(); f.again(); costs(); }, most: 40}).then(() => { if (alive()) priced(); }); value(); requestAnimationFrame(() => h.focus({preventScroll: true}));
 }

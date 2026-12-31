@@ -1,5 +1,6 @@
 import {describe, expect, it, vi} from "vitest";
-import {cleanCrates, cleanDates, cleanDiscs, cleanExplore, cleanFollows, cleanHearts, cleanLog, cleanOwned, cleanPast, cleanProfile, cleanReviews, cleanSet, cleanSpins, cleanWanted} from "../src/core/clean";
+import {cleanCrates, cleanDates, cleanDiscs, cleanExplore, cleanFollows, cleanHearts, cleanLog, cleanOwned, cleanPast, cleanProfile, cleanResume, cleanReviews, cleanSet, cleanSpins, cleanWanted, time} from "../src/core/clean";
+import {when} from "../src/shared/when";
 import {spare} from "../src/core/memory";
 
 /* tout ce qu'une mémoire abîmée peut contenir */
@@ -22,6 +23,17 @@ describe("relire une mémoire abîmée", () => {
     expect(cleanCrates([{id: "c1", name: 4, by: null, items: [AIR, null]}, {name: "sans numéro", items: []}])).toEqual([{id: "c1", name: "", by: "", items: [AIR]}]);
     expect(cleanReviews([{id: "r1", a: "Air", t: "Moon Safari", tr: null, y: 1998, cover: null, al: null, note: 99, text: 5, at: 3, by: null}])[0]).toMatchObject({note: 10, text: "", at: 3});
     const L = {k: "air|moonsafari", t: 5, a: "Air", al: "Moon Safari", cover: null, y: 1998, c: "FR", sc: "frenchtouch", g: null}; expect(cleanLog([L, {...L, t: "hier"}])).toEqual([L]);
+  });
+  it("une date impossible ne s'affiche jamais : elle devient inconnue, ou la ligne s'en va", () => {
+    expect([1e18, -5, 0, NaN, Infinity, "hier", null].map(time)).toEqual([0, 0, 0, 0, 0, 0, 0]); const now = Date.UTC(2026, 11, 31); expect(time(now)).toBe(now);
+    expect(cleanHearts([{...AIR, at: 1e18, tr: null}])[0].at).toBe(0); expect(cleanLog([{k: "a|b", t: 1e18, a: "A", al: "B"}])).toEqual([]); expect(cleanSpins([{k: "a|b", at: 1e18}, {k: "a|b", at: now}])).toEqual([{k: "a|b", at: now}]);
+    expect(when(0)).toBe(""); expect(when(Date.now())).toBe("aujourd'hui"); expect(when(Date.now() - 864e5)).toBe("hier"); expect(when(new Date(2020, 4, 1, 12).getTime())).toMatch(/2020/);
+  });
+  it("une reprise de lecture abîmée n'empêche jamais la platine de répondre", async () => {
+    for (const j of JUNK) expect(cleanResume(j), JSON.stringify(j)).toBeNull(); expect([cleanResume({al: "x", queue: "x"}), cleanResume({al: {a: "Air", t: 5}})]).toEqual([null, null]);
+    const R = {al: {...AIR, dzId: null, appleId: "9", cc: "FR"}, i: 3, n: "Talisman", t: 12.4, d: 29.9, side: 1, ctx: {kind: "radio", st: {sc: "frenchtouch", dec: null}, label: "Découverte", lk: "Découverte · {0}", lv: {0: "French touch"}}, queue: [AIR], at: 8}; expect(cleanResume(R)).toEqual(R); expect(cleanResume({al: AIR, i: 0, t: 0, side: 0, ctx: null, queue: [], at: 8})).toEqual({al: AIR, i: 0, t: 0, side: 0, ctx: null, queue: [], at: 8});
+    expect(cleanResume({...R, i: "x", n: 4, t: -2, d: {}, side: null, ctx: {kind: "radio", st: 4, label: {a: 1}, lk: {}, lv: 4}, queue: "x", at: 1e18})).toEqual({al: R.al, i: 0, t: 0, side: 0, ctx: {st: 4}, queue: [], at: 0});
+    const s = await store({resume: {...R, queue: {a: 1}, at: Date.now()}}); expect(s.loadResume()!.queue).toEqual([]); expect(s.loadResume()!.al.t).toBe("Moon Safari");
   });
   it("l'appli s'ouvre avec une mémoire abîmée partout", async () => {
     const all = Object.fromEntries(["own", "want", "side", "heart", "reviews", "revin", "crates", "log", "follow", "spins", "shopseen", "seen", "explore", "past", "profile", "set", "onboarding", "quiz", "tastes"].map(k => [k, [null, {a: 1}]]));

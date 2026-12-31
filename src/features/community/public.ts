@@ -72,6 +72,12 @@ export async function call<X>(path: string, o: Req = {}): Promise<X> {
   }
   return data as X;
 }
+/** une demande qui rend une liste ; une réponse d'une autre forme (page de maintenance…) = la Communauté ne répond pas */
+export async function rows<X>(path: string, o?: Req): Promise<X[]> {
+  const r = await call<X[]>(path, o); if (!Array.isArray(r)) throw new PubError(pubWhy("", 0, ""), "net", 0); return r;
+}
+/** ce qu'on dit d'un échec : nos phrases, jamais le message technique du navigateur */
+export const whyNot = (e: unknown): string => e instanceof PubError ? e.message : T("Ça n'a pas marché. Réessaie.");
 const q = (v: string) => encodeURIComponent(v);
 
 /** adresse de la photo publique (null si pas de photo ou photo masquée après signalements) */
@@ -107,15 +113,14 @@ export function feed(before?: string, only?: string[]): Promise<PubReview[]> {
   p += me ? "&or=" + q("(hidden.eq.false,user_id.eq." + me + ")") : "&hidden=eq.false";
   if (only) p += "&user_id=in.(" + only.join(",") + ")";
   if (before) p += "&created_at=lt." + q(before);
-  return call<PubReview[]>(p);
+  return rows<PubReview>(p);
 }
 export async function getProfile(id: string): Promise<PubProfile | null> {
-  const r = await call<PubProfile[]>("/rest/v1/pub_profiles?select=" + PROF + "&id=eq." + q(id) + "&limit=1");
-  return r && r[0] || null;
+  return (await rows<PubProfile>("/rest/v1/pub_profiles?select=" + PROF + "&id=eq." + q(id) + "&limit=1"))[0] || null;
 }
 export function reviewsOf(id: string): Promise<PubReview[]> {
   const mine = id === myId();
-  return call<PubReview[]>("/rest/v1/pub_reviews?select=" + REV + "&user_id=eq." + q(id) + (mine ? "" : "&hidden=eq.false") + "&order=created_at.desc&limit=60");
+  return rows<PubReview>("/rest/v1/pub_reviews?select=" + REV + "&user_id=eq." + q(id) + (mine ? "" : "&hidden=eq.false") + "&order=created_at.desc&limit=60");
 }
 
 /* ---------- mon profil public ---------- */
@@ -151,10 +156,10 @@ export async function saveMyProfile(x: {pseudo?: string; grade?: string; grade_i
   if (x.variety !== undefined) body.variety = Math.max(0, Math.min(100, Math.round(x.variety)));
   if (x.photo_v !== undefined) body.photo_v = x.photo_v;
   const had = await myProfile();
-  const rows = had
-    ? await call<PubProfile[]>("/rest/v1/pub_profiles?id=eq." + q(id) + "&select=" + PROF, {method: "PATCH", body, auth: true, prefer: "return=representation"})
-    : await call<PubProfile[]>("/rest/v1/pub_profiles?select=" + PROF, {method: "POST", body: {id, ...body}, auth: true, prefer: "return=representation"});
-  const p = rows && rows[0]; if (!p) throw new PubError(pubWhy("", 500, ""), "", 500);
+  const got = had
+    ? await rows<PubProfile>("/rest/v1/pub_profiles?id=eq." + q(id) + "&select=" + PROF, {method: "PATCH", body, auth: true, prefer: "return=representation"})
+    : await rows<PubProfile>("/rest/v1/pub_profiles?select=" + PROF, {method: "POST", body: {id, ...body}, auth: true, prefer: "return=representation"});
+  const p = got[0]; if (!p) throw new PubError(pubWhy("", 500, ""), "", 500);
   mine = {uid: id, p}; return p;
 }
 /** mon grade a monté : mes avis déjà publiés doivent montrer le nouveau. Jamais vers le bas (un téléphone neuf, pas encore resynchronisé, effacerait un vrai grade). */
@@ -212,11 +217,11 @@ export async function publish(r: Review, by?: {grade: string; gi: number; v: num
   const id = myId(); if (!id) throw new PubError(T("Connecte-toi pour continuer."), "auth", 401);
   if (by) { try { await saveMyProfile({grade: by.grade, grade_i: by.gi, variety: by.v}); } catch (e) { /* le grade attendra */ } }
   const key = itemKey(r), row = rowOf(r);
-  const old = await call<{id: string}[]>("/rest/v1/pub_reviews?select=id&user_id=eq." + q(id) + "&item_key=eq." + q(key) + "&limit=1", {auth: true});
-  const got = old && old[0]
-    ? await call<PubReview[]>("/rest/v1/pub_reviews?id=eq." + q(old[0].id) + "&select=" + REV, {method: "PATCH", body: row, auth: true, prefer: "return=representation"})
-    : await call<PubReview[]>("/rest/v1/pub_reviews?select=" + REV, {method: "POST", body: {...row, user_id: id, item_key: key}, auth: true, prefer: "return=representation"});
-  const p = got && got[0]; if (!p) throw new PubError(pubWhy("", 500, ""), "", 500);
+  const old = await rows<{id: string}>("/rest/v1/pub_reviews?select=id&user_id=eq." + q(id) + "&item_key=eq." + q(key) + "&limit=1", {auth: true});
+  const got = old[0]
+    ? await rows<PubReview>("/rest/v1/pub_reviews?id=eq." + q(old[0].id) + "&select=" + REV, {method: "PATCH", body: row, auth: true, prefer: "return=representation"})
+    : await rows<PubReview>("/rest/v1/pub_reviews?select=" + REV, {method: "POST", body: {...row, user_id: id, item_key: key}, auth: true, prefer: "return=representation"});
+  const p = got[0]; if (!p) throw new PubError(pubWhy("", 500, ""), "", 500);
   return p;
 }
 /** retire de la Communauté (l'avis reste sur le téléphone) */
@@ -241,8 +246,8 @@ export async function block(uid: string): Promise<void> {
 }
 export const unblock = (uid: string) => call<void>("/rest/v1/pub_blocks?blocked=eq." + q(uid), {method: "DELETE", auth: true});
 export async function myBlocks(): Promise<PubProfile[]> {
-  const r = await call<{blocked: string; p: PubProfile | null}[]>("/rest/v1/pub_blocks?select=blocked,p:pub_profiles(" + PROF + ")&order=created_at.desc", {auth: true});
-  return (r || []).map(x => x.p || {id: x.blocked, pseudo: "?", photo_v: null, photo_hidden: false, grade: null, grade_i: 0, variety: 0});
+  const r = await rows<{blocked: string; p: PubProfile | null}>("/rest/v1/pub_blocks?select=blocked,p:pub_profiles(" + PROF + ")&order=created_at.desc", {auth: true});
+  return r.map(x => x.p || {id: x.blocked, pseudo: "?", photo_v: null, photo_hidden: false, grade: null, grade_i: 0, variety: 0});
 }
 
 /* ---------- modération (Tao) ---------- */
@@ -250,11 +255,11 @@ let admin: {uid: string; on: boolean} | null = null;
 export async function isAdmin(): Promise<boolean> {
   const id = myId(); if (!id) return false;
   if (admin && admin.uid === id) return admin.on;
-  try { const r = await call<{user_id: string}[]>("/rest/v1/pub_admins?select=user_id", {auth: true}); admin = {uid: id, on: !!(r && r.length)}; }
+  try { admin = {uid: id, on: (await rows("/rest/v1/pub_admins?select=user_id", {auth: true})).length > 0}; }
   catch (e) { return false; }
   return admin.on;
 }
-export const modQueue = () => call<ModItem[]>("/rest/v1/rpc/mod_queue", {method: "POST", body: {}, auth: true});
+export const modQueue = () => rows<ModItem>("/rest/v1/rpc/mod_queue", {method: "POST", body: {}, auth: true});
 export const modSetHidden = (kind: "review" | "profile", target: string, hide: boolean) => call<void>("/rest/v1/rpc/mod_set_hidden", {method: "POST", body: {kind, target, hide}, auth: true});
 export const modDelete = (target: string) => call<void>("/rest/v1/rpc/mod_delete_review", {method: "POST", body: {target}, auth: true});
 
@@ -277,10 +282,10 @@ export function likesOf(id: string): Promise<Likes | null> {
 async function fetchLikes(b: {ids: string[]}) {
   if (batch === b) batch = null;
   try {
-    const rows = await call<{review_id: string; user_id: string}[]>("/rest/v1/pub_likes?select=review_id,user_id&review_id=in.(" + b.ids.join(",") + ")");
+    const all = await rows<{review_id: string; user_id: string}>("/rest/v1/pub_likes?select=review_id,user_id&review_id=in.(" + b.ids.join(",") + ")");
     const me = myId();
     b.ids.forEach(i => LK.set(i, {n: 0, mine: false}));
-    (rows || []).forEach(r => { const x = LK.get(r.review_id); if (!x) return; x.n++; if (me && r.user_id === me) x.mine = true; });
+    all.forEach(r => { const x = LK.get(r.review_id); if (!x) return; x.n++; if (me && r.user_id === me) x.mine = true; });
   } catch (e) { if (e instanceof PubError && e.status !== 0) likesOff = true; }
 }
 /** donner (on = vrai) ou retirer son cœur ; renvoie le nouvel état */

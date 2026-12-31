@@ -50,9 +50,11 @@ export function baseFor(genre: string): string | null {
 }
 /** la recette d'un genre né d'un mélange connu : « Rap rock » → rap et rock */
 export const recipe = (genre: string): Mix | null => allMixes().find(m => m.genre === genre) || null;
-/** au hasard : un mélange bien fourni, différent de celui qu'on a ; `rnd` pour les tests */
+/** au hasard : un mélange bien fourni, jamais celui qu'on a ni un déjà sorti (on fait le tour d'abord) ; `rnd` pour les tests */
+const drawn = new Set<string>();
 export function lucky(now: string, rnd: () => number = Math.random): Mix {
-  const pool = allMixes().filter(m => m.lines.length >= 5 && key(m.a, m.b) !== now); return pool[Math.floor(rnd() * pool.length)] || allMixes()[0];
+  const rich = allMixes().filter(m => m.lines.length >= 5), left = () => rich.filter(m => key(m.a, m.b) !== now && !drawn.has(key(m.a, m.b))); let pool = left(); if (!pool.length) { drawn.clear(); pool = left(); }
+  const m = pool[Math.floor(rnd() * pool.length)] || rich[0]; drawn.add(now).add(key(m.a, m.b)); return m;
 }
 export const pairKey = key;
 /** le genre du mélange a-t-il un bac ? (pour continuer après les morceaux choisis) */

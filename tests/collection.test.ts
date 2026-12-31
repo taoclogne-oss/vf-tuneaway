@@ -54,7 +54,7 @@ describe("progression : XP, grades, variété, tampons", () => {
   });
 
   it("au-delà de 1 500 écoutes, les anciennes comptent toujours : l'XP ne baisse jamais en écoutant", async () => {
-    const log = Array.from({length: 1500}, (_, i) => ({k: "a|" + i, t: 1000 - i, a: "A", al: "" + i, cover: null, y: 1990, c: "FR", sc: null, g: null}));
+    const log = Array.from({length: 1500}, (_, i) => ({k: "a|" + i, t: 1.7e12 - i, a: "A", al: "" + i, cover: null, y: 1990, c: "FR", sc: null, g: null}));
     Object.assign(log[1499], {y: 1964, c: "BR", sc: "bossa"});                                        // la plus ancienne, seule de son pays
     localStorage.setItem("ph17:log", JSON.stringify(log));
     const {pr, st} = await freshColl(), before = pr.myProgress();
@@ -152,6 +152,16 @@ describe("écran Collection", () => {
     const tog = (t: string) => [...V.querySelectorAll<HTMLButtonElement>(".bibtools .tog")].find(b => b.textContent === t)!.click();
     expect(names()[0]).toBe("Disque 7"); tog("Année"); expect(names()[0]).toBe("Disque 0"); tog("Artiste"); expect(names()[0]).toBe("Disque 7");
     const inp = V.querySelector<HTMLInputElement>(".bibtools input")!; inp.value = "helodie"; inp.dispatchEvent(new Event("input")); expect(names()).toEqual(["Disque 0"]);
+    tog("Récents"); expect([V.querySelector<HTMLInputElement>(".bibtools input")!.value, ...names()]).toEqual(["helodie", "Disque 0"]);   // un autre tri, un disque retiré : le filtre reste
+    st.toggleSide(AL("Disque 3", "Eélodie")); expect(names()).toEqual(["Disque 0"]);
+    [...V.querySelectorAll<HTMLButtonElement>(".bibsec .lnk")].find(b => b.textContent === "Réduire")!.click(); [...V.querySelectorAll<HTMLButtonElement>(".bibsec .lnk")].find(b => b.textContent === "Tout voir")!.click(); expect([V.querySelector<HTMLInputElement>(".bibtools input")!.value, names().length]).toEqual(["", 7]);   // repliée puis dépliée : on repart de tout
+  });
+
+  it("nouvelle playlist : le disque change pendant qu'on tape son nom, le champ et le texte ne bougent pas", async () => {
+    vi.useFakeTimers(); const {ui, st, V} = await freshColl(); ui.showColl("crates"); const inp = V.querySelector<HTMLInputElement>(".inrow input")!; inp.focus(); inp.value = "Dimanche mat"; inp.dispatchEvent(new Event("input"));
+    st.logPlay(AL("Zombie", "Fela Kuti"), {}); expect([inp.isConnected, document.activeElement === inp]).toEqual([true, true]);
+    inp.blur(); vi.advanceTimersByTime(500); const again = V.querySelector<HTMLInputElement>(".inrow input")!; expect([again === inp, again.value]).toEqual([false, "Dimanche mat"]);   // champ quitté sans créer : l'écran se met à jour, le texte reste
+    again.value = "Dimanche matin"; again.closest("form")!.dispatchEvent(new Event("submit", {cancelable: true})); expect([st.crates()[0].name, V.querySelector<HTMLInputElement>(".inrow input")!.value]).toEqual(["Dimanche matin", ""]); vi.useRealTimers();
   });
 
   it("bibliothèque vide : un seul état vide qui explique comment la remplir", async () => {

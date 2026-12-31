@@ -1,6 +1,6 @@
 /* LE MÉLANGEUR : deux disques de couleur qui se chevauchent, une roue sous chacun. Là où les disques se touchent, les couleurs se mélangent : c'est l'idée. */
 .mx{--d:min(46vw,25vh,220px);--ih:50px}
-.mx-h{margin-left:6px;font:760 21px/1.1 var(--disp);font-stretch:var(--semi);letter-spacing:-.032em;outline:none}
+.mx-h{margin-left:6px;font:760 21px/1.1 var(--disp);font-stretch:var(--semi);letter-spacing:-.032em}
 .mx-dice svg{display:block!important}
 
 /* ---------- les disques ---------- */

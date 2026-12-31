@@ -124,6 +124,9 @@ describe("Communauté publique : le service", () => {
     expect(S.pubWhy("P0001", 400, "limite atteinte : 20 avis par jour")).toBe("Limite atteinte : 20 avis publiés par jour.");
     globalThis.fetch = (async () => { throw new TypeError("Load failed"); }) as unknown as typeof fetch;
     await expect(S.feed()).rejects.toThrow(/ne répond pas/);
+    /* il répond, mais pas une liste (page de maintenance, réponse vide) : même phrase, jamais un message de programmeur */
+    for (const odd of [{}, null, "bonjour", 3]) { route = () => [200, odd]; const e = await S.feed().catch((x: Error) => x); expect(S.whyNot(e)).toMatch(/ne répond pas/); }
+    expect(S.whyNot(new TypeError("r.filter is not a function"))).toBe("Ça n'a pas marché. Réessaie.");
     mockFetch(); calls = []; route = () => [409, {code: "23505", message: "duplicate"}];
     await expect(S.report({review: "r1"}, "spam")).resolves.toBeUndefined();
     expect(calls[0].body).toEqual({review_id: "r1", reason: "spam"});

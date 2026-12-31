@@ -1,6 +1,9 @@
 /* Petits outils partagés (sans dépendance au reste de l'app). */
 export const $ = (id: string) => document.getElementById(id);
 export const wait = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
+/** jours du calendrier entre deux moments : c'est minuit qui compte, pas 24 h (ce qu'on a fait ce matin reste « aujourd'hui » jusqu'au soir) */
+export const midnight = (t: number) => { const d = new Date(t); return +new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
+export const daysAgo = (t: number, now = Date.now()) => Math.round((midnight(now) - midnight(t)) / 864e5);
 export const slow = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** Texte → mots simples (sans accents, minuscules, alphabet latin). */

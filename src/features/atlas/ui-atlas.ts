@@ -12,6 +12,7 @@ import {resolveItem, resolvedSync, albumTracks, loadArtist, findAny} from "../..
 import {SCENE_F, WORLD_ARTISTS} from "../../data/artistes";
 import {WORLD, worldById, familyOf, worldPhoto, activeIn, type WorldGenre} from "../../data/mondial";
 import {COUNTRIES as COUNTRIES_JS} from "../../data/countries";
+import {covered, onFront} from "../../core/front";
 import {enough, ukey} from "../../core/util";
 import {VEDETTES, VEDETTE_ERA, SCENE_FAM} from "../../data/vedettes";
 import {nameKey, nameRank, rankOf, type NameKey, type WebFound} from "../artist/find";
@@ -186,9 +187,9 @@ export function mountAtlas(view: HTMLElement) {
   hideAim = () => aimAt(null, aim, ret);
   onSheetClosed(() => { const f = recentre; recentre = null; f?.(); });
   /* un plein écran (Musée, Mélangeur, Défi…) ou la recherche le couvre : il s'arrête derrière, les gestes et la batterie y gagnent ; rien ne change à son dessin */
-  const views = document.getElementById("views"), sheet = document.getElementById("sheetin"), hidden = () => !!views?.inert || (innerWidth < 700 && !!document.querySelector("#sheet.on .gsearch")); let nap: ReturnType<typeof setTimeout> | undefined;
+  const hidden = () => covered() || (innerWidth < 700 && !!document.querySelector("#sheet.on .gsearch")); let nap: ReturnType<typeof setTimeout> | undefined;
   const watch = () => { clearTimeout(nap); if (NAV.view() !== "atlas") return; if (hidden()) nap = setTimeout(() => { if (NAV.view() === "atlas" && hidden()) G?.stop(); }, 600); else G?.start(); };
-  if (views && sheet && typeof MutationObserver === "function") { const o = new MutationObserver(watch); o.observe(views, {attributes: true, attributeFilter: ["inert"]}); o.observe(sheet, {childList: true}); onSheetClosed(watch); }
+  onFront(watch);
   onPlayer("state", (s: string) => { if (s === "playing") stopPreview(); });
 }
 /* ---------- ce qu'on voit de loin (VEDETTES, les plus connus) et ce qui apparaît en zoomant (tous les autres, à égalité) ---------- */

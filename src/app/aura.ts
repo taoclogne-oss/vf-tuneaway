@@ -120,7 +120,9 @@ export function followLight(view: string, box: HTMLElement, sel: string): () => 
   let t: ReturnType<typeof setTimeout> | undefined;
   const look = () => {
     t = undefined; if (now !== view) return; const eye = innerHeight * .4; let best: HTMLImageElement | null = null, far = Infinity;
-    box.querySelectorAll<HTMLImageElement>(sel).forEach(im => { const r = im.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - eye); if (r.height && d < far) { far = d; best = im; } });
+    /* mesurer une carte que le navigateur a mise de côté (content-visibility) l'oblige à la dessiner : on s'en tient à celles qu'on voit, s'il les connaît déjà */
+    const all = [...box.querySelectorAll<HTMLImageElement>(sel)], seen = all.filter(im => im.checkVisibility?.({contentVisibilityAuto: true}) !== false);
+    (seen.length ? seen : all).forEach(im => { const r = im.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - eye); if (r.height && d < far) { far = d; best = im; } });
     light(view, best && far < innerHeight ? (best as HTMLImageElement).src : null);
   };
   box.addEventListener("scroll", () => { if (!t) t = setTimeout(look, 90); }, {passive: true});

@@ -16,6 +16,7 @@ import {lamp} from "../../app/aura";
 import {hear} from "../../shared/hear";
 import {openLayer} from "../../shared/layer";
 import {albumSheet} from "../../shared/ui-common";
+import {retryNow} from "../../services/net";
 import {P, on, tapPlay, warmDisc} from "../platine/player";
 import {FAMILIES, familyOf, worldById} from "../../data/mondial";
 import {sceneById} from "../discovery/discover";
@@ -96,7 +97,7 @@ function agenda(h: Host, o: {genre?: string} = {}): () => void {
   const load = (force = false) => {
     const me = ++turn; N = kept(scope); if (N) { fresh = new Set(mine ? unseen(N.L).map(idOf) : []); draw(); } else if (mine && !loves().length) { L = []; draw(); return; } else waiting();
     rush(scope); news(scope, n => { if (!kept(scope)) see(n, me); }, force).then(n => { see(n, me); if (me !== turn) return; if (box.hasAttribute("aria-busy")) draw(); if (mine) markSeen(n.L); }, () => {
-      if (me !== turn || N) return; box.removeAttribute("aria-busy"); box.replaceChildren(emptyState({icon: ICON.notes, title: T("Apple Music ne répond pas"), text: "", action: btn("big cop", T("Réessayer"), () => load(true))}));
+      if (me !== turn || N) return; box.removeAttribute("aria-busy"); box.replaceChildren(emptyState({icon: ICON.notes, title: T("Apple Music ne répond pas"), text: "", action: btn("big cop", T("Réessayer"), () => { retryNow(); load(true); })}));
     });
   };
   const go = (s: Scope) => { scope = s; mine = s === "mine"; fresh = new Set(); show = "all"; drawBar(); if (!foot) { /* dans le Shop, la page garde sa hauteur */ } else h.scroller.scrollTop = 0; load(); };
