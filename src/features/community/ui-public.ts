@@ -9,7 +9,7 @@ import {SET, profile, saveProfile, setReviewPub, myReviews, type Review} from ".
 import {accountUser} from "../account/account";
 import {t as T, tk, tn} from "../../i18n/i18n";
 import {feed, getProfile, reviewsOf, myProfile, knownProfile, matchName, saveMyProfile, setMyPhoto, matchPhoto, photoSettled, photoTodo, publish, unpublish, report, block, unblock, myBlocks,
-  isAdmin, modQueue, modSetHidden, modDelete, avatarUrl, asReview, pseudoError, myId, itemKey, PAGE, PSEUDO_MAX,
+  isAdmin, modQueue, modSetHidden, modDelete, avatarUrl, asReview, pseudoError, myId, isSame, PAGE, PSEUDO_MAX,
   clearLikes, whyNot, type PubReview, type PubProfile, type Reason, type ModItem} from "./public";
 import {following} from "./follow";
 import {reviewCard, myBy} from "./ui-community";
@@ -241,7 +241,7 @@ export async function unpublishFlow(r: Review): Promise<boolean> {
   catch (e) { toast(whyNot(e)); return false; }
 }
 /** mon avis public → l'avis du téléphone qui lui correspond (pour modifier) */
-export const localOf = (p: PubReview) => myReviews().find(x => itemKey(x) === p.item_key) || null;
+export const localOf = (p: PubReview) => myReviews().find(x => isSame(x, p)) || null;
 
 /* ---------- en haut de l'écran : moi (profil public, connexion) + modération ---------- */
 export function meRow(): HTMLElement {

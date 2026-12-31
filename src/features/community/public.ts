@@ -9,7 +9,7 @@ import {GRADES} from "../collection/progress";
 import {fetchT} from "../../services/net";
 import {SUPABASE_URL as U, SUPABASE_KEY as K} from "../account/config";
 import {accountReady, accountUser, accessToken} from "../account/account";
-import {rkey, clampNote, REVIEW_MAX, type Review} from "../../core/store";
+import {rkey, rkeyBefore, clampNote, REVIEW_MAX, type Review} from "../../core/store";
 import {t as T} from "../../i18n/i18n";
 
 export interface PubProfile { id: string; pseudo: string; photo_v: number | null; photo_hidden: boolean; grade: string | null; grade_i: number; variety: number }
@@ -87,6 +87,10 @@ export function avatarUrl(p: Pick<PubProfile, "id" | "photo_v" | "photo_hidden">
 }
 /** clé d'un avis dans la base (la même que sur le téléphone, bornée) */
 export const itemKey = (r: Pick<Review, "a" | "t" | "tr">) => rkey(r).slice(0, 320);
+/** la clé qu'a pu recevoir un avis publié avant le 31/12/2026, si elle est différente : « ÷ », « + » et « = » partageaient la même, donc le nom, le titre et le morceau les départagent */
+const former = (r: Pick<Review, "a" | "t" | "tr">) => { const k = rkeyBefore(r).slice(0, 320); return k === itemKey(r) ? null : {item_key: k, artist: cut(r.a, 80) || "?", title: cut(r.t, 120) || "?", track: cut(r.tr, 120) || null}; };
+/** cet avis public est-il celui-ci, du téléphone ? */
+export const isSame = (r: Pick<Review, "a" | "t" | "tr">, p: PubReview) => { const f = former(r); return p.item_key === itemKey(r) || (!!f && p.item_key === f.item_key && p.artist === f.artist && p.title === f.title && (p.track || null) === f.track); };
 /** pochette acceptée par la base (Apple / Deezer en https) ; sinon rien */
 export const okCover = (c: string | null | undefined) => typeof c === "string" && c.length <= 400 && /^https:\/\/([a-z0-9-]+\.)*(mzstatic\.com|dzcdn\.net)\/[^\s"'<>\\]+$/.test(c) ? c : null;
 const cut = (s: unknown, n: number) => String(s == null ? "" : s).trim().slice(0, n);
@@ -212,12 +216,17 @@ export async function matchPhoto(local: string | null): Promise<boolean> {
 }
 
 /* ---------- publier mes avis ---------- */
+/** où trouver un avis du téléphone parmi les miens en ligne : sa clé, puis l'ancienne s'il en a une */
+const places = (id: string, r: Pick<Review, "a" | "t" | "tr">) => {
+  const at = "user_id=eq." + q(id) + "&item_key=eq.", f = former(r), L = [at + q(itemKey(r))];
+  if (f) L.push(at + q(f.item_key) + "&artist=eq." + q(f.artist) + "&title=eq." + q(f.title) + "&track=" + (f.track ? "eq." + q(f.track) : "is.null")); return L;
+};
 /** publie (ou met à jour) un avis du téléphone ; le profil public doit exister */
 export async function publish(r: Review, by?: {grade: string; gi: number; v: number}): Promise<PubReview> {
   const id = myId(); if (!id) throw new PubError(T("Connecte-toi pour continuer."), "auth", 401);
   if (by) { try { await saveMyProfile({grade: by.grade, grade_i: by.gi, variety: by.v}); } catch (e) { /* le grade attendra */ } }
   const key = itemKey(r), row = rowOf(r);
-  const old = await rows<{id: string}>("/rest/v1/pub_reviews?select=id&user_id=eq." + q(id) + "&item_key=eq." + q(key) + "&limit=1", {auth: true});
+  let old: {id: string}[] = []; for (const w of places(id, r)) if (!old[0]) old = await rows<{id: string}>("/rest/v1/pub_reviews?select=id&" + w + "&limit=1", {auth: true});
   const got = old[0]
     ? await rows<PubReview>("/rest/v1/pub_reviews?id=eq." + q(old[0].id) + "&select=" + REV, {method: "PATCH", body: row, auth: true, prefer: "return=representation"})
     : await rows<PubReview>("/rest/v1/pub_reviews?select=" + REV, {method: "POST", body: {...row, user_id: id, item_key: key}, auth: true, prefer: "return=representation"});
@@ -227,7 +236,7 @@ export async function publish(r: Review, by?: {grade: string; gi: number; v: num
 /** retire de la Communauté (l'avis reste sur le téléphone) */
 export async function unpublish(r: Pick<Review, "a" | "t" | "tr">): Promise<void> {
   const id = myId(); if (!id) throw new PubError(T("Connecte-toi pour continuer."), "auth", 401);
-  await call("/rest/v1/pub_reviews?user_id=eq." + q(id) + "&item_key=eq." + q(itemKey(r)), {method: "DELETE", auth: true});
+  for (const w of places(id, r)) await call("/rest/v1/pub_reviews?" + w, {method: "DELETE", auth: true});
 }
 export async function unpublishId(rid: string): Promise<void> {
   const id = myId(); if (!id) throw new PubError(T("Connecte-toi pour continuer."), "auth", 401);

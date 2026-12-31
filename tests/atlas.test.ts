@@ -384,6 +384,10 @@ describe("Atlas mondial : 394 genres à leur ville d'origine + genres ajoutés (
     expect(activeIn({debut: 1965} as never, 1970)).toBe(true);
   });
 
+  it("« Remonter le temps » resté ouvert se referme quand on ouvre un genre, une scène ou un pays", async () => {
+    const {atlas, V} = await freshAtlas(), on = () => !!V.querySelector(".rtm");
+    for (const go of [() => atlas.openWorld("arabesk"), () => atlas.openScene("citypop"), () => atlas.showCountry("TR")]) { atlas.openYear(1987); await vi.dynamicImportSettled(); await vi.advanceTimersByTimeAsync(50); expect(on()).toBe(true); go(); await vi.advanceTimersByTimeAsync(600); expect(on()).toBe(false); }
+  });
   it("viseur sur un genre mondial : encart avec origine et « Ouvrir »", async () => {
     const {V, cb} = await freshAtlas();
     const {worldById} = await import("../src/data/mondial");

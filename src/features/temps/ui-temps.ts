@@ -93,7 +93,7 @@ export function openTime(host: TimeHost, first?: number | null): TimeMode {
   const me: TimeMode = {
     close() { if (dead) return; dead = true; cancelAnimationFrame(raf); clearTimeout(rest); offs.forEach(f => f()); document.removeEventListener("keydown", onKey); w.remove(); wrap.classList.remove("in-time"); host.leave(); giveBack(from); },
     go(a) { slide(a, false); if (near(a) !== y) set(a, false); },
-    land(cc) { const i = hits.findIndex((h, j) => h.cc === cc && (hits[cur].cc !== cc || j !== cur)); if (i < 0) return false; start(i); return true; }
+    land(cc) { const i = hits.findIndex((h, j) => h.cc === cc && (hits[cur].cc !== cc || j !== cur)); if (i >= 0) { start(i); return true; } if (hits[cur].cc !== cc) return false; show(cur); return true; }
   };
   document.addEventListener("keydown", onKey); wrap.classList.add("in-time"); wrap.appendChild(w); say(y); draw(); slide(y, false); G.flyTo(G.state.lon, 22, FAR, 900); loop(); year.focus({preventScroll: true});
   return me;

@@ -56,7 +56,8 @@
 .mvy-side .ra-play{width:50px;height:50px}.mvy-side .ra-play svg{width:23px;height:23px}
 .mvy-side .ib{width:46px;height:46px;box-shadow:var(--raise)}
 .mvy-foot{display:flex;flex-direction:column;gap:3px;margin:10px var(--gut) 0}
-.mvy-sum{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-top:11px;border-top:.5px solid var(--hair);font-size:var(--fs-md)}
+.mvy-foot.hush,.mvy-sum.hush{visibility:hidden}                  /* se tait, mais garde sa place */
+.mvy-sum{display:flex;align-items:baseline;min-height:calc(1.2 * 19px + 12px);justify-content:space-between;gap:12px;padding-top:11px;border-top:.5px solid var(--hair);font-size:var(--fs-md)}
 .mvy-sum b{font:720 19px/1.2 var(--disp);font-stretch:var(--semi);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .mvy-foot .dgsattr{font-size:var(--fs-2xs);color:var(--ink-2);align-self:flex-start}
 /* pas encore de vinyle : un rayon vide, et les deux façons de le remplir */

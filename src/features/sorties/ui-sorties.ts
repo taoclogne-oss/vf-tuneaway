@@ -17,12 +17,12 @@ import {hear} from "../../shared/hear";
 import {openLayer} from "../../shared/layer";
 import {albumSheet} from "../../shared/ui-common";
 import {retryNow} from "../../services/net";
-import {P, on, tapPlay, warmDisc} from "../platine/player";
+import {P, on, warmDisc} from "../platine/player";
 import {FAMILIES, familyOf, worldById} from "../../data/mondial";
 import {sceneById} from "../discovery/discover";
 import {bacOwn} from "../bac/ui-bac";
 import {listStream} from "../genres/crate";
-import {appleLink} from "../genres/disc";
+import {nowFoot} from "../../shared/now-foot";
 import {veinOf} from "../etagere/mine";
 import {bigCard} from "./card";
 import {dayOf, idOf, leaves, plain, since, tagOf, when, type Kind, type Out, type Tag} from "./agenda";
@@ -102,16 +102,10 @@ function agenda(h: Host, o: {genre?: string} = {}): () => void {
   };
   const go = (s: Scope) => { scope = s; mine = s === "mine"; fresh = new Set(); show = "all"; drawBar(); if (!foot) { /* dans le Shop, la page garde sa hauteur */ } else h.scroller.scrollTop = 0; load(); };
 
-  /* ---------- ce qu'on entend : la ligne s'allume ; en plein écran, le disque passe en bas ---------- */
-  const live = () => {
-    const al = P.al, x = al ? known.get(String(al.id)) : null, playing = LIVE.includes(P.state), here = !!x && (playing || P.state === "paused"); box.querySelectorAll<HTMLElement>("[data-k]").forEach(n => n.classList.toggle("now", here && n.dataset.k === idOf(x!)));
-    if (!foot) return; if (!here) { foot.className = "ra-foot off"; foot.dataset.k = ""; return; }
-    if (foot.dataset.k !== idOf(x!)) {
-      foot.dataset.k = idOf(x!); foot.className = "ra-foot eg-foot"; const pic = btn("ra-cov", null, () => sheet(x!)), tx = el("div", "ra-tx"); pic.appendChild(cover(x!.al)); pic.setAttribute("aria-label", T("Fiche du disque") + " : " + x!.al.t); tx.append(el("b", "", name(x!)), el("span", "", x!.al.a), appleLink(x!.al));
-      foot.replaceChildren(pic, tx, svgBtn("ib", ICON.deck, T("Platine"), () => { h.close(); NAV.go("deck"); }), btn("ra-play cop", null, () => tapPlay())); h.glow(x!.al.cover || null);
-    }
-    const pb = foot.lastElementChild as HTMLElement; pb.innerHTML = playing ? ICON.pause : ICON.play; pb.setAttribute("aria-label", playing ? T("Mettre en pause") : T("Écouter"));
-  };
+  /* ---------- ce qu'on entend : la ligne s'allume ; en plein écran, le disque passe en bas (now-foot.ts) ---------- */
+  const heard = (al: Album) => known.get(String(al.id)) || null;
+  const live = () => { const x = P.al ? heard(P.al) : null, here = !!x && (LIVE.includes(P.state) || P.state === "paused"); box.querySelectorAll<HTMLElement>("[data-k]").forEach(n => n.classList.toggle("now", here && n.dataset.k === idOf(x!))); };
+  if (foot) offs.push(nowFoot(foot, {name: al => { const x = heard(al); return x && name(x); }, sheet: al => sheet(heard(al)!), close: h.close, shown: al => h.glow(al.cover || null)}));
   offs.push(on("state", live), on("load", live), on("advance", live));
   /* un artiste suivi ou non depuis sa page : l'agenda suit, une fois qu'on a fini de choisir */
   let wait = 0; offs.push(() => clearTimeout(wait), onChange(what => { if (mine && what === "follow") { clearTimeout(wait); wait = window.setTimeout(() => load(), 900); } }));

@@ -178,12 +178,12 @@ export function mountAtlas(view: HTMLElement) {
     onPickWorld: g => { if (!time) openAny(g.id); },
     onTouch: () => { touches++; landed(); stopPreview(); },
     canIdle: () => !sheetIsOpen() && !touches && !time,           // touché une fois, il ne bouge plus tout seul : les points restent sous le doigt
-    onFocus: code => { if (time) { if (code) time.land(code); return; } fchip.textContent = ""; fchip.classList.toggle("on", !!code); if (code) { const x = svgBtn("", ICON.x, T("Revenir au monde"), () => G?.reset()); const n = btn("fc-n", null, () => openCountry(code)); n.append(el("span", "", landName(code))); n.insertAdjacentHTML("beforeend", ICON.right); n.dataset.c = code; fchip.append(n, x); } }
+    onFocus: code => { if (time) { if (code && !time.land(code)) { toast(T("Pas de chanson de ce pays cette année-là")); setTimeout(() => { if (time) G?.reset(); }, 0); } return; } fchip.textContent = ""; fchip.classList.toggle("on", !!code); if (code) { const x = svgBtn("", ICON.x, T("Revenir au monde"), () => G?.reset()); const n = btn("fc-n", null, () => openCountry(code)); n.append(el("span", "", landName(code))); n.insertAdjacentHTML("beforeend", ICON.right); n.dataset.c = code; fchip.append(n, x); } }
   }, small);
   G.setDim(sc => { const f = famPick(), w = worldById.get(sc.id); return !!time || (!!f && famOf(sc.id) !== f) || (!!SET.dec && (w ? !activeIn(w, SET.dec) : !itemsFor(SC.get(sc.id)!, SET.dec).length)); });
   applyWorldFilter();
   pinchGlobeOnly(wrap, gh, () => G, () => NAV.view() === "atlas" && !sheetIsOpen());   // pincer = le globe, jamais la page
-  onPlayer("advance", (al: Album) => { if (al && al.sc && NAV.view() === "atlas") travel(al.sc, {k: 2.6}); });
+  onPlayer("advance", (al: Album) => { if (al && al.sc && NAV.view() === "atlas" && !time) travel(al.sc, {k: 2.6}); });
   hideAim = () => aimAt(null, aim, ret);
   onSheetClosed(() => { const f = recentre; recentre = null; f?.(); });
   /* un plein écran (Musée, Mélangeur, Défi…) ou la recherche le couvre : il s'arrête derrière, les gestes et la batterie y gagnent ; rien ne change à son dessin */
@@ -211,7 +211,7 @@ const openAny = (id: string) => (SC.has(id) ? openScene(id) : openWorld(id));
 export const openGenre = (id: string, o: {dec?: number | null} = {}) => (SC.has(id) ? openScene(id, o) : openWorld(id));
 const aimAny = (id: string | null, box: HTMLElement, ret: HTMLElement) => { const g = id ? worldById.get(id) : null; if (g) aimAtWorld(g, box, ret); else aimAt((id && SC.get(id)) || null, box, ret); };
 /** un pays, vu sur le globe (depuis sa page) */
-export function showCountry(code: string) { closeSheet(); NAV.go("atlas"); setTimeout(() => G?.focusCountry(code), 300); }
+export function showCountry(code: string) { time?.close(); closeSheet(); NAV.go("atlas"); setTimeout(() => G?.focusCountry(code), 300); }
 /** « Remonter le temps » : un mode du globe (temps/ui-temps.ts), chargé à la demande ; y = l'année où l'ouvrir */
 let time: TimeMode | null = null, timing = false;
 export function openYear(y?: number | null) {
@@ -359,7 +359,7 @@ function newsLink(root: HTMLElement, id: string) {
 const place = (g: WorldGenre) => where(g) + (/\d/.test(g.annees) ? " · " + g.annees : "");
 const where = (g: WorldGenre) => { const c = cn(g.pays); return g.ville && g.ville !== c ? g.ville + " · " + c : c; };
 export function openWorld(id: string, o: {artist?: string} = {}) {
-  const g = worldById.get(id); if (!g) return; stopPreview();
+  const g = worldById.get(id); if (!g) return; time?.close(); stopPreview();
   markExplore({g: g.id, c: g.pays});   // passeport : genre découvert, pays visité
   makeRoom(id, 3.6);
   const fam = familyOf(g.fam), wsc = worldScene(g.id), link = WORLD_LINKS.get(g.id);
@@ -446,7 +446,7 @@ export function openArtist(n: string, o: {dz?: number; am?: number; shop?: boole
 
 /* ---------- une scène : histoire, époques, disques ---------- */
 export function openScene(id: string, o: {dec?: number | null; banner?: HTMLElement | null} = {}) {
-  const sc = SC.get(id); if (!sc) return; curScene = sc; stopPreview();
+  const sc = SC.get(id); if (!sc) return; time?.close(); curScene = sc; stopPreview();
   markExplore({sc: sc.id, c: sc.pays});
   makeRoom(id, 3);
   let dec = o.dec !== undefined ? o.dec : (SET.dec && itemsFor(sc, SET.dec).length ? SET.dec : null);

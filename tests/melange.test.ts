@@ -1,5 +1,6 @@
-import {describe, expect, it} from "vitest";
+import {describe, expect, it, vi} from "vitest";
 import {allMixes, base, baseFor, BASES, crateOf, lucky, mixHash, mixName, mixOf, pairKey, partners, readMix, recipe, songsOf} from "../src/features/melange/mixes";
+import {wheel} from "../src/features/melange/wheel";
 import {setLang} from "../src/i18n/i18n";
 import {WORLD} from "../src/data/mondial";
 import {info} from "../src/features/genres/info";
@@ -19,6 +20,14 @@ describe("Mélangeur : les données", () => {
     expect([year("Britney Spears", /Toxic/), year("Enrique Iglesias", /Bailando/), year("Boney M", /Rivers of Babylon/), year("Jamiroquai", /Canned Heat/), year("Céline Dion", /My Heart Will Go On/), year("Janet Kay", /Silly Games/), year("Louis Jordan", /Caldonia/), year("Stranglers", /Golden Brown/)]).toEqual([2003, 2014, 1978, 1999, 1997, 1979, 1945, 1981]);
     expect(year("Fadoul", /Sid Redad/)).toBe(0);   // réédité en 2015, enregistré vers 1970 : pas d'année plutôt qu'une fausse
     const now = new Date().getFullYear(); expect(S.filter(x => x.year && (x.year < 1920 || x.year > now)).map(x => x.a + " " + x.hit + " " + x.year)).toEqual([]);
+  });
+  it("une roue qu'on est en train de tourner n'est pas refaite sous le doigt : la nouvelle liste attend qu'elle s'arrête", async () => {
+    vi.useFakeTimers(); const picked: string[] = [], w = wheel<string>({label: "Roue", name: x => x, pass: () => {}, pick: x => { picked.push(x); }}); document.body.replaceChildren(w.box); w.set(["a", "b", "c"], "a");
+    const names = () => [...w.box.querySelectorAll(".wh-i")].map(c => c.textContent), cell = w.box.querySelector(".wh-i")!; cell.dispatchEvent(new Event("touchstart", {bubbles: true}));
+    w.set(["a", "x"], "a", true); expect(names()).toEqual(["a", "b", "c"]); await vi.advanceTimersByTimeAsync(3000); expect(names()).toEqual(["a", "b", "c"]);                 // le doigt est toujours posé
+    cell.dispatchEvent(new Event("touchend")); await vi.advanceTimersByTimeAsync(1000); expect(names()).toEqual(["a", "x"]);
+    /* refaite de force pendant l'appui : la case touchée n'est plus dans la page, la fin de l'appui est entendue quand même */
+    const c2 = w.box.querySelector(".wh-i")!; c2.dispatchEvent(new Event("touchstart", {bubbles: true})); w.set(["a", "y", "z"], "a"); c2.dispatchEvent(new Event("touchend")); w.set(["a", "k"], "a", true); await vi.advanceTimersByTimeAsync(1000); expect(names()).toEqual(["a", "k"]); vi.useRealTimers();
   });
   it("toujours les mêmes objets : le lecteur reconnaît le morceau qui joue", () => { const m = mixOf("rap", "rock")!; expect(songsOf(m)[0]).toBe(songsOf(m)[0]); });
   it("jamais d'impasse : tout ce qu'une roue propose donne un résultat, dans les deux sens, et chaque son a plusieurs voisins", () => {

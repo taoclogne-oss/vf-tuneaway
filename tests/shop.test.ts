@@ -35,7 +35,7 @@ vi.mock("../src/services/data", async real => ({...await real<object>(),
 }));
 vi.mock("../src/features/account/config", () => ({SUPABASE_URL: "", SUPABASE_KEY: ""}));   // sans relais : Discogs en direct (le relais a ses propres tests)
 vi.mock("../src/services/liner", () => ({mbAlbum: async () => { if (net.mbFail) throw new Error("mb"); return net.master ? {discogsMaster: net.master} : {discogsMaster: null}; }}));
-vi.mock("../src/features/platine/player", () => ({on: () => () => {}, toggle: () => {}, P: {al: null}}));
+vi.mock("../src/features/platine/player", () => ({wantsFull: () => false, tapPlay: () => {}, on: () => () => {}, toggle: () => {}, P: {al: null}}));
 vi.mock("../src/shared/ui-common", () => ({typoSleeve: () => document.createElement("div"), albumSheet: (al: {t: string}) => { (net as {sheet?: string}).sheet = al.t; }}));
 
 const SHELL = `<div id="app"><main id="views"><section class="view" id="v-shop"></section></main>
@@ -511,12 +511,28 @@ describe("Mes vinyles : ce que coûterait de tout racheter", () => {
     document.dispatchEvent(new KeyboardEvent("keydown", {key: "Escape", cancelable: true}));
   });
 
-  it("dans la Collection : « Prix en cours » seulement s'il y a un prix à attendre (le rayon qui grandit et rapetisse faisait sauter la liste sous le doigt)", async () => {
+  it("dans la Collection : le total garde sa place quoi que réponde Discogs, et « Prix en cours » seulement s'il y a un prix à attendre (le rayon qui grandit et rapetisse faisait sauter la liste sous le doigt)", async () => {
     const {st} = await freshShop(), {vinylShelf} = await import("../src/features/etagere/ui-etagere"), foot = () => { const b = vinylShelf(); document.body.replaceChildren(b); return b.querySelector<HTMLElement>(".mvy-foot")!; };
     st.toggleOwned({t: "A", a: "X"} as never); let f = foot(); expect(f.hidden).toBe(true); await settle(2000); expect(f.hidden).toBe(true);                       // aucune édition précisée : rien à demander
     st.setOwnedEdition({t: "B", a: "X"} as never, ED(1, "C1")); f = foot(); expect([f.hidden, f.querySelector(".mvy-sum")!.textContent]).toEqual([false, "Prix Discogs en cours…"]); await settle(20000); expect(f.textContent).toMatch(/^Tout racheterdès /);
     st.setOwnedEdition({t: "C", a: "X"} as never, ED(3, "C3")); expect(foot().textContent).toMatch(/^Tout racheterdès /);                                              // un prix connu : le total reste là, pas de va-et-vient
-    localStorage.clear(); vi.resetModules(); const g = await import("../src/core/store"), u = await import("../src/features/etagere/ui-etagere"), n = await import("../src/services/net"); g.setOwnedEdition({t: "D", a: "X"} as never, ED(9, "C9")); n.rests.discogs.fail(); expect(n.rests.discogs.on()).toBe(true); expect(u.vinylShelf().querySelector<HTMLElement>(".mvy-foot")!.hidden).toBe(true);   // Discogs muet : on n'annonce rien
+    localStorage.clear(); vi.resetModules(); const g = await import("../src/core/store"), u = await import("../src/features/etagere/ui-etagere"), n = await import("../src/services/net"); g.setOwnedEdition({t: "D", a: "X"} as never, ED(9, "C9")); n.rests.discogs.fail(); expect(n.rests.discogs.on()).toBe(true);
+    /* Discogs muet : on n'annonce rien, mais la place est gardée ; puis il répond, ou se tait encore : jamais « hidden », donc jamais une liste qui bouge */
+    const b = u.vinylShelf(), m = b.querySelector<HTMLElement>(".mvy-foot")!, state = () => [m.hidden, m.classList.contains("hush"), m.querySelectorAll(".mvy-sum:not([hidden])").length, m.children.length]; document.body.replaceChildren(b); expect(state()).toEqual([false, true, 1, 2]);
+    await settle(20000); expect(state().filter((_, i) => i !== 1)).toEqual([false, 1, 2]);
+  });
+
+  it("« Mes vinyles » en grand : ce qu'on entend est écrit en bas (Extrait 30 s, lien Apple Music), et la source Discogs suit les prix", async () => {
+    const {st} = await freshShop(); st.setOwnedEdition({t: "D1", a: "X"} as never, ED(1, "C1")); const {P} = await import("../src/features/platine/player") as unknown as {P: {al: unknown; state: string}};
+    const {openEtagere} = await import("../src/features/etagere/ui-etagere"), foot = () => document.querySelector<HTMLElement>(".eta .ra-foot")!; openEtagere(); expect(foot().classList.contains("off")).toBe(true);
+    document.dispatchEvent(new KeyboardEvent("keydown", {key: "Escape", cancelable: true})); P.al = {t: "D1", a: "X"}; P.state = "playing"; openEtagere();
+    expect(foot().classList.contains("off")).toBe(false); expect(foot().textContent).toContain("Extrait 30 s"); expect(foot().querySelector<HTMLAnchorElement>("a[href*='music.apple.com']")).not.toBeNull(); expect(foot().querySelector(".ra-play")!.classList.contains("soft")).toBe(true);
+    await settle(20000); expect(document.querySelector(".eta")!.textContent).toContain("Data provided by Discogs"); document.dispatchEvent(new KeyboardEvent("keydown", {key: "Escape", cancelable: true})); P.al = null; P.state = "idle";
+  });
+  it("les prix de plus de six heures ne restent pas à l'écran : ils sont redemandés au retour dans l'app", async () => {
+    const {st} = await freshShop(); for (let i = 1; i <= 3; i++) st.setOwnedEdition({t: "D" + i, a: "X"} as never, ED(i, "C" + i)); const asks = () => net.calls.filter(c => c.url.includes("/marketplace/stats/")).length;
+    const {openEtagere} = await import("../src/features/etagere/ui-etagere"); openEtagere(); await settle(30000); const n = asks(); expect(n).toBeGreaterThan(0); document.dispatchEvent(new Event("visibilitychange")); await settle(30000); expect(asks()).toBe(n);   // encore frais : rien à demander
+    vi.setSystemTime(Date.now() + 7 * 36e5); document.dispatchEvent(new Event("visibilitychange")); await settle(30000); expect(asks()).toBeGreaterThan(n); document.dispatchEvent(new KeyboardEvent("keydown", {key: "Escape", cancelable: true}));
   });
 
   it("beaucoup de vinyles : les lignes arrivent en descendant ; taper repart du début ; un disque ajouté ne replie rien", async () => {

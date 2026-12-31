@@ -16,7 +16,7 @@ import {P, current} from "../platine/player";
 import {NAV} from "../../app/nav";
 import {hear, type Heard} from "../../shared/hear";
 import type {Album, Track} from "../../core/types";
-import {ukey} from "../../core/util";
+import {enough, ukey} from "../../core/util";
 import {when} from "../../shared/when";
 import {unroll} from "../../shared/unroll";
 import {pubReady, myId, unpublishId, likesOf, setLike, syncGrade, whyNot, type PubReview, type Likes} from "./public";
@@ -205,8 +205,8 @@ export function pickForReview() {
   const S = side().slice(0, 6);
   if (S.length) { mine.appendChild(el("p", "cm-sec", T("Mis de côté"))); S.forEach(s => { const al = s as unknown as Album; mine.appendChild(row(al, al.t, al.a, () => reviewEditor(al, null))); }); }
   let tm: ReturnType<typeof setTimeout> | undefined, tok = 0;
-  inp.addEventListener("input", () => { mine.hidden = inp.value.trim().length >= 2; clearTimeout(tm); tm = setTimeout(async () => {
-    const q = inp.value.trim(), my = ++tok; res.textContent = ""; if (q.length < 2) return;
+  inp.addEventListener("input", () => { mine.hidden = enough(inp.value); clearTimeout(tm); tm = setTimeout(async () => {
+    const q = inp.value.trim(), my = ++tok; res.textContent = ""; if (!enough(q)) return;
     let L: Album[] = []; try { L = await searchAny(q); } catch (e) { if (my === tok) res.appendChild(el("p", "muted", T("Recherche impossible pour l'instant (réseau ?)."))); return; } if (my !== tok) return;
     if (!L.length) { res.appendChild(el("p", "muted", T("Rien trouvé."))); return; }
     L.slice(0, 8).forEach(al => res.appendChild(row(al, al.t, al.a + (al.year ? " · " + al.year : ""), () => reviewEditor(al, null))));

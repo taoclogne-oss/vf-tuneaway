@@ -39,6 +39,11 @@ describe("un service ne répond plus : on le laisse tranquille un moment", () =>
     await expect(dGet("marketplace/stats/4", {calm: true})).rejects.toThrow("silent"); expect(asked).toHaveLength(2);
     await expect(dGet("masters/5")).rejects.toThrow("silent"); expect(asked).toHaveLength(4);
   });
+  it("une demande de fond sans réponse n'annule pas celles que la personne attend derrière", async () => {
+    vi.useFakeTimers(); vi.stubGlobal("fetch", (u: string) => /stats/.test(u) ? new Promise((_, no) => setTimeout(() => no(new DOMException("x", "TimeoutError")), 9000)) : Promise.resolve(new Response('{"ok":1}', {status: 200, headers: {"x-phono-relay": "1"}})));
+    const {dGet} = await import("../src/services/discogs"); const bg = dGet("marketplace/stats/1", {calm: true}).catch((e: Error) => e.message); await vi.advanceTimersByTimeAsync(10);
+    const mine = Promise.allSettled(Array.from({length: 9}, (_, i) => dGet("masters/" + i))); await vi.advanceTimersByTimeAsync(60000); expect((await mine).every(x => x.status === "fulfilled")).toBe(true); expect(await bg).toBe("discogs silent"); vi.useRealTimers();
+  });
   it("« introuvable » est une réponse : l'appli continue de demander le reste", async () => {
     const asked: string[] = []; vi.stubGlobal("fetch", async (u: string) => { asked.push(u); return new Response("{}", {status: 404, headers: {"x-phono-relay": "1"}}); });
     const {dGet} = await import("../src/services/discogs"), L = [1, 2, 3].map(i => dGet("masters/" + i).catch((e: Error) => e.message)); expect(await Promise.all(L)).toEqual(["discogs 404", "discogs 404", "discogs 404"]);

@@ -14,6 +14,7 @@ import type {Album} from "../../core/types";
 import {NAV} from "../../app/nav";
 import {lamp} from "../../app/aura";
 import {hear} from "../../shared/hear";
+import {nowFoot} from "../../shared/now-foot";
 import {openLayer} from "../../shared/layer";
 import {unroll} from "../../shared/unroll";
 import {albumSheet} from "../../shared/ui-common";
@@ -72,10 +73,15 @@ function front(o: {pose?: boolean; glow?(c: string | null): void; moved?(): void
   return {box, shelf, set(L) { box.hidden = !L.length; if (!L.length) return; shelf.set(L, kept); const r = shelf.front() || L.find(x => x.k === kept) || L[0]; cur = r; write(r); buttons(r); }, again() { if (cur && sig(cur) !== shown) { write(cur); buttons(cur); } }, end() { dead = true; clearTimeout(ask); offs.forEach(f => f()); shelf.end(); }};
 }
 
+/** un prix de plus de 6 h ne se montre plus : au retour dans l'appli, et toutes les dix minutes si la page reste ouverte, on redessine et on redemande */
+function refreshed(alive: () => boolean, f: () => void) {
+  const stop = () => { clearInterval(t); document.removeEventListener("visibilitychange", go); }, go = () => { if (!alive()) stop(); else if (!document.hidden) f(); }, t = setInterval(go, 6e5); document.addEventListener("visibilitychange", go);
+}
+
 /* ---------- ce que coûterait de tout racheter ---------- */
-/** une ligne : « Tout racheter · dès 214 € », et d'où vient le chiffre */
+/** une ligne : « Tout racheter · dès 214 € », et d'où vient le chiffre. Rien à dire : elle se tait mais garde sa place */
 function sumLine(wait: boolean): HTMLElement {
-  const v = shelfValue(shelfItems()), d = el("div", "mvy-sum"); if (!v.onSale) { d.hidden = !v.unknown || !wait; d.append(el("span", "", T("Prix Discogs en cours…"))); return d; }
+  const v = shelfValue(shelfItems()), d = el("div", "mvy-sum"); if (!v.onSale) { d.classList.toggle("hush", !v.unknown || !wait); d.append(el("span", "", T("Prix Discogs en cours…"))); return d; }
   d.append(el("span", "", T("Tout racheter")), el("b", "", T("dès {0}", {0: eur(v.total)}))); return d;
 }
 
@@ -85,12 +91,14 @@ export function vinylShelf(): HTMLElement {
   if (!own.length) {
     const e = el("div", "mvy-none"), acts = el("div", "co-ways"); e.append(el("i", "mvy-ghost"), el("b", "", T("Range tes vinyles ici"))); acts.append(btn("pill cop", T("Scanner un vinyle"), () => { SET.shopTab = "scan"; saveSet(); NAV.shop(null); }), btn("pill ghost", T("Importer une liste"), () => importSheet("coll"))); e.appendChild(acts); box.appendChild(e); return box;
   }
-  const by = (ORDERS.some(o => o[0] === SET.shelfBy) ? SET.shelfBy : "color") as By, foot = el("div", "mvy-foot"), draw = (wait = false) => { foot.replaceChildren(sumLine(wait), dgsAttrLink("https://www.discogs.com/")); foot.hidden = !own.some(r => cost(r)) && !wait; }, f = front({moved: draw});
-  /* « en cours » seulement s'il y a un prix à attendre : sinon le rayon grandissait une seconde à chaque cœur retiré, et la liste sautait sous le doigt */
+  const by = (ORDERS.some(o => o[0] === SET.shelfBy) ? SET.shelfBy : "color") as By, foot = el("div", "mvy-foot"), draw = (wait = false) => { foot.replaceChildren(sumLine(wait), dgsAttrLink("https://www.discogs.com/")); foot.classList.toggle("hush", !own.some(r => cost(r)) && !wait); }, f = front({moved: draw});
+  /* même hauteur du premier dessin au dernier, prix arrivé ou non : les listes de la Collection sont dessous, elles sauteraient sous le doigt et on retirerait le mauvais morceau */
+  foot.hidden = !own.some(edOf);
   const due = () => !rests.discogs.on() && own.some(r => edOf(r) && !cost(r));
   box.append(f.box, foot); f.set(sorted(own, by)); draw(due()); let seen = false;
   const alive = () => { if (box.isConnected) { seen = true; return true; } if (seen) f.end(); return !seen; }, watch = setInterval(() => { if (!alive()) clearInterval(watch); }, 1500);
-  setTimeout(() => { if (alive()) void askPrices({alive, step: () => { draw(due()); f.again(); }, most: 12}).then(() => { if (alive()) draw(); }); }, 900); return box;
+  const ask = () => { if (alive()) void askPrices({alive, step: () => { draw(due()); f.again(); }, most: 12}).then(() => { if (alive()) draw(); }); };
+  setTimeout(ask, 900); refreshed(alive, () => { draw(due()); f.again(); if (due()) ask(); }); return box;
 }
 
 /* ---------- « Tout voir » ---------- */
@@ -99,8 +107,8 @@ let open = false;
 export function openEtagere() {
   if (open) return; let {own, all} = shelfOf(); if (!all.length) return; open = true; closeSheet();
   let every = !own.length || SET.shelfAll === true, by = (ORDERS.some(o => o[0] === SET.shelfBy) ? SET.shelfBy : "color") as By; const offs: (() => void)[] = [], seen = new Set<string>();
-  const layer = openLayer("ra eta", T("Mes vinyles"), {closed: () => { open = false; offs.forEach(f => f()); f.end(); }}), w = layer.w, glow = lamp(w, "page"), list = () => every ? all : own, alive = () => w.isConnected;
-  const top = el("header", "ra-top"), body = el("div", "ra-body eg-body"); w.append(top, body);
+  const layer = openLayer("ra eta", T("Mes vinyles"), {closed: () => { open = false; offs.forEach(f => f()); f.end(); }}), w = layer.w, foot = el("footer", "ra-foot off"), glow = lamp(w, "page"), list = () => every ? all : own, alive = () => w.isConnected;
+  const top = el("header", "ra-top"), body = el("div", "ra-body eg-body"); w.append(top, body, foot); offs.push(nowFoot(foot, {name: al => al.t, sheet: al => albumSheet(al, ctxOf()), close: () => layer.close()}));
   top.append(svgBtn("ib", ICON.x, T("Fermer"), () => layer.close()), el("span", "ra-gap"));
   if (own.length && all.length > own.length) { const seg = el("div", "togs eg-seg"), draw = () => seg.replaceChildren(...([[false, T("Vinyles")], [true, T("Tout")]] as [boolean, string][]).map(([v, l]) => { const b = btn("tog" + (every === v ? " on" : ""), l, () => { if (every === v) return; every = v; SET.shelfAll = v; saveSet(); draw(); redo(); }); b.setAttribute("aria-pressed", String(every === v)); return b; })); draw(); top.appendChild(seg); }
   const share = svgBtn("ib", ICON.share, T("Partager"), async () => {
@@ -115,7 +123,7 @@ export function openEtagere() {
   const pick = btn("pill mvy-pick", null, async () => {
     const L = list(), p = tonight(L.map(r => ({...r, year: sureYear(r.al)})), {vein: veinOf(log()), seen, lastWhy: last}); if (!p) return; if (seen.has(p.r.k)) seen.clear(); seen.add(p.r.k); last = p.why.id; why.textContent = ""; body.scrollTo({top: 0, behavior: calm() ? "auto" : "smooth"});
     await f.shelf.to(p.r.k, 1700); if (alive() && f.shelf.front()?.k === p.r.k) { why.textContent = because(p.why); picked = p.r.k; }
-  }); let last: Why["id"] | null = null, picked = ""; pick.innerHTML = ICON.dice; pick.appendChild(el("span", "", T("Quel disque ce soir ?"))); head.append(h, why); body.append(head, f.box, pick);
+  }); let last: Why["id"] | null = null, picked = ""; pick.innerHTML = ICON.dice; pick.appendChild(el("span", "", T("Quel disque ce soir ?"))); head.append(h, why); const from = el("div", "mvy-foot"); from.appendChild(dgsAttrLink("https://www.discogs.com/")); from.hidden = !own.some(edOf); body.append(head, f.box, from, pick);   // d'où vient le prix du disque de devant
   /* la raison ne vaut que pour ce disque-là */
   f.shelf.box.addEventListener("scroll", () => { if (picked && f.shelf.front()?.k !== picked) { why.textContent = ""; picked = ""; } }, {capture: true, passive: true});
 
@@ -159,5 +167,5 @@ export function openEtagere() {
   body.append(chips, book, val, hot); drawBy(); f.set(sorted(list(), by)); n.textContent = String(list().length); value();
   listSearch(book, {S: Q, mine: () => owned() as unknown as Album[], draw: (box, s) => { inner = el("div", "olist"); q = s; box.appendChild(inner); rows(); }, open: al => NAV.shop(al), addName: t => T("Ajouter {0} à mes vinyles", {0: t}), add: al => { toggleOwned(al); toast(T("Ajouté à tes vinyles")); }, acts: [imp, scan]});
   offs.push(roll.end, onChange(what => { if (what === "vinyl" || what === "side" || what === "heart") redo(); }));
-  void askPrices({alive, step: () => { value(); f.again(); costs(); }, most: 40}).then(() => { if (alive()) priced(); }); value(); requestAnimationFrame(() => h.focus({preventScroll: true}));
+  const ask = () => void askPrices({alive, step: () => { value(); f.again(); costs(); }, most: 40}).then(() => { if (alive()) priced(); }); ask(); value(); refreshed(alive, () => { value(); f.again(); costs(); if (missing(shelfItems()).some(x => !x.p)) ask(); }); requestAnimationFrame(() => h.focus({preventScroll: true}));
 }

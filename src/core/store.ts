@@ -10,7 +10,7 @@
    ===================================================================== */
 import {REFUSED} from "./memory";
 import {cleanCrates, cleanDates, cleanDiscs, cleanExplore, cleanFollows, cleanHearts, cleanLog, cleanOwned, cleanPast, cleanProfile, cleanResume, cleanReviews, cleanSet, cleanSpins, cleanWanted, fill, isObj, refill} from "./clean";
-import {ukey} from "./util";
+import {letters, ukey} from "./util";
 import {t as T} from "../i18n/i18n";
 import type {Album} from "./types";
 
@@ -156,6 +156,8 @@ const REVIEWS: Review[] = [], RECEIVED: Review[] = [];
 keep("reviews", "review", () => fill(REVIEWS, cleanReviews(ld<unknown>("reviews", null)))); keep("revin", "review", () => fill(RECEIVED, cleanReviews(ld<unknown>("revin", null))));
 /** clé d'un avis : disque (artiste + titre) + morceau ; sert aussi d'identifiant dans la Communauté publique */
 export const rkey = (x: Pick<Review, "a" | "t" | "tr">) => akey(x) + "#" + ukey(x.tr || "");
+/** la clé d'avant le 31/12/2026, vide pour un nom fait seulement de signes : des avis publiés la portent encore (public.ts) */
+export const rkeyBefore = (x: Pick<Review, "a" | "t" | "tr">) => letters(x.a) + "|" + letters(strip(x.t)) + "#" + letters(x.tr);
 /** note ramenée entre 0 et 10, au demi-point */
 export const clampNote = (n: unknown) => { const v = Math.round(Number(n) * 2) / 2; return isFinite(v) ? Math.max(0, Math.min(10, v)) : 0; };
 export const myReviews = () => REVIEWS;

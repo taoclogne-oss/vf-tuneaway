@@ -149,7 +149,7 @@ export function start() {
   listenInstall();
   if (needsWelcome() && !sharedRev && !shared && !sharedQuiz && !invited && !sharedMix && !sharedYear) { stopGlobe(); showWelcome({onClose: () => { if (view === "atlas") startGlobe(); }}); }
   /* compte en ligne (lot 4) : seulement si une session existe ; un lien reçu n'est jamais recouvert */
-  bindCalm(() => !["playing", "starting", "loading", "flip"].includes(P.state) && !$("sheet").classList.contains("on") && !document.querySelector(".quiz,.musee,.layer,.tour,.welcome,.vol") && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || ""));
+  bindCalm(() => !["playing", "starting", "loading", "flip"].includes(P.state) && !$("sheet").classList.contains("on") && !document.querySelector(".quiz,.musee,.layer,.tour,.welcome,.vol,.view.on .rtm") && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || ""));
   initAccount({quiet: !!(sharedRev || shared || sharedQuiz || invited || sharedMix || sharedYear)});
   /* invitation acceptée avant d'avoir un compte : reprise une fois connecté, si aucune fiche n'est ouverte */
   if (!invited && pendingInvite()) { let done = false; const resume = () => { if (done || !accountUser()) return; done = true; setTimeout(() => { const p = pendingInvite(); if (p && !$("sheet").classList.contains("on")) invite(p); }, 1500); }; onAccount(resume); resume(); }

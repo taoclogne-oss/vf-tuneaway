@@ -479,7 +479,7 @@ function media() {
   if (!ms) return;
   try { ms.playbackState = P.state === "playing" || P.state === "flip" ? "playing" : (P.al ? "paused" : "none"); } catch (e) { /* */ }
   const tr = current(); if (!P.al || !tr) return;
-  const k = P.al.id + ":" + tr.i; if (k === metaKey) return; metaKey = k;
+  const k = (P.al.id || P.al.a + "|" + P.al.t) + ":" + tr.i; if (k === metaKey) return; metaKey = k;
   try {
     const art = P.al.cover ? [{src: P.al.cover.replace(/\/\d+x\d+bb\./, "/600x600bb."), sizes: "600x600", type: "image/jpeg"}] : [];
     ms.metadata = new MediaMetadata({title: tr.t, artist: tr.a || P.al.a, album: P.al.t + " · " + T("Face {0}", {0: P.sides[P.side] ? P.sides[P.side].l : "A"}), artwork: art});

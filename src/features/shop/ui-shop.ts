@@ -115,7 +115,7 @@ function renderShop() {
       bar.appendChild(b);
     });
     body.textContent = ""; endNews(); endNews = () => {};
-    if (cur === "news") { counts.news = 0; void import("../sorties/ui-sorties").then(m => { if (body.isConnected && tabNow() === "news" && !curAl) { body.textContent = ""; endNews = m.drawSorties(body, view); if (TOPS.news) { view.scrollTop = TOPS.news; TOPS.news = 0; } } }, () => { body.replaceChildren(el("p", "muted", T("Impossible d'ouvrir les sorties : vérifie ta connexion."))); }); }
+    if (cur === "news") { counts.news = 0; void import("../sorties/ui-sorties").then(m => { if (body.isConnected && tabNow() === "news" && !curAl) { body.textContent = ""; endNews = m.drawSorties(body, view); if (TOPS.news) { view.scrollTop = TOPS.news; TOPS.news = 0; } } }, () => { if (body.isConnected && tabNow() === "news" && !curAl) body.replaceChildren(el("p", "muted", T("Impossible d'ouvrir les sorties : vérifie ta connexion."))); }); }
     else if (cur === "wish") drawWish(body); else if (cur === "scan") drawScan(body); else drawCompare(body);
   };
   draw(); if (tabNow() === "wish" && TOPS.wish) { view.scrollTop = TOPS.wish; TOPS.wish = 0; }
@@ -157,7 +157,7 @@ function drawCompare(body: HTMLElement) {
   inp.addEventListener("keydown", e => { if (e.key === "Enter") inp.blur(); });
   /* raccourcis tirés de TES listes (rien d'inventé) : masqués pendant une recherche */
   const quick = el("div", "shop-quick"); body.appendChild(quick);
-  const mode = () => { quick.hidden = inp.value.trim().length >= 2; wipe.hidden = !inp.value; };
+  const mode = () => { quick.hidden = enough(inp.value); wipe.hidden = !inp.value; };
   inp.addEventListener("input", mode);
   inp.value = LAST.q; if (LAST.list) show(LAST.list, LAST.web || null); else if (LAST.q) look(0);   // quittée avant la réponse : la recherche reprend
   mode();

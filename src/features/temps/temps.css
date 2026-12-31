@@ -20,6 +20,7 @@
 .rtm-pin{position:absolute;left:0;top:0;width:0;height:0;pointer-events:auto;touch-action:none}
 .rtm-pin .cov{position:absolute;left:-19px;top:-19px;width:38px;height:38px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px #fff,0 5px 16px rgb(0 0 0 / .6);transition:transform var(--dur-spring) var(--spring),opacity .2s}
 .rtm-pin::after{content:"";position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 8px rgb(255 255 255 / .7);opacity:0;transition:opacity .2s}
+.rtm-pin::before{content:"";position:absolute;left:-22px;top:-22px;width:44px;height:44px;border-radius:50%}   /* de quoi le toucher */
 .rtm-pin.dot .cov{transform:scale(.1);opacity:0}.rtm-pin.dot::after{opacity:.9}.rtm-pin.dot{pointer-events:none}
 .rtm-pin.far{visibility:hidden}
 .rtm-pin.on{z-index:2}

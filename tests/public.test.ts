@@ -107,6 +107,17 @@ describe("Communauté publique : le service", () => {
     expect(S.okCover("javascript:alert(1)")).toBeNull();
   });
 
+  it("un avis publié avant sur un nom fait seulement de signes (« ÷ ») : on le retrouve pour le modifier et le retirer, sans toucher à « + » qui partageait sa clé", async () => {
+    acc.user = {id: ME, email: ""}; const S = await svc(), st = await import("../src/core/store"), r = st.saveReview({id: "d", t: "÷", a: "Ed Sheeran", year: 2017} as Album, null, 7, "");
+    const online = [{id: "plus", item_key: "edsheeran|#", artist: "Ed Sheeran", title: "+", track: null}, {id: "div", item_key: "edsheeran|#", artist: "Ed Sheeran", title: "÷", track: null}], gone: string[] = [];
+    const found = (u: string) => online.filter(x => u.includes("item_key=eq." + x.item_key + "&") && u.includes("title=eq." + x.title + "&") && u.includes("artist=eq.Ed Sheeran") && u.includes("track=is.null"));
+    route = c => { if (c.method === "DELETE") { gone.push(...found(c.url + "&").map(x => x.id)); return [200, undefined]; } return c.method === "GET" ? [200, found(c.url)] : [200, [rev("div", ME, "Tao")]]; };
+    await S.publish(r); expect(calls.some(c => c.method === "POST")).toBe(false); expect(calls.find(c => c.method === "PATCH")!.url).toContain("id=eq.div");
+    await S.unpublish(r); expect(gone).toEqual(["div"]);
+    expect([S.isSame(r, rev("a", ME, "", online[1]) as never), S.isSame(r, rev("b", ME, "", online[0]) as never), S.isSame(r, rev("c", ME, "", {item_key: "edsheeran|÷#", title: "÷"}) as never)]).toEqual([true, false, true]);
+    calls = []; await S.unpublish({a: "Tatsuro Yamashita", t: "For You", tr: null}); expect(calls).toHaveLength(1);   // un nom ordinaire : une seule clé, une seule demande
+  });
+
   it("sans compte : publier, signaler, bloquer sont refusés avant tout envoi", async () => {
     const S = await svc(), st = await import("../src/core/store");
     const r = st.saveReview({id: "x", t: "T", a: "A"} as Album, null, 5, "");

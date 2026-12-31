@@ -51,9 +51,10 @@ export function shelf3d(o: Opts): Shelf3D {
     free.forEach(n => { n.root.hidden = true; });
     if (mid !== now) { now = mid; const r = list[mid]; rail.setAttribute("aria-valuenow", String(mid + 1)); rail.setAttribute("aria-valuetext", r.al.t + ", " + r.al.a); if (held) try { navigator.vibrate?.(4); } catch (e) { /* iPhone */ } o.pass(r); }
   };
-  const ask = () => { if (!raf) raf = requestAnimationFrame(paint); }, settled = () => { clearTimeout(still); still = setTimeout(() => { if (dead || held || !list[now]) return; sharpen(list[now]); o.rest(list[now]); }, 170); };
+  const ask = () => { if (!raf) raf = requestAnimationFrame(paint); }, settled = () => { clearTimeout(still); still = setTimeout(() => { still = undefined; if (dead || held || !list[now]) return; sharpen(list[now]); o.rest(list[now]); }, 170); };
   rail.addEventListener("scroll", () => { ask(); settled(); }, {passive: true});
-  rail.addEventListener("touchstart", () => { held = true; moves++; }, {passive: true}); for (const t of ["touchend", "touchcancel"]) rail.addEventListener(t, () => { held = false; settled(); }, {passive: true});
+  /* la fin de l'appui s'écoute sur ce qu'on a touché : si le rayon est refait entre-temps, il est seul à la recevoir */
+  rail.addEventListener("touchstart", e => { held = true; moves++; const n = e.target!, up = () => { for (const t of ["touchend", "touchcancel"]) n.removeEventListener(t, up); held = false; settled(); }; for (const t of ["touchend", "touchcancel"]) n.addEventListener(t, up, {passive: true}); }, {passive: true});
   const go = (i: number, smooth = true) => { moves++; rail.scrollTo({left: Math.max(0, Math.min(last(), i)) * step, behavior: smooth && !calm() ? "smooth" : "auto"}); };
   rail.addEventListener("click", e => { const b = rail.getBoundingClientRect(), k = under((e.clientX - b.left - b.width / 2) / (b.width / rail.offsetWidth || 1), s); if (!k) { const r = list[Math.round(pos())]; if (r) o.tap(r); } else go(Math.round(pos()) + k); });
   rail.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); const r = list[now]; if (r) o.tap(r); return; } const n = ({ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 6, PageDown: -6, Home: -9999, End: 9999} as Record<string, number>)[e.key]; if (!n) return; e.preventDefault(); e.stopPropagation(); go(Math.round(pos()) + n); });
@@ -63,11 +64,12 @@ export function shelf3d(o: Opts): Shelf3D {
   return {
     box, front: () => list[now] || null, spin(on) { box.classList.toggle("playing", on); },
     set(l, at) {
-      list = l; const had = l.findIndex(r => r.k === at), i = had >= 0 ? had : Math.min(3, Math.floor(l.length / 2));   // jamais tout au bout : on voit des disques des deux côtés
+      /* refait pendant qu'on le fait défiler (un prix arrive, un cœur part) : on reste sur le disque qu'on regarde */
+      const seen = (held || still) && list[now] ? l.findIndex(r => r.k === list[now].k) : -1, had = seen >= 0 ? seen : l.findIndex(r => r.k === at); list = l; const i = had >= 0 ? had : Math.min(3, Math.floor(l.length / 2));   // jamais tout au bout : on voit des disques des deux côtés
       rail.setAttribute("aria-valuemax", String(l.length)); ink.replaceChildren(...l.map(() => el("i"))); pool.forEach(n => { n.i = -1; n.root.hidden = true; }); now = -1; box.classList.toggle("alone", l.length < 2);
       if (!box.clientWidth) { now = i; return; } step = (ink.firstElementChild as HTMLElement | null)?.offsetWidth || step; s = parseFloat(getComputedStyle(stage).height) || s; rail.scrollLeft = i * step; paint(); settled();
     },
-    async to(k, ms = 1500) { const i = list.findIndex(r => r.k === k); if (i < 0) return; const me = ++moves; await glide(rail, i * step, calm() ? 0 : ms, () => !dead && me === moves); },
+    async to(k, ms = 1500) { const i = list.findIndex(r => r.k === k); if (i < 0) return; const me = ++moves; await glide(rail, i * step, calm() ? 0 : ms, () => !dead && me === moves); if (!dead) { cancelAnimationFrame(raf); paint(); } },   // sans animation, le disque de devant est déjà le bon quand on répond
     end() { dead = true; cancelAnimationFrame(raf); clearTimeout(still); ro?.disconnect(); }
   };
 }

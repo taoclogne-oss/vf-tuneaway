@@ -50,9 +50,9 @@ export function openMelange(o: {genre?: string | null; mix?: Mix | null} = {}) {
   const settle = (moved: "a" | "b") => {
     const [fix, free] = moved === "a" ? [A, B] : [B, A]; let other = free;
     if (!mixOf(fix.id, free.id)) { const l = partners(fix.id); other = l.reduce((m, b) => (mixOf(fix.id, b.id)!.lines.length > mixOf(fix.id, m.id)!.lines.length ? b : m), l[0]); }
-    if (moved === "a") B = other; else A = other; wheels(); show();
+    if (moved === "a") B = other; else A = other; wheels(true); show();
   };
-  const wheels = () => { wa.set(partners(B.id), A); wb.set(partners(A.id), B); };
+  const wheels = (wait = false) => { wa.set(partners(B.id), A, wait); wb.set(partners(A.id), B, wait); };
   const chance = async () => {
     unlock(); const m = lucky(pairKey(A.id, B.id)), flip = Math.random() < .5, a = base(flip ? m.b : m.a)!, b = base(flip ? m.a : m.b)!;
     /* le temps du tour, chaque roue montre tout ; elles s'arrêtent l'une après l'autre, et la musique part */
@@ -65,7 +65,7 @@ export function openMelange(o: {genre?: string | null; mix?: Mix | null} = {}) {
   const show = () => {
     mix = mixOf(A.id, B.id)!; songs = songsOf(mix); cur = Math.max(0, songs.indexOf(P.al as Album)); color("a", A); color("b", B); deck.classList.remove("apart"); SET.mix = A.id + "," + B.id; saveSet();
     const nom = mixName(mix), h = el("h2", "", nom || label()), g = mix.genre, title = g ? btn("mx-name", null, () => { layer.close(); NAV.go("atlas"); openGenre(g); }) : el("div", "mx-name"); title.appendChild(h); if (g) { title.insertAdjacentHTML("beforeend", ICON.right); title.setAttribute("aria-label", T("Voir la fiche") + " : " + nom); }
-    const all = btn("pill", null, fill); all.innerHTML = ICON.crate; all.appendChild(el("span", "", T("Remplir le bac"))); res.replaceChildren(title, svgBtn("ib", ICON.share, T("Partager ce mélange"), share), all);
+    const all = btn("pill", null, fill); all.setAttribute("aria-label", T("Remplir le bac")); all.innerHTML = ICON.crate; all.appendChild(el("span", "", T("Remplir le bac"))); res.replaceChildren(title, svgBtn("ib", ICON.share, T("Partager ce mélange"), share), all);
     deck.setAttribute("aria-label", T("Écouter") + " : " + label());
     list.replaceChildren(...songs.map((al, i) => {
       const r = el("div", "hrow"), m = btn("hmain", null), tx = el("div"), pic = cover(al), ic = el("i", "mx-ic"), acts = el("div", "hacts"); pic.appendChild(ic); tx.append(el("b", "", al.hit), el("span", "", al.a + (al.year ? " · " + al.year : ""))); m.append(pic, tx);
@@ -89,7 +89,7 @@ export function openMelange(o: {genre?: string | null; mix?: Mix | null} = {}) {
     try { await navigator.clipboard.writeText(url); toast(T("Lien copié")); } catch (e) { toast(url); }
   };
 
-  const dice = btn("pill mx-dice", null, () => void chance()); dice.innerHTML = ICON.dice; dice.appendChild(el("span", "", T("Au hasard")));
+  const dice = btn("pill mx-dice", null, () => void chance()); dice.setAttribute("aria-label", T("Au hasard")); dice.innerHTML = ICON.dice; dice.appendChild(el("span", "", T("Au hasard")));
   const h1 = el("h1", "mx-h", T("Mélangeur")); h1.tabIndex = -1; top.append(svgBtn("ib", ICON.x, T("Fermer"), () => layer.close()), h1, el("span", "ra-gap"), dice);
   change = m => { A = base(m.a)!; B = base(m.b)!; wheels(); show(); };
   wheels(); show(); h1.focus({preventScroll: true});

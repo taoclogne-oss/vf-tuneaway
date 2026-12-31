@@ -115,6 +115,11 @@ describe("Apple seul : jamais Deezer, jamais plus de 20 demandes par minute", ()
     const al = {id: "dz123", t: "Disque Test", a: "Artiste Test"}, tr = await go(D.albumTracks(al));
     expect(tr.map((t: {t: string}) => t.t)).toEqual(["Titre 1", "Titre 2"]); expect(tr[0].src).toMatch(/itunes\.apple\.com/); expect(tr[0].url).toContain("music.apple.com"); expect(al.id).toBe("dz123"); expect(seen.some(x => /deezer/.test(x.u))).toBe(false);
   });
+  it("deux disques sans numéro (vinyles scannés) : chacun joue sa musique, jamais celle de l'autre", async () => {
+    const named = (t: string, id: number) => ({results: [{...song(id), collectionId: id, collectionName: t, trackName: "Piste de " + t}]}), seen = apple(u => /Deux/.test(u) ? named("Deux", 2) : /Un/.test(u) ? named("Un", 1) : /lookup\?id=1&/.test(u) ? named("Un", 1) : /lookup\?id=2&/.test(u) ? named("Deux", 2) : {results: []});
+    const D = await svc(), of = async (t: string) => (await go(D.albumTracks({t, a: "Artiste Test"}))).map((x: {t: string}) => x.t); expect([await of("Un"), await of("Deux"), await of("Un")]).toEqual([["Piste de Un"], ["Piste de Deux"], ["Piste de Un"]]); expect(seen.length).toBeGreaterThan(1);
+    const miles = await go(D.albumTracks({t: "Kind of Blue", a: "Miles Davis"})); expect(miles).toEqual([]);   // un nom en « M » n'est pas un numéro d'essai (« m1 ») : jamais huit pistes inventées
+  });
   it("aucun extrait nulle part : la liste des pistes reste, sans source (l'écran dit « Pas d'extrait »)", async () => {
     apple(u => u.includes("lookup") ? {results: [song(1, null)]} : {results: []}); const D = await svc(), tr = await go(D.albumTracks({id: "7", t: "Disque Test", a: "Artiste Test"})); expect(tr.map((t: {src: unknown}) => t.src)).toEqual([null]);
   });

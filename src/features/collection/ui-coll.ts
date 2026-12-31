@@ -183,7 +183,7 @@ function drawBib(b: HTMLElement) {
   if (!H.length && !L.length && !O.length) {
     b.appendChild(emptyState({icon: ICON.vinyl, title: T("Ta bibliothèque est vide"),
       text: T("Pendant l'écoute, le cœur garde un morceau et le marque-page met un disque de côté. Sur la fiche vinyle (Shop) : « Je l'ai ».")}));
-    const ways = el("div", "co-ways"); ways.append(log().length ? btn("pill cop", T("Ouvrir le Bac"), () => NAV.go("bac")) : btn("pill cop", T("Écouter le disque du jour"), () => NAV.go("deck")), btn("pill ghost", T("Ouvrir l'Atlas"), () => NAV.go("atlas"))); b.appendChild(ways);   // jamais un écran vide sans porte de sortie
+    const ways = el("div", "co-ways"); ways.append(log().length ? btn("pill", T("Ouvrir le Bac"), () => NAV.go("bac")) : btn("pill", T("Écouter le disque du jour"), () => NAV.go("deck")), btn("pill ghost", T("Ouvrir l'Atlas"), () => NAV.go("atlas"))); b.appendChild(ways);   // jamais un écran vide sans porte de sortie
     return;
   }
   const head = (id: Kept, title: string, n: number) => {
@@ -226,7 +226,7 @@ function drawCrates(b: HTMLElement) {
   if (openId) { const c = C.find(x => x.id === openId); if (c) { drawCrate(b, c); return; } openId = null; }
   const f = el("form", "inrow"), inp = el("input"); inp.placeholder = T("Nouvelle playlist (ex. Jazz dimanche matin)"); inp.maxLength = 40; inp.setAttribute("aria-label", T("Nom de la nouvelle playlist")); inp.value = draft; inp.addEventListener("input", () => { draft = inp.value; });
   const ok = btn("pill cop", T("Créer")); ok.type = "submit"; f.append(inp, ok);
-  f.addEventListener("submit", e => { e.preventDefault(); const n = inp.value.trim(); if (!n) return; draft = ""; newCrate(n); showColl(); }); b.appendChild(f);
+  f.addEventListener("submit", e => { e.preventDefault(); const n = inp.value.trim(); if (!n) { inp.focus(); return; } draft = ""; newCrate(n); showColl(); }); b.appendChild(f);
   if (!C.length) b.appendChild(emptyState({icon: ICON.crate, title: T("Une playlist d'albums, rien qu'à toi"), text: T("Une humeur, un voyage, une soirée… Tu peux l'envoyer à un ami : il reçoit un lien.")}));
   const grid = el("div", "crts"); if (C.length) b.appendChild(grid);
   C.forEach(c => {

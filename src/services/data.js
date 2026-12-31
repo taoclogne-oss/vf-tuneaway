@@ -335,10 +335,12 @@ async function resolveNow(it, prio, tag) {
 
 /* ---------- pistes d'un album ---------- */
 const trMem = new Map();
+/** où sont gardés ses morceaux ; un vinyle scanné n'a pas de numéro : son nom le désigne (sinon tous partageraient la même place, et l'un jouerait la musique de l'autre) */
+const trId = al => String(al.id || "") || ukey(al.a) + "|" + ukey(al.t);
 /** prépare les pistes du disque qu'on regarde, sans gêner ce que la personne vient de toucher */
 export const warmTracks = al => { if (!offline() && !itunesDown()) albumTracks(al, -5).catch(() => {}); };
 export function albumTracks(al, prio = NOW - 1) {
-  const id = String(al.id || ""), k = "ph17t:" + id;
+  const id = trId(al), k = "ph17t:" + id;
   if (trMem.has(k)) { if (prio < NOW) bump("trk:" + id, prio); return trMem.get(k); }
   /* (pistes gardées du temps de Deezer : leurs extraits ont expiré, on les redemande à Apple) */
   try { const c = JSON.parse(localStorage.getItem(k) || "null"); if (c && Date.now() - c.at < 7 * 864e5 && c.v && c.v.length && !String(c.v[0].id).startsWith("dzt")) { const p = Promise.resolve(c.v); trMem.set(k, p); return p; } } catch (e) { /* */ }
@@ -350,8 +352,8 @@ const songs = async (id, cc, prio, tag) => rows(await ask("lookup?id=" + id + "&
   .sort((x, y) => (x.discNumber || 1) - (y.discNumber || 1) || (x.trackNumber || 0) - (y.trackNumber || 0))
   .map((r, i) => ({i, n: r.trackNumber || i + 1, disc: r.discNumber || 1, t: clean(r.trackName), a: clean(r.artistName), ms: r.trackTimeMillis || 0, src: safeUrl(r.previewUrl), id: String(r.trackId), url: safeUrl(r.trackViewUrl)}));
 async function tracksNow(al, prio) {
-  const id = String(al.id || "");
-  if (CONFIG.source === "mock" || id.startsWith("m")) return Array.from({length: 8}, (_, i) => ({i, n: i + 1, disc: 1, t: (al.t || "Piste") + " · " + (i + 1), a: al.a, ms: 180000 + i * 20000, src: null, id: "m" + i}));
+  const id = trId(al);
+  if (CONFIG.source === "mock" || String(al.id || "").startsWith("m")) return Array.from({length: 8}, (_, i) => ({i, n: i + 1, disc: 1, t: (al.t || "Piste") + " · " + (i + 1), a: al.a, ms: 180000 + i * 20000, src: null, id: "m" + i}));
   const own = /^\d+$/.test(id) ? id : al.appleId || null, first = al.cc || "FR";
   /* un extrait au moins, sinon le même disque dans un autre catalogue */
   const good = tr => tr.some(t => t.src); let had = [];
@@ -368,7 +370,7 @@ export async function refreshTrack(tr) {
   if (!/^\d+$/.test(String(tr && tr.id))) return null;
   try { return safeUrl((rows(await ask("lookup?id=" + tr.id + "&country=FR", NOW - 1, "trk"))[0] || {}).previewUrl); } catch (e) { return null; }
 }
-export function forgetTracks(al) { const k = "ph17t:" + String(al.id || ""); trMem.delete(k); try { localStorage.removeItem(k); } catch (e) { /* */ } }
+export function forgetTracks(al) { const k = "ph17t:" + trId(al); trMem.delete(k); try { localStorage.removeItem(k); } catch (e) { /* */ } }
 /** les morceaux d'un artiste (numéro Apple), avec leur album : page de l'artiste, « Mes goûts » */
 const topMem = new Map();
 export function artistSongs(am, limit = 12) {

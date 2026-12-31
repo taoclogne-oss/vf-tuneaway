@@ -56,10 +56,11 @@ async function pump() {
 }
 /** ni le relais ni Discogs n'ont répondu */
 const MUTE = "discogs silent";
-/** après un échec : « introuvable » est une réponse ; sinon l'appli n'insiste pas d'elle-même pendant un moment, et si personne ne répond, ceux qui attendaient derrière le savent tout de suite */
-function failed(e: Error) {
+/** après un échec : « introuvable » est une réponse ; sinon l'appli n'insiste pas d'elle-même pendant un moment, et si personne ne répond, ceux qui attendaient derrière le savent tout de suite.
+ *  Une demande de fond restée sans réponse n'arrête que ses semblables : ce que la personne regarde a peut-être déjà ses premières réponses */
+function failed(e: Error, calm: boolean) {
   if (/^discogs 4(?!29)/.test(e.message)) { rests.discogs.ok(); return; }
-  rests.discogs.fail(); (e.message === MUTE ? lanes : [lanes[1]]).forEach(l => l.splice(0).forEach(j => j.no(e)));
+  rests.discogs.fail(); (e.message === MUTE && !calm ? lanes : [lanes[1]]).forEach(l => l.splice(0).forEach(j => j.no(e)));
 }
 /** une requête Discogs, dans la file d'attente.
  *  Requête directe (Discogs l'autorise depuis une page web) ; l'ancienne méthode JSONP reste en secours
@@ -85,7 +86,7 @@ export function dGet(path: string, o?: DOpts): Promise<Json> {
     return r.data as Json;
   };
   const calm = !!(o && o.calm); if (calm && rests.discogs.on()) return Promise.reject(new Error(MUTE));
-  return new Promise<Json>((ok, no) => { lanes[calm ? 1 : 0].push({go: () => run().then(v => { rests.discogs.ok(); ok(v); }, (e: Error) => { failed(e); no(e); }), no}); if (!calm) wake(); void pump(); });
+  return new Promise<Json>((ok, no) => { lanes[calm ? 1 : 0].push({go: () => run().then(v => { rests.discogs.ok(); ok(v); }, (e: Error) => { failed(e, calm); no(e); }), no}); if (!calm) wake(); void pump(); });
 }
 const rd = <T>(k: string, h: number): T | undefined => { try { const c = JSON.parse(localStorage.getItem(k) || "null"); if (c && Date.now() - c.at < h * 3600e3) return c.v as T; } catch (e) { /* */ } return undefined; };
 const wr = (k: string, v: unknown) => { try { localStorage.setItem(k, JSON.stringify({at: Date.now(), v})); } catch (e) { /* plein */ } };
