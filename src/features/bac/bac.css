@@ -87,6 +87,6 @@
 /* texte agrandi : la tranche a une hauteur fixe, ses deux textes gardent leur taille */
 html[data-text] .rec-top b{font-size:13.500px}
 html[data-text] .rec-top span{font-size:12px}
-@media (max-width:374px){.bac-mix{padding:0 9px}.bac-mix span{display:none}.bac-title h1{font-size:22px}.daybadge{padding-right:13px}.crow{padding:10px 12px 12px}.daycard .dc-art{width:104px}.daycard{gap:14px}}
+@media (max-width:374px){.bac-mix{padding:0 11px 0 8px;letter-spacing:-.02em}.bac-title h1{font-size:22px}.daybadge{padding-right:13px}.crow{padding:10px 12px 12px}.daycard .dc-art{width:104px}.daycard{gap:14px}}
 @media (max-height:720px){.bac-title h1{font-size:23px}.crow{padding:9px 16px 11px}.crow .rb{width:52px;height:52px}.crow .big{min-height:52px}}
 @media (min-width:700px){.crow{width:min(560px,100%);margin:0 auto}}

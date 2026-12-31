@@ -27,15 +27,15 @@ export interface TimeMode { close(): void; go(y: number): void; /** pays touché
 
 export function openTime(host: TimeHost, first?: number | null): TimeMode {
   const {wrap, globe: G} = host; let y = near(first || Number(SET.year) || 1990), hits = hitsOf(y), cur = 0, dead = false, raf = 0, held = false, rest: ReturnType<typeof setTimeout> | undefined;
-  const w = el("section", "tm"); w.setAttribute("role", "dialog"); w.setAttribute("aria-label", T("Remonter le temps"));
-  const top = el("header", "tm-top"), year = el("h1", "tm-y"), pins = el("div", "tm-pins"), low = el("div", "tm-low"), cards = el("div", "tm-cards"), rule = el("div", "tm-rule"), play = btn("tm-play cop", null), title = el("div", "tm-tt");
-  title.append(el("span", "", T("Ce que le monde écoutait en")), year); year.tabIndex = -1; top.append(svgBtn("ib tm-x", ICON.x, T("Fermer"), () => me.close()), title, play); low.append(cards, rule); w.append(pins, top, low);
+  const w = el("section", "rtm"); w.setAttribute("role", "dialog"); w.setAttribute("aria-label", T("Remonter le temps"));
+  const top = el("header", "rtm-top"), year = el("h1", "rtm-y"), pins = el("div", "rtm-pins"), low = el("div", "rtm-low"), cards = el("div", "rtm-cards"), rule = el("div", "rtm-rule"), play = btn("rtm-play cop", null), title = el("div", "rtm-tt");
+  title.append(el("span", "", T("Ce que le monde écoutait en")), year); year.tabIndex = -1; top.append(svgBtn("ib rtm-x", ICON.x, T("Fermer"), () => me.close()), title, play); low.append(cards, rule); w.append(pins, top, low);
   const ctx = () => ({kind: "trail", label: String(y)}), key = (i: number) => "tm:" + y + ":" + i, mine = () => hits.findIndex(h => h.al === P.al);
 
   /* ---------- la règle ---------- */
-  const years = Array.from({length: LAST - FIRST + 1}, (_, i) => FIRST + i), ink = el("div", "tm-ink"); rule.tabIndex = 0; rule.setAttribute("role", "slider"); rule.setAttribute("aria-label", T("Année")); rule.setAttribute("aria-valuemin", String(FIRST)); rule.setAttribute("aria-valuemax", String(LAST));
+  const years = Array.from({length: LAST - FIRST + 1}, (_, i) => FIRST + i), ink = el("div", "rtm-ink"); rule.tabIndex = 0; rule.setAttribute("role", "slider"); rule.setAttribute("aria-label", T("Année")); rule.setAttribute("aria-valuemin", String(FIRST)); rule.setAttribute("aria-valuemax", String(LAST));
   ink.style.width = (years.length - 1) * STEP + "px"; for (const a of years) { const t = el("i", a % 10 === 0 ? "ten" : a % 5 === 0 ? "five" : ""); t.style.left = (a - FIRST) * STEP + "px"; if (a % 10 === 0) t.dataset.y = String(a); ink.appendChild(t); }
-  rule.append(ink, el("b", "tm-now")); const at = () => near(FIRST + rule.scrollLeft / STEP);
+  rule.append(ink, el("b", "rtm-now")); const at = () => near(FIRST + rule.scrollLeft / STEP);
   const say = (a: number) => { year.textContent = String(a); rule.setAttribute("aria-valuenow", String(a)); };
   rule.addEventListener("scroll", () => { const a = at(); if (a !== +year.textContent!) { say(a); try { if (held) navigator.vibrate?.(4); } catch (e) { /* iPhone */ } } clearTimeout(rest); rest = setTimeout(() => { if (!held && !dead && at() !== y) set(at(), living() && mine() >= 0); }, REST_MS); }, {passive: true});
   rule.addEventListener("touchstart", () => { held = true; }, {passive: true}); for (const t of ["touchend", "touchcancel"]) rule.addEventListener(t, () => { held = false; unlock(); rule.dispatchEvent(new Event("scroll")); }, {passive: true});
@@ -49,20 +49,20 @@ export function openTime(host: TimeHost, first?: number | null): TimeMode {
 
   /* ---------- les chansons de l'année ---------- */
   const card = (h: Hit, i: number) => {
-    const c = el("div", "tm-card"), m = btn("tm-main", null, () => { if (i === cur && P.al === h.al && P.state !== "end" && P.state !== "ready") { if (P.state !== "loading") tapPlay(); } else start(i); }), pic = cover(h.al), tx = el("div"); pic.appendChild(el("i", "tm-ic"));
+    const c = el("div", "rtm-card"), m = btn("rtm-main", null, () => { if (i === cur && P.al === h.al && P.state !== "end" && P.state !== "ready") { if (P.state !== "loading") tapPlay(); } else start(i); }), pic = cover(h.al), tx = el("div"); pic.appendChild(el("i", "rtm-ic"));
     tx.append(el("small", "", landName(h.cc)), el("b", "", h.al.hit), el("span", "", h.al.a)); m.append(pic, tx); c.append(m, svgBtn("hb", ICON.vinyl, T("Fiche du disque") + " : " + h.al.t, () => albumSheet(h.al, {ctx: ctx()}))); return c;
   };
-  const extra = (icon: string, name: string, act: () => void) => { const b = btn("tm-card tm-more", null, act); b.innerHTML = icon; b.appendChild(el("span", "", name)); return b; };
-  const apple = el("div", "tm-apple");
+  const extra = (icon: string, name: string, act: () => void) => { const b = btn("rtm-card rtm-more", null, act); b.innerHTML = icon; b.appendChild(el("span", "", name)); return b; };
+  const apple = el("div", "rtm-apple");
   const draw = () => {
     cards.replaceChildren(...hits.map(card), extra(ICON.crate, T("Remplir le bac"), fill), extra(ICON.share, T("Partager {0}", {0: y}), share)); cards.scrollLeft = 0;
-    pins.replaceChildren(...[...new Map(hits.map((h, i) => [h.cc, i]).reverse() as [string, number][])].reverse().map(([cc, i]) => { const b = btn("tm-pin", null, () => start(hits.findIndex((h, j) => h.cc === cc && j > cur) >= 0 && hits[cur]?.cc === cc ? hits.findIndex((h, j) => h.cc === cc && j > cur) : i)); b.dataset.cc = cc; b.setAttribute("aria-label", landName(cc) + " : " + hits[i].al.hit); b.appendChild(cover(hits[i].al)); return b; }));
+    pins.replaceChildren(...[...new Map(hits.map((h, i) => [h.cc, i]).reverse() as [string, number][])].reverse().map(([cc, i]) => { const b = btn("rtm-pin", null, () => start(hits.findIndex((h, j) => h.cc === cc && j > cur) >= 0 && hits[cur]?.cc === cc ? hits.findIndex((h, j) => h.cc === cc && j > cur) : i)); b.dataset.cc = cc; b.setAttribute("aria-label", landName(cc) + " : " + hits[i].al.hit); b.appendChild(cover(hits[i].al)); return b; }));
     paint();
   };
   const paint = () => {
     const i = mine(), live = i >= 0 && living(), now = i >= 0 ? hits[i] : null; play.innerHTML = live ? ICON.pause : ICON.play; play.setAttribute("aria-label", (live ? T("Mettre en pause") : T("Écouter")) + " : " + y); w.classList.toggle("playing", i >= 0 && P.state === "playing");
-    [...cards.children].forEach((c, j) => { c.classList.toggle("on", j === i); const ic = c.querySelector(".tm-ic"); if (ic) ic.innerHTML = j === i && live ? ICON.pause : ICON.play; });
-    pins.querySelectorAll<HTMLElement>(".tm-pin").forEach(p => { const own = now?.cc === p.dataset.cc; p.classList.toggle("on", own); if (own && now) { const c = cover(now.al); p.replaceChildren(c); } });
+    [...cards.children].forEach((c, j) => { c.classList.toggle("on", j === i); const ic = c.querySelector(".rtm-ic"); if (ic) ic.innerHTML = j === i && live ? ICON.pause : ICON.play; });
+    pins.querySelectorAll<HTMLElement>(".rtm-pin").forEach(p => { const own = now?.cc === p.dataset.cc; p.classList.toggle("on", own); if (own && now) { const c = cover(now.al); p.replaceChildren(c); } });
     apple.replaceChildren(...(now ? [el("span", "", T("Extrait 30 s")), appleLink(now.al)] : [])); if (!apple.isConnected) low.insertBefore(apple, rule);
   };
   const show = (i: number, ms = 1100) => {

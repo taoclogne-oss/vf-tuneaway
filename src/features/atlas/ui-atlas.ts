@@ -150,11 +150,12 @@ export function mountAtlas(view: HTMLElement) {
   const key = (cls: string, icon: string, name: () => string, act: () => void) => { const b = btn(cls, null, act), s = el("span", "", name()); b.innerHTML = icon; b.appendChild(s); words.push([s, name]); return b; };
   /* le musée est chargé à la demande */
   const mus = key("a-place dock-musee", ICON.museum, () => T("Musée"), () => { stopPreview(); void import("../musee/ui-musee").then(m => m.openMusee()).catch(() => toast(T("Le musée n'a pas pu s'ouvrir : vérifie ta connexion."))); });
-  const quiz = key("a-place dbtn", ICON.target, () => T("Défi"), () => { stopPreview(); quizMenu(); });
+  const quiz = key("a-place dbtn", ICON.trophy, () => T("Défi"), () => { stopPreview(); quizMenu(); });
   trip.append(key("dbtn", ICON.far, () => T("Ailleurs"), () => ailleurs()), key("dbtn", ICON.plane, () => T("Avion"), () => flightSheet()), key("dbtn a-time", ICON.rewind, () => T("Remonter le temps"), () => openYear()));
   dock.append(mus, trip, quiz); wrap.appendChild(dock); setGenreSearch(searchGenres);
   /* textes, redits quand la langue change (le globe n'est pas touché) */
   relabel = () => {
+    time?.close();   // « Remonter le temps » resté ouvert derrière les Réglages : il se rouvrira dans la bonne langue
     bk.textContent = T("Atlas · {0} genres", {0: WORLD.length + SCENES10.length});
     find.setAttribute("aria-label", T("Rechercher"));
     words.forEach(([s, name]) => { s.textContent = name(); });

@@ -269,7 +269,7 @@ export function markViewed(al: Album) { const k = akey(al); if (!k || k === "|" 
 
 /* ---------- journal d'écoute (passeport hebdomadaire) ---------- */
 export interface LogEntry { k: string; t: number; a: string; al: string; cover: string | null; y: number | null; c: string | null; sc: string | null; g: string | null; /** identifiant et source du disque, pour le relancer sans le rechercher (absents des vieilles entrées) */ id?: string; src?: string | null }
-/* ---------- le vrai vinyle posé chez soi (Mon étagère) : les plus récents d'abord ---------- */
+/* ---------- le vrai vinyle posé chez soi (Mes vinyles) : les plus récents d'abord ---------- */
 export interface Spin { k: string; at: number }
 const SPINS: Spin[] = ld<Spin[]>("spins", []), dayAt = (t: number) => new Date(t).toDateString();
 export const spins = (): readonly Spin[] => SPINS;

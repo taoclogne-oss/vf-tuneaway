@@ -176,6 +176,7 @@ export const SHOP: Dict = {
   "Éditions live": ["Live editions", "Ediciones en directo", "Live-Pressungen", "Edizioni live", "ライブ盤"],
   "Disquaires proches": ["Record shops nearby", "Tiendas de discos cercanas", "Plattenläden in der Nähe", "Negozi di dischi vicini", "近くのレコード店"],
   "Autour de toi": ["Around you", "Cerca de ti", "In deiner Nähe", "Intorno a te", "近くのお店"],
+  "À trouver en vinyle": ["Find on vinyl", "Para buscar en vinilo", "Auf Vinyl finden", "Da trovare in vinile", "レコードで探す"],
   "Vus récemment": ["Recently viewed", "Vistos hace poco", "Zuletzt angesehen", "Visti di recente", "最近見たもの"],
   "Ton édition": ["Your edition", "Tu edición", "Deine Pressung", "La tua edizione", "あなたの盤"],
   "Recherchée": ["Wanted", "Buscada", "Gesucht", "Cercata", "探している盤"],

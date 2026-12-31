@@ -54,7 +54,7 @@
 .pt-grid.two .ra-d{width:min(100%,220px)}
 /* la carte prend la place qui reste sous les disques, jamais coupée */
 .pt-stage.top{flex:none}
-.pt-end.grow{flex:1;min-height:min(50vw,220px)}
+.pt-end.roomy{flex:1;min-height:min(50vw,220px)}
 .pt-map{flex:1;position:relative;margin:0 calc(-1 * var(--gut))}
 .pt-fit>.pt-map{height:100%}
 .pt-map>.rc-map{-webkit-mask:linear-gradient(transparent,#000 17%);mask:linear-gradient(transparent,#000 17%);position:absolute;left:50%;top:50%;width:auto;margin:0;transform:translate(-50%,-50%)}

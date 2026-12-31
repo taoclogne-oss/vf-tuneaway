@@ -28,7 +28,9 @@ describe("Mélangeur : trouver un mélange", () => {
     for (const g of WORLD) { const b = baseFor(g.id); if (b) expect([g.id, !!base(b)]).toEqual([g.id, true]); }
   });
   it("le lien partagé se relit ; un lien abîmé ne donne rien", () => {
-    const m = mixOf("rap", "rock")!; expect(readMix(mixHash(m))).toBe(m); expect(readMix("#melange=rock,rap")).toBe(m); for (const bad of ["", "#melange=rap", "#melange=rap,rap", "#melange=<b>,rock", "#melange=rap,nimportequoi"]) expect(readMix(bad)).toBeNull();
+    const m = mixOf("rap", "rock")!; expect(readMix(mixHash(m))).toEqual(m);
+    /* le premier reste à gauche, comme chez la personne qui l'envoie, et ce sont les mêmes disques */
+    const turned = readMix("#melange=rock,rap")!; expect([turned.a, turned.b]).toEqual(["rock", "rap"]); expect(songsOf(turned)).toBe(songsOf(m)); for (const bad of ["", "#melange=rap", "#melange=rap,rap", "#melange=<b>,rock", "#melange=rap,nimportequoi"]) expect(readMix(bad)).toBeNull();
   });
   it("le genre garde son nom quand la langue change", () => { setLang("en"); expect(mixName(mixOf("rap", "rock")!)).toBeTruthy(); setLang("fr"); });
 });

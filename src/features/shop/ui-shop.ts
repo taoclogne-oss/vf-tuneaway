@@ -163,15 +163,15 @@ function drawCompare(body: HTMLElement) {
     if (!list.length) return;
     quick.appendChild(sec("", title, list.length));
     const row = el("div", "qrow");
-    list.slice(0, 12).forEach(al => { const c = btn("acard", null, () => showShop(al)); c.append(cover(al), row2(al.t, al.a)); c.lastElementChild!.className = "am"; row.appendChild(c); });
+    list.slice(0, 16).forEach(al => { const c = btn("acard", null, () => showShop(al)); c.append(cover(al), row2(al.t, al.a)); c.lastElementChild!.className = "am"; row.appendChild(c); });
     quick.appendChild(row);
   };
   const seen = new Set<string>(), uniq = (l: Album[]) => l.filter(al => { const k = akey(al); if (seen.has(k)) return false; seen.add(k); return true; });
   if (P.al) seen.add(akey(P.al as Album));
   shelf(T("Vus récemment"), uniq(viewed() as unknown as Album[]));
-  shelf(T("Écoutés récemment"), uniq(recent(12).map(e => ({id: e.id, t: e.al, a: e.a, cover: e.cover, y0: e.y, year: e.y, src: e.src, sc: e.sc} as unknown as Album))));
-  shelf(T("Mis de côté"), uniq(side() as unknown as Album[]));
-  shelf(T("Tes coups de cœur"), uniq(hearts() as unknown as Album[]));
+  /* ce qu'on aime et qu'on n'a pas encore en vinyle : une seule rangée. La Bibliothèque, elle, est dans la Collection */
+  const mine = [...recent(12).map(e => ({id: e.id, t: e.al, a: e.a, cover: e.cover, y0: e.y, year: e.y, src: e.src, sc: e.sc}) as unknown as Album), ...side() as unknown as Album[], ...hearts() as unknown as Album[]];
+  shelf(T("À trouver en vinyle"), uniq(mine.filter(al => !isOwned(al) && !isWanted(al))).slice(0, 16));
   /* « rayon du jour » : six disques de six pays, les mêmes toute la journée ; jamais d'accueil vide */
   const day = dayShelf(new Date(), 7), wall = el("div", "daywall"); quick.append(sec("", T("Le rayon du jour")), wall);
   day.forEach((al, i) => { const c = btn("acard", null, () => showShop({...al, y0: al.year} as Album)); c.append(cover(al, !i), row2(al.t, al.a + " · " + al.year)); c.lastElementChild!.className = "am"; wall.appendChild(c); });

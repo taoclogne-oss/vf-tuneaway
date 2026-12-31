@@ -26,8 +26,8 @@ export const base = (id: string): Base | null => BY.get(id) || null;
 
 export interface Mix { a: string; b: string; /** un genre de l'Atlas, sinon rien */ genre: string | null; /** le nom de ce mélange, quand il en a un */ name: string | null; lines: string[] }
 const ALL = new Map<string, Mix>(), key = (a: string, b: string) => [a, b].sort().join("+");
-for (const block of MIXES.split(/\n?>/).filter(Boolean)) {
-  const [head, ...lines] = block.split("\n"), [pair, g = ""] = head.split("|"), [a, b] = pair.split("+"); if (!BY.has(a) || !BY.has(b)) continue;
+for (const block of MIXES.split(/\n(?=>)/)) {   // un titre peut contenir « > » (Caravan Palace, « <I°_°I> ») : seul celui d'un début de ligne compte
+  const [head, ...lines] = block.slice(1).split("\n"), [pair, g = ""] = head.split("|"), [a, b] = pair.split("+"); if (!BY.has(a) || !BY.has(b)) continue;
   ALL.set(key(a, b), {a, b, genre: g && g[0] !== "=" ? g : null, name: g[0] === "=" ? g.slice(1) : null, lines: lines.filter(Boolean)});
 }
 export const allMixes = () => [...ALL.values()];
@@ -37,8 +37,8 @@ export const partners = (id: string): Base[] => BASES.filter(b => !!mixOf(id, b.
 /** le nom du mélange dans la langue choisie : « Punk celtique », « Electro swing » ; null s'il n'en a pas */
 export const mixName = (m: Mix): string | null => (m.genre && info(m.genre)?.nom) || m.name;
 /** ses morceaux, chacun prêt à jouer ; toujours les mêmes objets, pour que le lecteur les reconnaisse */
-const MADE = new Map<Mix, Album[]>();
-export function songsOf(m: Mix): Album[] { let l = MADE.get(m); if (!l) { l = m.lines.map(songOf).filter((x): x is Album => !!x); MADE.set(m, l); } return l; }
+const MADE = new Map<string[], Album[]>();
+export function songsOf(m: Mix): Album[] { let l = MADE.get(m.lines); if (!l) { l = m.lines.map(songOf).filter((x): x is Album => !!x); MADE.set(m.lines, l); } return l; }
 
 /** un genre de l'Atlas, ramené au mélange ou au son qui lui ressemble (fiche d'un genre → Mélangeur) */
 const FAM: Record<string, string> = {jazz: "jazz", soul: "soul", hiphop: "rap", rock: "rock", electro: "electro", pop: "pop", latin: "latino", afro: "afro", roots: "folk"};
@@ -58,6 +58,6 @@ export const pairKey = key;
 /** le genre du mélange a-t-il un bac ? (pour continuer après les morceaux choisis) */
 export const crateOf = (m: Mix): string | null => m.genre && plays(m.genre) ? m.genre : null;
 
-/* ---------- lien partagé : #melange=rap,flamenco ---------- */
+/* ---------- lien partagé : #melange=rap,flamenco ; le premier reste à gauche ---------- */
 export const mixHash = (m: Mix) => `#melange=${m.a},${m.b}`;
-export function readMix(hash: string): Mix | null { const x = /^#melange=([a-z]{2,12}),([a-z]{2,12})$/.exec(hash || ""); return x ? mixOf(x[1], x[2]) : null; }
+export function readMix(hash: string): Mix | null { const x = /^#melange=([a-z]{2,12}),([a-z]{2,12})$/.exec(hash || ""), m = x && mixOf(x[1], x[2]); return m ? {...m, a: x[1], b: x[2]} : null; }

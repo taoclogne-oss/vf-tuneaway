@@ -3,14 +3,14 @@ import fs from "node:fs";
 import path from "node:path";
 
 /* --- Discogs et MusicBrainz simulés : on compte les appels et on contrôle les réponses --- */
-const net = vi.hoisted(() => ({calls: [] as {url: string; at: number}[], master: 42 as number | null, mbFail: false}));
+const net = vi.hoisted(() => ({calls: [] as {url: string; at: number}[], master: 42 as number | null, mbFail: false, mute: false}));
 vi.mock("../src/services/data", async real => ({...await real<object>(),
   bareTitle: (s: string) => s.replace(/\s*\(.*?\)/g, ""), appleArtistCover: async () => { throw new Error("wikidata 429"); }, appleCover: async (_a: string, t: string) => t === "Esperanto" ? "https://is1-ssl.mzstatic.com/esp/600x600bb.jpg" : null,
   appleUrl: () => "https://music.apple.com/fr/album/1", artistSongs: async () => [], STALE: "remplacée",
   findAny: async (q: string) => ({artists: [], tracks: [], albums: /kind of blue/i.test(q) ? [{id: "dz9", t: "Autre chose", a: "Miles Davis", cover: "https://cdn-images.dzcdn.net/non.jpg"}, {id: "dz1", t: "Kind of Blue", a: "Miles Davis", cover: "https://cdn-images.dzcdn.net/oui.jpg"}] : []}),
   resolveItem: async () => null,
   jsonp: async (url: string) => {
-    net.calls.push({url, at: Date.now()});
+    net.calls.push({url, at: Date.now()}); if (net.mute) return {meta: {status: 503}};
     if (url.includes("/masters/")) return {meta: {status: 200}, data: {versions: [
       {id: 1, released: "1982", country: "Japan", label: "Moon", catno: "MOON-28008", format: "Vinyl, LP, Album", major_formats: ["Vinyl"], title: "For You"},
       {id: 2, released: "1983", country: "US", label: "RCA", catno: "AFL1", format: "Vinyl, LP", major_formats: ["Vinyl"], title: "For You"},
@@ -55,7 +55,7 @@ const AL = {id: "a1", t: "For You", a: "Tatsuro Yamashita", year: 1982};
 const settle = async (ms = 30000) => { for (let i = 0; i < ms / 500; i++) await vi.advanceTimersByTimeAsync(500); };
 
 /* par défaut, la requête directe échoue → on passe par le secours JSONP simulé ci-dessus (un test vérifie la requête directe) */
-beforeEach(() => { localStorage.clear(); net.calls = []; net.master = 42; net.mbFail = false; vi.useFakeTimers(); vi.stubGlobal("fetch", vi.fn(async () => { throw new TypeError("réseau"); })); });
+beforeEach(() => { localStorage.clear(); net.calls = []; net.master = 42; net.mbFail = false; net.mute = false; vi.useFakeTimers(); vi.stubGlobal("fetch", vi.fn(async () => { throw new TypeError("réseau"); })); });
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
 
 describe("recherche du Shop gardée", () => {
@@ -463,12 +463,37 @@ describe("Mes vinyles : ce que coûterait de tout racheter", () => {
     const sh = await import("../src/features/etagere/value");
     let v = sh.shelfValue(sh.shelfItems());
     expect(v).toMatchObject({count: 4, onSale: 0, unknown: 3, noEdition: 1, total: 0});   // rien demandé tant qu'on n'a pas mis à jour
-    const p = sh.refreshShelf(() => {}); await settle(40000); expect(await p).toBe(3);
+    const p = sh.askPrices({alive: () => true, step: () => {}, full: true}); await settle(40000); expect(await p).toBe(true); expect(sh.asking()).toBe(false);
     v = sh.shelfValue(sh.shelfItems());
     expect(v).toMatchObject({onSale: 2, notOnSale: 1, unknown: 0, noEdition: 1, total: 24});
     expect(v.topPrice.map(x => x.al.t)).toEqual(["C", "A"]);
     expect(v.topWanted.length).toBe(3);
     void st;
+  });
+
+  it("les prix : une seule file pour deux écrans ; celui qui s'ouvre en cours de route reçoit la suite", async () => {
+    vi.resetModules(); const store = await import("../src/core/store"), sh = await import("../src/features/etagere/value"), asks = () => net.calls.filter(c => c.url.includes("/marketplace/stats/")).length;
+    for (let i = 1; i <= 6; i++) store.setOwnedEdition({t: "D" + i, a: "X"} as never, ED(i, "C" + i));
+    let one = 0, two = 0; void sh.askPrices({alive: () => true, step: () => { one++; }, most: 2}); await vi.advanceTimersByTimeAsync(500); expect(sh.asking()).toBe(true);
+    const p = sh.askPrices({alive: () => true, step: () => { two++; }}); await settle(30000); expect(await p).toBe(true);
+    expect([asks(), two >= 5, one]).toEqual([6, true, 6]); expect(sh.shelfValue(sh.shelfItems()).unknown).toBe(0); expect(sh.asking()).toBe(false);
+  });
+  it("les prix : page fermée, mémoire pleine, Discogs muet : la file s'arrête toujours, et repart ensuite", async () => {
+    vi.resetModules(); const store = await import("../src/core/store"), sh = await import("../src/features/etagere/value"), asks = () => net.calls.filter(c => c.url.includes("/marketplace/stats/")).length;
+    for (let i = 1; i <= 4; i++) store.setOwnedEdition({t: "D" + i, a: "X"} as never, ED(i, "C" + i));
+    let here = true; const gone = sh.askPrices({alive: () => here, step: () => { here = false; }}); await settle(20000); expect([await gone, asks()]).toEqual([true, 1]);
+    const full = vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => { throw new Error("QuotaExceededError"); }), p = sh.askPrices({alive: () => true, step: () => {}}); await settle(60000); full.mockRestore();
+    expect([await p, asks()]).toEqual([true, 4]);                                          // rien n'a pu être gardé : chaque prix demandé une fois, pas en boucle
+    net.mute = true; const q = sh.askPrices({alive: () => true, step: () => {}, full: true}); await settle(90000); expect(await q).toBe(false); expect(sh.asking()).toBe(false);
+    net.mute = false; const r = sh.askPrices({alive: () => true, step: () => {}}); await settle(60000); expect(await r).toBe(true); expect(sh.shelfValue(sh.shelfItems()).unknown).toBe(0);
+  });
+  it("la page ouverte pendant que la Collection demande : les prix y arrivent, puis le bouton de mise à jour", async () => {
+    const {st} = await freshShop(); for (let i = 1; i <= 16; i++) st.setOwnedEdition({t: "D" + i, a: "X"} as never, ED(i, "C" + i));
+    const {openEtagere, vinylShelf} = await import("../src/features/etagere/ui-etagere"); document.body.appendChild(vinylShelf()); await vi.advanceTimersByTimeAsync(1500);
+    openEtagere(); const L = document.querySelector<HTMLElement>(".eta")!; expect(L.querySelector(".valprog")!.textContent).toBe("Prix Discogs en cours…"); expect(L.querySelector(".valcard .pill")).toBeNull();
+    await settle(60000); expect([...L.querySelectorAll<HTMLElement>(".mvy-p")].filter(e => e.textContent && !e.hidden).length).toBe(16);   // les 16, pas seulement les 12 de la Collection
+    expect(L.querySelector(".valprog")).toBeNull(); expect(L.querySelector(".valcard .pill")).not.toBeNull();
+    document.dispatchEvent(new KeyboardEvent("keydown", {key: "Escape", cancelable: true}));
   });
 
   it("la page : encart « au minimum », bouton de mise à jour, puis le total, le prix de chacun et les plus recherchées", async () => {
@@ -480,7 +505,7 @@ describe("Mes vinyles : ce que coûterait de tout racheter", () => {
     expect(L.querySelector(".valcard .fine")!.textContent).toMatch(/Ce n'est pas une cote/);
     await settle(40000);                                                                 // les prix manquants arrivent tout seuls, un par un
     expect(L.querySelector(".valcard b")!.textContent).toBe("24,00 €");
-    expect([...L.querySelectorAll(".mv-p")].length).toBe(2);                             // et chaque ligne a le sien
+    expect([...L.querySelectorAll<HTMLElement>(".mvy-p")].map(e => e.textContent)).toEqual(["dès 11,00 €", "dès 13,00 €"]);                             // et chaque ligne a le sien
     (L.querySelector(".valcard .pill") as HTMLButtonElement).click(); await settle(40000);
     expect([...L.querySelectorAll(".toprow")].length).toBeGreaterThanOrEqual(1);
     expect(L.querySelector(".valcard .pill")).toBeNull();                                // tout est à jour

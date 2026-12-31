@@ -9,7 +9,6 @@
 .so-month:first-child .so-head{margin-top:14px}
 .so-soon+.so-month .so-head{margin-top:20px}
 .so-head .tog{flex:none;height:36px;padding:0 15px;margin-bottom:-2px}
-.so-only{justify-content:flex-end}
 
 /* ---------- un jour ---------- */
 .so-day{display:grid;grid-template-columns:var(--rail) minmax(0,1fr)}

@@ -9,7 +9,7 @@ import type {Album} from "../../core/types";
 
 export interface Hit { /** pays (code) */ cc: string; ll: [number, number]; al: Album }
 const RAW = new Map<number, string[]>(), MADE = new Map<number, Hit[]>(), LL = new Map((COUNTRIES as unknown as {c: string; ll: [number, number]}[]).map(c => [c.c, c.ll]));
-for (const block of YEARS.split(/\n?>/).filter(Boolean)) { const [y, ...l] = block.split("\n"); RAW.set(+y, l.filter(Boolean)); }
+for (const block of YEARS.split(/\n(?=>)/)) { const [y, ...l] = block.slice(1).split("\n"); RAW.set(+y, l.filter(Boolean)); }   // seul le « > » d'un début de ligne compte : un titre peut en contenir un
 export const FIRST = Math.min(...RAW.keys()), LAST = Math.max(...RAW.keys());
 export const allYears = () => [...RAW.keys()].sort((a, b) => a - b);
 export const near = (y: number) => Math.max(FIRST, Math.min(LAST, Math.round(y) || LAST));

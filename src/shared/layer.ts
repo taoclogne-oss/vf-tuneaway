@@ -1,5 +1,5 @@
 /* =====================================================================
-   UN PLEIN ÉCRAN au-dessus des onglets (Racines, Mon étagère…) : le reste de l'appli se tait derrière,
+   UN PLEIN ÉCRAN au-dessus des onglets (Mélangeur, Mes vinyles…) : le reste de l'appli se tait derrière,
    Échap et le bouton « retour » reviennent d'un pas (o.back), puis ferment. Changer d'onglet le referme.
    ===================================================================== */
 import {el, sheetIsOpen} from "../core/dom";

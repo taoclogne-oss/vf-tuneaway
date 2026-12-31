@@ -124,9 +124,9 @@ describe("écran Collection", () => {
     expect(V.querySelector(".bibchips")).toBeNull();
     expect(V.querySelector(".hlist .hmain > div > b")!.textContent).toBe("Sparkle");
     expect(V.querySelector(".grid3 .am b")!.textContent).toBe("Timely!!");
-    expect([...V.querySelectorAll(".mv-tx > *")].map(x => x.textContent)).toEqual(["Discovery", "Daft Punk · 1980", "2014 · Europe · Parlophone · V2940"]);   // le disque de devant et son édition
+    expect([...V.querySelectorAll(".mvy-tx > *")].map(x => x.textContent)).toEqual(["Discovery", "Daft Punk · 1980", "2014 · Europe · Parlophone · V2940"]);   // le disque de devant et son édition
     expect(V.querySelectorAll(".lrow").length).toBe(0);                                  // la liste n'est plus répétée sous le rayon
-    (V.querySelector(".mv-tx") as HTMLButtonElement).click(); expect(calls.shop[0].t).toBe("Discovery");
+    (V.querySelector(".mvy-tx") as HTMLButtonElement).click(); expect(calls.shop[0].t).toBe("Discovery");
     [...V.querySelectorAll<HTMLButtonElement>(".seg.coll button")].find(b => b.textContent!.startsWith("Playlists"))!.click();
     ({ui, V} = await freshColl()); ui.showColl();
     expect(V.querySelector(".seg.coll button.on")!.textContent).toMatch(/^Playlists/);   // mémorisé (ph17:set)

@@ -28,13 +28,37 @@ export function shelfValue(items: ShelfItem[]) {
 }
 /** éditions dont il manque le prix ou la fiche (à demander à Discogs) */
 export const missing = (items: ShelfItem[]) => items.filter(x => x.ed && (!x.p || !x.r));
-/** met à jour les prix et fiches manquants, un par un (file Discogs : 2 requêtes par édition, 2,6 s chacune) */
-export async function refreshShelf(onStep: (done: number, total: number) => void, stillWanted: () => boolean = () => true) {
-  const todo = missing(shelfItems()); let k = 0;
-  for (const x of todo) {
-    if (!stillWanted()) break;
-    try { if (!x.p) await price(x.ed!.id); if (!x.r) await release(x.ed!.id, {catno: x.ed!.catno, label: x.ed!.label, y: x.ed!.y}); } catch (e) { /* Discogs muet : on passe au suivant */ }
-    onStep(++k, todo.length);
+
+/* ---------- la file des prix ----------
+   Le rayon de la Collection, la page « Mes vinyles » et son bouton « Mettre à jour » veulent les mêmes prix : une seule file, une demande à la fois.
+   Chacun est prévenu à chaque réponse, même arrivé en cours de route. */
+/** `most` : combien de prix au plus ; `full` : la fiche de l'édition aussi (combien la veulent), et on insiste si Discogs se tait */
+export interface Asker { alive(): boolean; step(): void; most?: number; full?: boolean }
+const askers = new Map<Asker, number>(); let run: Promise<boolean> | null = null;
+/** des prix sont en train d'arriver */
+export const asking = () => !!run;
+/** la demande suivante, jamais deux fois la même (mémoire pleine ou Discogs muet : sinon on la referait sans fin) */
+function nextAsk(full: boolean, tried: Set<string>): (() => Promise<unknown>) | null {
+  const fresh = (k: string) => !tried.has(k) && !!tried.add(k);
+  for (const x of missing(shelfItems())) {
+    const e = x.ed!;
+    if (!x.p && fresh("p" + e.id)) return () => price(e.id, !full);
+    if (full && !x.r && fresh("r" + e.id)) return () => release(e.id, {catno: e.catno, label: e.label, y: e.y});
   }
-  return k;
+  return null;
+}
+/** demande ce qui manque ; faux si Discogs n'a pas répondu */
+export function askPrices(a: Asker): Promise<boolean> {
+  askers.set(a, a.most ?? Infinity);
+  return run ||= (async () => {
+    const tried = new Set<string>(); let mute = 0;
+    try {
+      for (;;) {
+        const wait = [...askers].filter(([x, n]) => n > 0 && x.alive()).map(([x]) => x), full = wait.some(x => x.full), ask = wait.length ? nextAsk(full, tried) : null;
+        if (!ask) return true;
+        try { await ask(); mute = 0; } catch (e) { if (++mute >= (full ? 3 : 1)) return false; }
+        askers.forEach((n, x) => { askers.set(x, n - 1); if (x.alive()) x.step(); });
+      }
+    } finally { askers.clear(); run = null; }
+  })();
 }

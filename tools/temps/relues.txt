@@ -80,3 +80,8 @@ ok 1982|山下達郎|SPARKLE
 ok 1984|竹内まりや|プラスティック・ラヴ
 ok 1998|宇多田ヒカル|Automatic
 ok 1958|Elias & His Zig-Zag Jive Flutes|Tom Hark
+ok 1983|Axel Bauer|Cargo
+ok 1990|Juan Luis Guerra 4.40|Burbujas de Amor
+ok 1985|Opus|Live Is Life (Live)
+ok 1963|Sœur Sourire|Dominique
+ok 1999|Magic System|1er gaou

@@ -40,44 +40,44 @@
 .e3-rail:focus-visible{border-radius:var(--r-md);box-shadow:inset 0 0 0 2px var(--ink)}
 
 /* ---------- le disque de devant : son nom, son édition, son prix ---------- */
-.mv{margin-bottom:6px}
-.mv-now{display:flex;align-items:center;gap:12px;min-height:72px;padding:6px var(--gut) 0}
-.mv-tx{flex:1;min-width:0;display:flex;flex-direction:column;text-align:left;transition:opacity .15s}
-.mv-tx:active{opacity:.55}
-.mv-tx>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mv-tx b{font:720 21px/1.2 var(--disp);font-stretch:var(--semi);letter-spacing:-.032em}
-.mv-tx span{font-size:var(--fs-sm);line-height:1.35}
-.mv-tx small{font-size:var(--fs-meta);line-height:1.4;color:var(--ink-2)}
-.mv-tx.todo small{color:var(--copt);font-weight:600}
-.mv-side{flex:none;display:flex;align-items:center;gap:10px}
-.mv-cost{font:700 17px/1 var(--disp);font-stretch:var(--semi);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.mv-cost.none{max-width:70px;font-size:12px;font-weight:600;line-height:1.2;white-space:normal;text-align:right;color:var(--ink-2)}
-.mv-cost.wait{color:var(--ink-2)}
-.mv-side .ra-play{width:50px;height:50px}.mv-side .ra-play svg{width:23px;height:23px}
-.mv-side .ib{width:46px;height:46px;box-shadow:var(--raise)}
-.mv-foot{display:flex;flex-direction:column;gap:3px;margin:10px var(--gut) 0}
-.mv-sum{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-top:11px;border-top:.5px solid var(--hair);font-size:var(--fs-md)}
-.mv-sum b{font:720 19px/1.2 var(--disp);font-stretch:var(--semi);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.mv-foot .dgsattr{font-size:var(--fs-2xs);color:var(--ink-2);align-self:flex-start}
+.mvy{margin-bottom:6px}
+.mvy-now{display:flex;align-items:center;gap:12px;min-height:72px;padding:6px var(--gut) 0}
+.mvy-tx{flex:1;min-width:0;display:flex;flex-direction:column;text-align:left;transition:opacity .15s}
+.mvy-tx:active{opacity:.55}
+.mvy-tx>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mvy-tx b{font:720 21px/1.2 var(--disp);font-stretch:var(--semi);letter-spacing:-.032em}
+.mvy-tx span{font-size:var(--fs-sm);line-height:1.35}
+.mvy-tx small{font-size:var(--fs-meta);line-height:1.4;color:var(--ink-2)}
+.mvy-tx.todo small{color:var(--copt);font-weight:600}
+.mvy-side{flex:none;display:flex;align-items:center;gap:10px}
+.mvy-cost{font:700 17px/1 var(--disp);font-stretch:var(--semi);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mvy-cost.none{max-width:70px;font-size:12px;font-weight:600;line-height:1.2;white-space:normal;text-align:right;color:var(--ink-2)}
+.mvy-cost.wait{color:var(--ink-2)}
+.mvy-side .ra-play{width:50px;height:50px}.mvy-side .ra-play svg{width:23px;height:23px}
+.mvy-side .ib{width:46px;height:46px;box-shadow:var(--raise)}
+.mvy-foot{display:flex;flex-direction:column;gap:3px;margin:10px var(--gut) 0}
+.mvy-sum{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-top:11px;border-top:.5px solid var(--hair);font-size:var(--fs-md)}
+.mvy-sum b{font:720 19px/1.2 var(--disp);font-stretch:var(--semi);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.mvy-foot .dgsattr{font-size:var(--fs-2xs);color:var(--ink-2);align-self:flex-start}
 /* pas encore de vinyle : un rayon vide, et les deux façons de le remplir */
-.mv-none{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin:6px var(--gut) 0}
-.mv-none>b{font:700 19px/1.2 var(--disp);font-stretch:var(--semi);letter-spacing:-.03em}
-.mv-none .co-ways{margin:0}
-.mv-ghost{width:100%;height:96px;border-radius:4px;background:repeating-linear-gradient(90deg,rgb(var(--lum) / .11) 0 9px,transparent 9px 12px);-webkit-mask:linear-gradient(90deg,#000 20%,transparent 86%);mask:linear-gradient(90deg,#000 20%,transparent 86%);border-bottom:1.5px solid rgb(var(--lum) / .34)}
+.mvy-none{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin:6px var(--gut) 0}
+.mvy-none>b{font:700 19px/1.2 var(--disp);font-stretch:var(--semi);letter-spacing:-.03em}
+.mvy-none .co-ways{margin:0}
+.mvy-ghost{width:100%;height:96px;border-radius:4px;background:repeating-linear-gradient(90deg,rgb(var(--lum) / .11) 0 9px,transparent 9px 12px);-webkit-mask:linear-gradient(90deg,#000 20%,transparent 86%);mask:linear-gradient(90deg,#000 20%,transparent 86%);border-bottom:1.5px solid rgb(var(--lum) / .34)}
 
 /* ---------- la page « Mes vinyles » ---------- */
-.mv-head{padding:6px var(--gut) 0}
-.mv-n{margin-left:10px;font:600 20px/1 var(--sans);font-style:normal;letter-spacing:-.02em;color:var(--ink-2)}
-.mv-why{min-height:1.5em;margin-top:6px;font-size:var(--fs-lg);font-weight:640;letter-spacing:-.02em;color:var(--copt)}
+.mvy-head{padding:6px var(--gut) 0}
+.mvy-n{margin-left:10px;font:600 20px/1 var(--sans);font-style:normal;letter-spacing:-.02em;color:var(--ink-2)}
+.mvy-why{min-height:1.5em;margin-top:6px;font-size:var(--fs-lg);font-weight:640;letter-spacing:-.02em;color:var(--copt)}
 .eta .e3{--s:min(58vw,32svh,290px)}
-.mv-pick{height:48px;margin:18px var(--gut) 0;padding:0 20px 0 16px;box-shadow:var(--raise)}
-.mv-pick svg{width:21px;height:21px}
+.mvy-pick{height:48px;margin:18px var(--gut) 0;padding:0 20px 0 16px;box-shadow:var(--raise)}
+.mvy-pick svg{width:21px;height:21px}
 .eta .togs.eg-by{margin-top:26px}
-.mv-list{margin-top:14px}
-.mv-list .lrow small{display:block;font-size:var(--fs-meta);color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mv-list .lplay{content-visibility:auto;contain-intrinsic-size:auto 78px}
-.mv-p{flex:none;margin-left:auto;font:680 15px/1 var(--disp);font-style:normal;font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap}
-.mv-p.none{max-width:64px;font-size:11.5px;font-weight:560;line-height:1.2;white-space:normal;text-align:right;color:var(--ink-2)}
+.mvy-list{margin-top:14px}
+.mvy-list .lrow small{display:block;font-size:var(--fs-meta);color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mvy-list .lplay{content-visibility:auto;contain-intrinsic-size:auto 78px}
+.mvy-p{flex:none;margin-left:auto;font:680 15px/1 var(--disp);font-style:normal;font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap}
+.mvy-p.none{max-width:64px;font-size:11.5px;font-weight:560;line-height:1.2;white-space:normal;text-align:right;color:var(--ink-2)}
 
 /* ce que coûterait de tout racheter */
 .valcard{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin:40px var(--gut) 0}
@@ -91,22 +91,14 @@
 .toprow .rank{flex:none;width:20px;font:720 var(--fs-lg)/1 var(--disp);color:var(--ink-2);text-align:center}
 
 /* ---------- pièces partagées avec les Sorties ---------- */
-.eg-cov{position:relative;display:block;width:var(--s);height:var(--s);padding:0;border-radius:6px;box-shadow:10px 0 26px rgb(0 0 0 / .46),0 22px 50px rgb(0 0 0 / .5);transition:transform var(--dur-press) var(--ease-out)}
-.eg-cov:active{transform:scale(.985)}
-.eg-cov .cov{width:100%;height:100%;border-radius:6px}
-.eg-cov .hic{position:absolute;right:12px;bottom:12px;width:52px;height:52px;display:grid;place-items:center;border-radius:50%;color:var(--on-cop);background:var(--cop);box-shadow:var(--raise-cop)}
-.eg-cov .hic svg{width:24px;height:24px;fill:currentColor}
-.eg-name{position:relative;display:block;width:100%;margin-top:20px;text-align:left}
-.eg-name b,.eg-name span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.eg-name b{font:720 var(--fs-xl)/1.2 var(--disp);font-stretch:var(--semi);letter-spacing:-.03em}
-.eg-name span{margin-top:2px;color:var(--ink-2);font-size:var(--fs-md)}
+
 .eg-acts{position:relative;display:flex;gap:10px;margin-top:18px}
 .eg-acts .pill{height:52px;padding:0 22px}
 .eg-acts .pill.cop{flex:1 1 auto;max-width:300px}
 .eg-acts .pill svg,.eg-pb svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.900;stroke-linecap:round;stroke-linejoin:round}
-.eg-pose{gap:9px}
-.eg-pose.done,.eg-pb.on{background:var(--ink);color:#000}
-.eg-pose.done svg,.eg-pb.on svg{stroke:#000;stroke-width:2.500}
+
+.eg-pb.on{background:var(--ink);color:#000}
+.eg-pb.on svg{stroke:#000;stroke-width:2.500}
 
 .togs.eg-by{flex-wrap:nowrap;overflow:auto hidden;margin:12px 0 2px;padding:0 var(--gut);scrollbar-width:none;overscroll-behavior-x:contain}
 .eg-by::-webkit-scrollbar{display:none}
@@ -114,7 +106,7 @@
 .eg-foot{position:absolute;left:0;right:0;bottom:0;z-index:3;background:#1b1b1e;box-shadow:var(--raise),0 -20px 50px 20px rgb(0 0 0 / .5)}
 .eg-foot .ib{flex:none;width:46px;height:46px;background:var(--fill-2)}
 
-@media (max-width:374px){.eg-acts .pill{padding:0 16px}.mv-tx b{font-size:19px}}
+@media (max-width:374px){.eg-acts .pill{padding:0 16px}.mvy-tx b{font-size:19px}}
 @media (max-height:640px){.e3{--s:min(50vw,34svh,190px)}}
 @media (min-width:900px){.eta>.ra-top,.eg-body>*{width:100%;max-width:820px;margin-left:auto;margin-right:auto}.eg-foot{max-width:640px;margin-left:auto;margin-right:auto}.e3{--s:250px}}
 @media (prefers-reduced-motion:reduce){.e3.playing .front .e3-v i{animation:none}}
