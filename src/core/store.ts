@@ -8,6 +8,8 @@
    · resume  : où reprendre la lecture
    ⚠ Les clés « ph17:… » ne changent JAMAIS : tes données doivent survivre à toutes les versions.
    ===================================================================== */
+import {REFUSED} from "./memory";
+import {cleanCrates, cleanDates, cleanDiscs, cleanExplore, cleanFollows, cleanHearts, cleanLog, cleanOwned, cleanPast, cleanProfile, cleanReviews, cleanSet, cleanSpins, cleanWanted, fill, isObj, refill} from "./clean";
 import {ukey} from "./util";
 import {t as T} from "../i18n/i18n";
 import type {Album} from "./types";
@@ -36,8 +38,39 @@ export function freeCopies(): boolean {
 export function putRaw(key: string, v: string): void {
   for (;;) { try { localStorage.setItem(key, v); return; } catch (e) { if (!freeCopies()) throw e; } }
 }
-export const sv = (k: string, v: unknown): boolean => { try { putRaw(P + k, JSON.stringify(v)); } catch (e) { return false; } wrote(k); return true; };
+/* ce que tu ajoutes toi-même ne se perd jamais sans le dire : mémoire pleine, ou refusée par le navigateur */
+const MINE = new Set(["heart", "side", "own", "want", "crates", "reviews", "profile", "tastes", "follow", "spins"]);
+let lostHook: (() => void) | null = null, told = 0;
+export const onLost = (f: () => void) => { lostHook = f; };
+const lost = (k: string) => { if (!MINE.has(k) || !lostHook || Date.now() - told < 60e3) return; told = Date.now(); lostHook(); };
+export const sv = (k: string, v: unknown): boolean => { const s = JSON.stringify(v); try { putRaw(P + k, s); } catch (e) { lost(k); return false; } if (REFUSED) lost(k); if (KEPT.has(k)) RAW.set(k, s); wrote(k); return true; };
 const raw = <T>(key: string, d: T): T => { try { const v = JSON.parse(localStorage.getItem(key) || "null"); return v == null ? d : v; } catch (e) { return d; } };
+
+/* ---------- abonnements (les écrans se redessinent quand la collection change) ---------- */
+type What = "side" | "crates" | "vinyl" | "log" | "heart" | "review" | "follow" | "me";
+/** `outside` : écrit par une autre fenêtre de Tuneaway ; à redessiner, mais c'est elle qui prévient les services en ligne */
+type Sub = (what: What, outside: boolean) => void;
+const subs = new Set<Sub>();
+export const onChange = (fn: Sub) => { subs.add(fn); return () => subs.delete(fn); };
+const emit = (what: What, outside = false) => subs.forEach(fn => { try { fn(what, outside); } catch (e) { /* un écran en erreur ne bloque pas les autres */ } });
+
+/* ---------- la même appli ouverte deux fois (deux onglets, ou le site et sa version d'essai) ----------
+   Chaque fenêtre garde ses listes en mémoire et réécrit la liste entière : la seconde effaçait ce que la première venait d'ajouter.
+   Dès qu'une autre fenêtre écrit, et à chaque retour sur celle-ci, on relit ce qui a changé. */
+const KEPT = new Map<string, {what: What | null; take: () => void}>(), RAW = new Map<string, string | null>();
+/** une mémoire tenue à jour : `take` la lit (tout de suite, puis à chaque changement venu d'ailleurs) ; `what` : ce qu'il faut redessiner */
+export function keep(k: string, what: What | null, take: () => void) { KEPT.set(k, {what, take}); RAW.set(k, localStorage.getItem(P + k)); take(); }
+/** reprend ce qu'une autre fenêtre a écrit depuis la dernière fois (`k` : une seule clé) */
+export function catchUp(k?: string) {
+  const redo = new Set<What>();
+  for (const [key, h] of KEPT) { if (k != null && key !== k) continue; const now = localStorage.getItem(P + key); if (now === RAW.get(key)) continue; RAW.set(key, now); h.take(); if (h.what) redo.add(h.what); }
+  redo.forEach(w => emit(w, true));
+}
+if (typeof window !== "undefined") {
+  window.addEventListener("storage", e => { if (e.key === null) catchUp(); else if (e.key.startsWith(P)) catchUp(e.key.slice(P.length)); });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) catchUp(); });   // une fenêtre endormie n'a rien entendu
+  window.addEventListener("pageshow", e => { if (e.persisted) catchUp(); });
+}
 
 /* clé stable d'un album, quelle que soit la source (Apple, Deezer, curation) */
 const strip = (t: unknown) => String(t || "").replace(/\s*[([][^)\]]*(remaster|edition|édition|deluxe|version|anniversary|expanded|mono|stereo|bonus)[^)\]]*[)\]]/gi, "").replace(/\s+-\s+(single|ep)$/i, "");
@@ -53,31 +86,25 @@ export function slim(al: Album | null | undefined): Slim | null | undefined {
 
 /* ---------- réglages ---------- */
 export interface Settings { /** passeport : le tampon le plus récent déjà vu */ passSeen?: number; /** morceaux : extrait Apple Music ou vidéo YouTube entière (absent : pas encore choisi) */ listen?: "apple" | "youtube"; crackle: boolean; adv: number; dec: number | null; showSeen: boolean; name: string; [k: string]: unknown }
-export const SET: Settings = Object.assign({crackle: true, adv: .35, dec: null, showSeen: false, name: ""}, ld("set", {}));
+export const SET = {} as Settings; keep("set", "me", () => refill(SET, cleanSet(ld<unknown>("set", null))));
 export const saveSet = () => sv("set", SET);
 /** la version d'essai (/next/) est à la même adresse que le site principal, donc partage sa mémoire : son apparence (logo, couleur) est rangée à part,
     pour que chaque version s'ouvre en orange tant qu'on n'y a rien choisi (demande de Tao, 26/12) */
 export const lookKey = (k: "logo" | "accent", path = typeof location === "undefined" ? "" : location.pathname) => /\/next\//.test(path) ? k + "Next" : k;
 
 /* ---------- anti-boucle : ce qui a déjà été proposé ---------- */
-const SEEN: Record<string, number> = ld("seen", {});
+const SEEN: Record<string, number> = {}; keep("seen", null, () => refill(SEEN, cleanDates(ld<unknown>("seen", null))));
 export const isSeen = (al: Pick<Album, "a" | "t">) => !!SEEN[akey(al)];
 export function markSeen(al: Pick<Album, "a" | "t">) { const k = akey(al); if (!k || k === "|" || SEEN[k]) return; SEEN[k] = Date.now(); sv("seen", SEEN); }
 export const seenCount = () => Object.keys(SEEN).length;
 export function clearSeen() { Object.keys(SEEN).forEach(k => delete SEEN[k]); sv("seen", SEEN); }
 
-/* ---------- abonnements (les écrans se redessinent quand la collection change) ---------- */
-type What = "side" | "crates" | "vinyl" | "log" | "heart" | "review" | "follow";
-const subs = new Set<(what: What) => void>();
-export const onChange = (fn: (what: What) => void) => { subs.add(fn); return () => subs.delete(fn); };
-const emit = (what: What) => subs.forEach(fn => { try { fn(what); } catch (e) { /* un écran en erreur ne bloque pas les autres */ } });
-
 /* ---------- mis de côté ---------- */
 type Kept = Slim & {at?: number};
-let SIDE: Kept[] = ld("side", []);
+const SIDE: Kept[] = []; keep("side", "side", () => fill(SIDE, cleanDiscs<Kept>(ld<unknown>("side", null))));
 /* reprise des favoris des toutes premières versions (vb6 / vb7) */
-const legacy = (): Album[] => raw<Album[]>("vb6:fav", []).concat(raw<Album[]>("vb7:wish", []));
-if (!localStorage.getItem(P + "side")) { const seen = new Set<string>(); SIDE = legacy().filter(al => al && al.t && !seen.has(akey(al)) && seen.add(akey(al))).map(al => slim(al)).slice(0, 300); sv("side", SIDE); }
+const legacy = () => [...cleanDiscs(raw<unknown>("vb6:fav", null)), ...cleanDiscs(raw<unknown>("vb7:wish", null))] as Album[];
+if (!localStorage.getItem(P + "side")) { const seen = new Set<string>(); fill(SIDE, legacy().filter(al => !seen.has(akey(al)) && seen.add(akey(al))).map(al => slim(al)).slice(0, 300)); sv("side", SIDE); }
 export const side = () => SIDE;
 export const isSide = (al?: Album | null) => !!al && SIDE.some(x => akey(x) === akey(al));
 export function toggleSide(al: Album) {
@@ -92,7 +119,7 @@ export function warmCover(u?: string | null) { if (u && /^https:/.test(u)) { try
 /** morceau aimé : son numéro dans l'album (pour le relancer) et son titre */
 export interface HeartTrack { i: number; t: string }
 export type Heart = Slim & {tr: HeartTrack | null; at: number};
-const HEARTS: Heart[] = ld<Heart[]>("heart", []);
+const HEARTS: Heart[] = []; keep("heart", "heart", () => fill(HEARTS, cleanHearts(ld<unknown>("heart", null))));
 const hkey = (al: Pick<Album, "a" | "t">, tr?: HeartTrack | null) => akey(al) + "#" + (tr ? ukey(tr.t) : "");
 export const hearts = () => HEARTS;
 export const isHeart = (al?: Album | null, tr?: HeartTrack | null) => !!al && HEARTS.some(x => hkey(x, x.tr) === hkey(al, tr));
@@ -110,7 +137,8 @@ export interface ReviewBy { name: string; grade: string; gi: number; v: number }
 /** un avis sur un album (tr = null) ou sur un morceau ; by = null → c'est le mien */
 export interface Review { id: string; a: string; t: string; tr: string | null; y: number | null; cover: string | null; al: Slim | null; note: number; text: string; at: number; by: ReviewBy | null; pub?: boolean }
 export const REVIEW_MAX = 600;
-const REVIEWS: Review[] = ld<Review[]>("reviews", []), RECEIVED: Review[] = ld<Review[]>("revin", []);
+const REVIEWS: Review[] = [], RECEIVED: Review[] = [];
+keep("reviews", "review", () => fill(REVIEWS, cleanReviews(ld<unknown>("reviews", null)))); keep("revin", "review", () => fill(RECEIVED, cleanReviews(ld<unknown>("revin", null))));
 /** clé d'un avis : disque (artiste + titre) + morceau ; sert aussi d'identifiant dans la Communauté publique */
 export const rkey = (x: Pick<Review, "a" | "t" | "tr">) => akey(x) + "#" + ukey(x.tr || "");
 /** note ramenée entre 0 et 10, au demi-point */
@@ -157,9 +185,10 @@ export function readReviewLink(hash: string | null | undefined): Review | null {
 
 /* ---------- bacs ---------- */
 export interface Crate { id: string; name: string; by: string; items: Slim[] }
-let CRATES: Crate[] | null = ld<Crate[] | null>("crates", null);
-if (!CRATES) { try { CRATES = (raw<{id: string; name: string; items?: Album[]}[]>("vb7:crates", []) || []).map(c => ({id: c.id, name: c.name, by: "", items: (c.items || []).map(x => slim(x))})); } catch (e) { CRATES = []; } sv("crates", CRATES); }
-const CR = CRATES as Crate[];
+const CR: Crate[] = [];
+/* une playlist ouverte à l'écran reste le même objet : on y range son nouveau contenu */
+keep("crates", "crates", () => { const had = new Map(CR.map(c => [c.id, c])); fill(CR, cleanCrates(ld<unknown>("crates", null)).map(c => { const h = had.get(c.id); return h ? Object.assign(h, c) : c; })); });
+if (localStorage.getItem(P + "crates") === null) { fill(CR, cleanCrates(raw<unknown>("vb7:crates", null)).map(c => ({...c, items: c.items.map(x => slim(x as Album))}))); sv("crates", CR); }
 export const crates = () => CR;
 export function saveCrates() { sv("crates", CR); emit("crates"); }
 export function newCrate(name: string, items: Album[] = [], by = "") { const c: Crate = {id: "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name: String(name).slice(0, 40), by: String(by || "").slice(0, 30), items: items.map(x => slim(x))}; CR.unshift(c); saveCrates(); return c; }
@@ -193,10 +222,10 @@ export type Wanted = Slim & {target: number | null; ed?: VinylEdition | null; at
   restock?: boolean; last?: WantSeen | null; hit?: WantHit | null};
 /** édition enregistrée (les anciennes versions pouvaient stocker autre chose : on ne garde que les éditions valides) */
 export const editionOf = (it?: {ed?: unknown} | null): VinylEdition | null => { const e = it && it.ed as VinylEdition | null; return e && typeof e === "object" && typeof e.id === "number" ? e : null; };
-let OWN: Owned[] | null = ld<Owned[] | null>("own", null), WANT: Wanted[] | null = ld<Wanted[] | null>("want", null);
-if (!OWN) { try { OWN = (raw<Album[]>("vb8:own", []) || []).map(x => slim(x)); } catch (e) { OWN = []; } sv("own", OWN); }
-if (!WANT) { try { WANT = (raw<(Album & {target?: number})[]>("vb8:pw", []) || []).map(x => ({...slim(x), target: x.target || null})); } catch (e) { WANT = []; } sv("want", WANT); }
-const OW = OWN as Owned[], WA = WANT as Wanted[];
+const OW: Owned[] = [], WA: Wanted[] = [];
+keep("own", "vinyl", () => fill(OW, cleanOwned(ld<unknown>("own", null)))); keep("want", "vinyl", () => fill(WA, cleanWanted(ld<unknown>("want", null))));
+if (localStorage.getItem(P + "own") === null) { fill(OW, cleanDiscs(raw<unknown>("vb8:own", null)).map(x => slim(x as Album))); sv("own", OW); }
+if (localStorage.getItem(P + "want") === null) { fill(WA, cleanWanted(raw<unknown>("vb8:pw", null)).map(x => ({...slim(x as Album), target: x.target}))); sv("want", WA); }
 export const owned = () => OW;
 export const wanted = () => WA;
 export const isOwned = (al?: Album | null) => !!al && OW.some(x => akey(x) === akey(al));
@@ -263,7 +292,7 @@ export function setTarget(al: Album, v: number) {
 }
 
 /* ---------- fiches vinyle ouvertes dans le Shop (les 12 dernières) ---------- */
-let VIEWED: Slim[] = ld("shopseen", []);
+let VIEWED: Slim[] = []; keep("shopseen", null, () => { VIEWED = cleanDiscs(ld<unknown>("shopseen", null)); });
 export const viewed = () => VIEWED;
 export function markViewed(al: Album) { const k = akey(al); if (!k || k === "|" || (VIEWED[0] && akey(VIEWED[0]) === k)) return; VIEWED = [slim(al), ...VIEWED.filter(x => akey(x) !== k)].slice(0, 12); sv("shopseen", VIEWED); }
 
@@ -271,7 +300,8 @@ export function markViewed(al: Album) { const k = akey(al); if (!k || k === "|" 
 export interface LogEntry { k: string; t: number; a: string; al: string; cover: string | null; y: number | null; c: string | null; sc: string | null; g: string | null; /** identifiant et source du disque, pour le relancer sans le rechercher (absents des vieilles entrées) */ id?: string; src?: string | null }
 /* ---------- le vrai vinyle posé chez soi (Mes vinyles) : les plus récents d'abord ---------- */
 export interface Spin { k: string; at: number }
-const SPINS: Spin[] = ld<Spin[]>("spins", []), dayAt = (t: number) => new Date(t).toDateString();
+const SPINS: Spin[] = [], dayAt = (t: number) => new Date(t).toDateString();
+keep("spins", "vinyl", () => fill(SPINS, cleanSpins(ld<unknown>("spins", null))));
 export const spins = (): readonly Spin[] => SPINS;
 export const spunToday = (al: Pick<Album, "a" | "t">, now = Date.now()) => SPINS.some(s => s.k === akey(al) && dayAt(s.at) === dayAt(now));
 /** note qu'on vient de le poser ; un second appui le même jour l'annule. Rend vrai s'il est noté. */
@@ -281,19 +311,19 @@ export function toggleSpin(al: Pick<Album, "a" | "t">, now = Date.now()) {
 }
 /* ---------- artistes suivis (Sorties) : choisi sur leur page ; off = on ne veut plus de ses sorties, même si on l'aime ---------- */
 export interface Follow { n: string; /** son numéro chez Apple */ am: number | null; at: number; off?: boolean }
-let FOLLOW: Follow[] = ld<Follow[]>("follow", []);
+let FOLLOW: Follow[] = []; keep("follow", "follow", () => { FOLLOW = cleanFollows(ld<unknown>("follow", null)); });
 export const follows = (): readonly Follow[] => FOLLOW;
 export const followOf = (n: string) => FOLLOW.find(f => ukey(f.n) === ukey(n));
 export function setFollow(n: string, am: number | null, on: boolean, now = Date.now()) {
   FOLLOW = [{n: n.slice(0, 80), am: am || null, at: now, ...(on ? {} : {off: true})}, ...FOLLOW.filter(f => ukey(f.n) !== ukey(n))].slice(0, 500); sv("follow", FOLLOW); emit("follow");
 }
 export interface PlayInfo { y?: number | null; c?: string | null; sc?: string | null; g?: string | null }
-let LOG: LogEntry[] = ld("log", []);
+let LOG: LogEntry[] = []; keep("log", "log", () => { LOG = cleanLog(ld<unknown>("log", null)); });
 /** le journal garde les 1 500 dernières écoutes ; des plus anciennes, on garde l'essentiel (sinon l'XP baisserait en écoutant) :
     a = disques (empreinte courte), c = pays, d = décennies, g = genres et scènes */
 export const LOG_MAX = 1500;
 export interface Past { a: string[]; c: string[]; d: number[]; g: string[] }
-let PAST: Past = Object.assign({a: [], c: [], d: [], g: []}, ld<Partial<Past>>("past", {}));
+let PAST: Past = {a: [], c: [], d: [], g: []}; keep("past", "log", () => { PAST = cleanPast(ld<unknown>("past", null)); });
 export const past = () => PAST;
 export function albumHash(k: string) { let h = 5381, g = 52711; for (let i = 0; i < k.length; i++) { const c = k.charCodeAt(i); h = (h * 33 ^ c) >>> 0; g = (g * 31 + c) >>> 0; } return h.toString(36) + (g % 1296).toString(36); }
 export function foldPast(p: Past, gone: readonly LogEntry[]): Past {
@@ -329,7 +359,7 @@ export function weekStats(d = new Date()) {
 /* ---------- exploration de l'Atlas (pour le passeport et l'XP) ---------- */
 /** genres mondiaux et scènes ouverts (avec la date), pays visités, vols en mode Avion */
 export interface Explore { g: Record<string, number>; sc: Record<string, number>; c: Record<string, number>; fl: number; stops: number }
-const EXP: Explore = Object.assign({g: {}, sc: {}, c: {}, fl: 0, stops: 0}, ld<Partial<Explore>>("explore", {}));
+const EXP = {} as Explore; keep("explore", "log", () => refill(EXP, cleanExplore(ld<unknown>("explore", null))));
 export const explore = () => EXP;
 /** une fiche de genre (g) ou de scène (sc) ouverte dans l'Atlas, avec son pays */
 export function markExplore(o: {g?: string; sc?: string; c?: string | null}) {
@@ -348,7 +378,7 @@ export const reviewCount = () => REVIEWS.length;
 /* ---------- profil (sur cet appareil) ---------- */
 /** photo = petite image (256 px) gardée sur le téléphone ; le pseudo est aussi la signature des bacs partagés (SET.name) */
 export interface Profile { bio: string; status: string; photo: string | null }
-const PROFILE: Profile = Object.assign({bio: "", status: "", photo: null}, ld<Partial<Profile>>("profile", {}));
+const PROFILE = {} as Profile; keep("profile", "me", () => refill(PROFILE, cleanProfile(ld<unknown>("profile", null))));
 export const profile = () => PROFILE;
 export function saveProfile(p: Partial<Profile> & {name?: string}) {
   if (p.name !== undefined) { SET.name = String(p.name).trim().slice(0, 30); saveSet(); }
@@ -360,7 +390,7 @@ export function saveProfile(p: Partial<Profile> & {name?: string}) {
 
 /* ---------- premier lancement : écran d'accueil, installation, visite guidée (clé ph17:onboarding) ---------- */
 export interface Onboarding { seen: boolean; at: number; install: "later" | "tuto" | null; tour: "done" | "skipped" | "left" | null }
-export const ONB: Onboarding = Object.assign({seen: false, at: 0, install: null, tour: null}, ld<Partial<Onboarding>>("onboarding", {}));
+export const ONB = {} as Onboarding; keep("onboarding", null, () => { const o = ld<unknown>("onboarding", null); refill(ONB, {seen: false, at: 0, install: null, tour: null, ...(isObj(o) ? o : {})}); });
 export function saveOnb(p: Partial<Onboarding>) { Object.assign(ONB, p); return sv("onboarding", ONB); }
 /** ce téléphone a-t-il déjà des disques à toi ? (sur iPhone, l'app installée démarre avec sa propre mémoire : on prévient) */
 export const hasUserData = () => HEARTS.length + SIDE.length + OW.length + WA.length + CR.length + REVIEWS.length + LOG.length > 0;
@@ -372,12 +402,15 @@ export function exportData() {
   for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (!k || !k.startsWith(P)) continue; try { data[k] = JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { data[k] = localStorage.getItem(k); } }
   return {kind: BACKUP_KIND, v: 1, at: new Date().toISOString(), data};
 }
+const LISTS = ["heart", "side", "own", "want", "crates", "reviews", "revin", "log", "spins", "follow"];
 /** vérifie une sauvegarde (rien n'est écrit) : nombre de clés valides, ou une erreur lisible */
 export function checkBackup(x: unknown): {ok: true; keys: string[]} | {ok: false; why: string} {
   const b = x as {kind?: string; data?: Record<string, unknown>};
   if (!b || typeof b !== "object" || b.kind !== BACKUP_KIND || !b.data || typeof b.data !== "object") return {ok: false, why: T("Ce fichier n'est pas une sauvegarde Tuneaway.")};
   const keys = Object.keys(b.data).filter(k => k.startsWith(P));
   if (!keys.length) return {ok: false, why: T("La sauvegarde est vide.")};
+  /* une liste qui n'en est plus une : le fichier est abîmé, on ne remplace rien */
+  if (LISTS.some(k => b.data![P + k] != null && !Array.isArray(b.data![P + k]))) return {ok: false, why: T("Ce fichier est abîmé : rien n'a été remplacé.")};
   return {ok: true, keys};
 }
 /** remplace tes données par celles de la sauvegarde (clés ph17: seulement) ; l'app se recharge ensuite */
@@ -385,7 +418,7 @@ export function importData(x: unknown): number {
   const c = checkBackup(x); if (!c.ok) throw new Error(c.why);
   const data = (x as {data: Record<string, unknown>}).data;
   c.keys.forEach(k => putRaw(k, JSON.stringify(data[k])));
-  wrote("*");
+  catchUp(); wrote("*");   // jusqu'au rechargement, rien ne doit réécrire les anciennes listes
   return c.keys.length;
 }
 

@@ -7,7 +7,7 @@
    · Le bilan de l'année s'ouvre le 31 décembre (openYear), à partir de 5 réponses dans l'année ; il reste lisible ensuite.
    · Mémoire sur ce téléphone : ph17:tastes.
    ===================================================================== */
-import {ld, sv} from "../../core/store";
+import {keep, ld, sv} from "../../core/store";
 import {tk} from "../../i18n/i18n";
 import {dayKey} from "../quiz/quiz";
 import {MORE} from "./questions";
@@ -59,8 +59,8 @@ export function clean(x: unknown): Mem {
   const m = (x && typeof x === "object" ? x : {}) as Partial<Mem>;
   return {list: (Array.isArray(m.list) ? m.list : []).filter(a => a && byId.has(a.q) && typeof a.t === "string" && a.t && Number.isFinite(a.at))};
 }
-const M: Mem = clean(ld<unknown>("tastes", null));
-const subs = new Set<() => void>();
+const M: Mem = {list: []}, subs = new Set<() => void>();
+keep("tastes", null, () => { M.list = clean(ld<unknown>("tastes", null)).list; subs.forEach(f => f()); });
 export const onTastes = (f: () => void) => { subs.add(f); return () => subs.delete(f); };
 const save = () => { sv("tastes", M); subs.forEach(f => f()); };
 /** les réponses, de la plus récente à la plus ancienne */
@@ -70,7 +70,7 @@ export function addAnswer(a: Answer) {
   const why = (a.why || "").trim().slice(0, WHY_MAX), x: Answer = {...a, t: a.t.trim().slice(0, TEXT_MAX)}; if (why) x.why = why; else delete x.why;
   if (!x.t || !byId.has(x.q) || answeredToday(new Date(x.at))) return; M.list.unshift(x); save();
 }
-export function removeAnswer(a: Answer) { const i = M.list.indexOf(a); if (i >= 0) { M.list.splice(i, 1); save(); } }
+export function removeAnswer(a: Answer) { const i = M.list.findIndex(x => x.q === a.q && x.at === a.at); if (i >= 0) { M.list.splice(i, 1); save(); } }
 
 /** numéro du jour local : change à minuit, le même partout pour une même date */
 export const dayNumber = (d = new Date()) => Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);

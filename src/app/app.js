@@ -16,7 +16,7 @@ import {mountDeck, refreshDeck} from "../features/platine/ui-deck";
 import {mountShop, showShop, shopDeep} from "../features/shop/ui-shop";
 import {mountColl, showColl, importCrate} from "../features/collection/ui-coll";
 import {mountCommunity, showCommunity, importReview} from "../features/community/ui-community";
-import {readCrateLink, readReviewLink, SET} from "../core/store";
+import {onLost, readCrateLink, readReviewLink, SET} from "../core/store";
 import {t as T, tk, onLang} from "../i18n/i18n";
 import {listenInstall} from "../features/onboarding/install";
 import {needsWelcome, showWelcome} from "../features/onboarding/welcome";
@@ -122,7 +122,7 @@ onLang(() => {
 let started = false;
 export function start() {
   if (started) return; started = true;
-  applyText(); relabel();
+  applyText(); relabel(); onLost(() => queueMicrotask(() => toast(T("Mémoire pleine ou bloquée : ce que tu ajoutes ne sera pas gardé."))));   // après le « Coup de cœur » de l'écran, qui l'effacerait
   initBack({canStep: () => view !== "atlas", step: () => { if (view === "shop" && shopDeep()) showShop(null); else go(view === "deck" && back !== "deck" ? back : "atlas"); }});
   initKeys({has: () => !!P.al, view: () => view, toggle: tapPlay, next, prev});
   mountAtlas($("v-atlas")); mountBac($("v-bac")); mountDeck($("v-deck")); mountShop($("v-shop")); mountCommunity($("v-comm")); mountColl($("v-coll")); mountProf($("v-prof"));

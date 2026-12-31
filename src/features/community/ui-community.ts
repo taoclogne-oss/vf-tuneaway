@@ -36,7 +36,7 @@ export function myBy(): ReviewBy { const g = myProgress(); return {name: SET.nam
 type Filter = "pub" | "fr" | "all" | "mine" | "in";
 let V: HTMLElement | null = null, filter: Filter | null = null;
 let look: () => void = () => {};
-export function mountCommunity(view: HTMLElement) { V = view; look = followLight("comm", view, ".cm-top .cov img"); onChange(w => { if (w === "review" && NAV.view() === "comm") showCommunity(); if (w === "vinyl" || w === "heart" || w === "side") collChanged(); }); }
+export function mountCommunity(view: HTMLElement) { V = view; look = followLight("comm", view, ".cm-top .cov img"); onChange((w, outside) => { if (w === "review" && NAV.view() === "comm") showCommunity(); if (!outside && (w === "vinyl" || w === "heart" || w === "side")) collChanged(); }); }
 
 export function showCommunity() {
   if (!V) return;

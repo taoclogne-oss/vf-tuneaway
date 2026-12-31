@@ -24,15 +24,15 @@ import {BASES, base, baseFor, crateOf, lucky, mixHash, mixName, mixOf, pairKey, 
 import {wheel} from "./wheel";
 
 const LIVE = ["playing", "starting", "loading", "flip"], living = () => LIVE.includes(P.state);
-let open = false;
+let open = false, change: ((m: Mix) => void) | null = null;
 /** `genre` : un genre de l'Atlas, dont on part ; `mix` : un mélange précis (lien reçu) */
 export function openMelange(o: {genre?: string | null; mix?: Mix | null} = {}) {
-  if (open) return; open = true; closeSheet();
+  if (open) { if (o.mix) change?.(o.mix); return; } open = true; closeSheet();      // déjà ouvert, un autre lien arrive : on passe à ce mélange-là
   const from = o.genre ? baseFor(o.genre) : null, last = readMix("#melange=" + String(SET.mix || "")), best = (id: string) => partners(id).map(b => mixOf(id, b.id)!).sort((x, y) => y.lines.length - x.lines.length)[0];
   let mix: Mix = o.mix || (o.genre && recipe(o.genre)) || (from && last && (last.a === from || last.b === from) ? last : from ? best(from) : last) || mixOf("rap", "rock") || lucky(""), A = base(mix.a)!, B = base(mix.b)!;
   if (from && B.id === from) [A, B] = [B, A];                                                    // le genre d'où l'on vient reste à gauche
   let songs = songsOf(mix), cur = 0, offCard = () => {};
-  const layer = openLayer("ra mx", T("Mélangeur"), {closed: () => { open = false; offCard(); offs.forEach(f => f()); }}), w = layer.w, glow = lamp(w, "page");
+  const layer = openLayer("ra mx", T("Mélangeur"), {closed: () => { open = false; change = null; offCard(); offs.forEach(f => f()); }}), w = layer.w, glow = lamp(w, "page");
   const top = el("header", "ra-top"), deck = btn("mx-deck", null), pick = el("div", "mx-pick"), res = el("div", "mx-res"), list = el("div", "mx-list"), foot = el("footer", "ra-foot"); w.append(top, deck, pick, res, list, foot);
   const label = () => T(A.nom) + " + " + T(B.nom), ctx = () => ({kind: "trail", label: label()}), k = (i: number) => "mx:" + pairKey(A.id, B.id) + ":" + i;
 
@@ -91,6 +91,7 @@ export function openMelange(o: {genre?: string | null; mix?: Mix | null} = {}) {
 
   const dice = btn("pill mx-dice", null, () => void chance()); dice.innerHTML = ICON.dice; dice.appendChild(el("span", "", T("Au hasard")));
   const h1 = el("h1", "mx-h", T("Mélangeur")); h1.tabIndex = -1; top.append(svgBtn("ib", ICON.x, T("Fermer"), () => layer.close()), h1, el("span", "ra-gap"), dice);
+  change = m => { A = base(m.a)!; B = base(m.b)!; wheels(); show(); };
   wheels(); show(); h1.focus({preventScroll: true});
 }
 
